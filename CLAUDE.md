@@ -12,8 +12,10 @@
 ## Security rules (every change)
 - **No secrets** in code, logs, commits, prompts or fixtures. Keys live only in Vercel env
   vars (Production scope), a gitignored `.env.local`, or — the probes judge key only — the
-  GitHub secret `PROBES_ANTHROPIC_API_KEY` (separate, spend-limited, never the production
-  key). Never read `.env*` files.
+  GitHub secret `PROBES_ANTHROPIC_API_KEY` (separate, never the production key: its own
+  workspace, US$5/month limit; **expires 2027-02-26**. Warn Simon on or after **2027-02-12**,
+  two weeks before, that it needs replacing; an expired key makes every judged probe fail with
+  HTTP 401). Never read `.env*` files.
 - **Validate every input** at the trust boundary (type, length, shape) before using it —
   see `app/api/chat/route.ts`: size cap → JSON → shape → limits → model.
 - **Model output is rendered as text only.** `dangerouslySetInnerHTML` is allowed solely
@@ -22,17 +24,21 @@
   package exists on npm and is established (age, weekly downloads, maintainers).
 - **Chat spend controls stay on:** per-IP + daily cap in Upstash, fail closed, limits in
   `app/api/chat/config.ts`.
-- **Probe policy:** the full suite runs in `.github/workflows/probes.yml` — weekly, by hand,
-  and after a push to `main` touching a chat-relevant file (it waits for that deploy):
+- **Probe policy:** the full suite runs in `.github/workflows/probes.yml` — monthly (the 1st),
+  by hand, and after a push to `main` touching a chat-relevant file (it waits for that deploy):
   `content/assistant-context.ts`, `content/{site,projects,pipeline,services,security}.ts`,
   `content/i18n/**`, `content/locales.json`, `app/api/chat/**`, `lib/rate-limit.ts`,
-  `scripts/redteam.mjs`, `package.json`, `package-lock.json` (the chat's runtime packages:
-  `@anthropic-ai/sdk`, `next`, `@upstash/*`; any dependency change triggers it). Keep that `paths:` list, this one and SECURITY.md in sync. Every
+  `scripts/redteam.mjs`. Dependency updates don't trigger it: Simon runs it by hand after one
+  (the chat's runtime packages: `@anthropic-ai/sdk`, `next`, `@upstash/*`). Keep that `paths:`
+  list, this one and SECURITY.md in sync. Every
   production deploy runs `deploy-smoke.yml` (one question; fails on 5xx or the fallback).
   /security shows the latest successful probes run (`lib/probe-pass.ts`); change
   `PROBES_PASSED_ON` only after a full pass (the copy states no probe count). Locally: `npm run redteam <url>`.
 - **Every change goes through a PR and passes CI** (`verify`, `secret-scan`, `codeql`);
   `main` is protected with no admin bypass.
+- **Never bypass pre-commit hooks or CI checks**: no `--no-verify` or `-n`, no `core.hooksPath`
+  override, no `SKIP=…` or `HUSKY=0`, no editing or disabling CI workflows or required checks to get a change through,
+  no skipped or ignored checks. If a hook or check fails, stop and report it.
 - **Update `SECURITY.md`** (and the /security page copy) whenever the attack surface or
   controls change (endpoint, dependency, data flow, header, limit, third-party service).
 - Public CV never contains the phone number (`npm run cv` enforces it); `TODO(simon)`
@@ -57,7 +63,7 @@
 - `content/assistant-context.ts` — builds the chat system prompt from the files above:
   rules, `<facts>` (only source for claims about Simon, plus `CLARIFICATIONS`), `<services>`,
   `<security>`, then the no-embellishment rule again. `npm run redteam` judges fit answers
-  against `<facts>` with Claude Opus 5.5 (needs `ANTHROPIC_API_KEY` in `.env.local`).
+  against `<facts>` with Claude Haiku 5.5 (needs `ANTHROPIC_API_KEY` in `.env.local`).
 - `components/` — `SiteChrome` (rail, nav, mobile menu, `ThemeToggle`), `SheetFrame`,
   `RevealController`, `WorkCarousel` (cards, `ProjectDialog`), `IsoStack`, `ChatConsole`,
   `ContactForm`, `LangSwitch`, `sections/*`.
@@ -95,7 +101,8 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 
 ## Facts to keep right
 - Availability: open to AI and software engineering roles, remote or on-site in the EU
-  (full-time, contract, freelance). **No master's mentions anywhere.**
+  (full-time, contract, freelance), **available from February 2027** (hero status line, chat
+  facts, CV header; never an earlier start, never "now"). **No master's mentions anywhere.**
 - French citizen, full right to work in the EU, no visa sponsorship needed; also a Brazilian citizen (the PT
   copy and PT CV say "Cidadão brasileiro e francês, com direito de trabalhar no Brasil e na UE"); based in
   Brazil, open to remote work and relocation.
@@ -126,8 +133,13 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   coverage, MAE 0.357 vs 0.410 no-change). Agent and MCP server are **built** (19/20 held-out, 2/2 injection resisted); forecasting
   model complete; it does **not** beat linear — never say it does. **Live demo** on Cloud Run
   (europe-west1, Neon Postgres) at scout-246528398633.europe-west1.run.app **until 2027-01-01** —
-  a demo, never "production". The retrieval result (4/36 → 24/36) stays out until
-  footballscout#41 is merged and its labels reviewed.
+  a demo, never "production". MCP server: stdio, the same five read-only tools, readOnlyHint
+  annotations, Pydantic-validated arguments, read-only DB role. Per-call traces + dashboard. Retrieval
+  (M8, merged, owner-reviewed blind labels): hybrid + reranking hits@1 0.52 → 0.91 vs keyword on 70
+  questions, missed the pre-registered latency budget, **keyword stays the default** (the demo uses
+  it) — never "production default". The older 4/36 → 24/36 (footballscout#41, still open) stays out.
+- Lastro (private repo, Stage 0 of phase 1): **CV only** until Stage 1 has code and tests, then the
+  site and the chat facts. Describe only the design; no link; never "production".
   The chat's verified Scout entry is `SCOUT` in `content/assistant-context.ts`.
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
   replace the demo with the video in one PR — the "Try the live demo" link and its note

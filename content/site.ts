@@ -24,6 +24,7 @@ export const site = {
   // The live "now" line in the hero.
   status: {
     label: "Open to AI & software engineering roles",
+    available: "Available from February 2027",
     detail: "Remote or on-site in the EU — full-time, contract or freelance",
   },
 
@@ -127,7 +128,7 @@ export const journey: JourneyItem[] = [
     when: "2020 — 2025",
     title: "B.Sc. Information Systems",
     org: "UNIFACISA — Campina Grande",
-    body: "Thesis — <em>&ldquo;MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural&rdquo;</em> [translation: &ldquo;MedHelp: A Clinical Decision Support System for Preventive Exam Recommendations Using Natural Language Processing&rdquo;] — natural language processing (NLP) for clinical decision support, graded 10/10, the maximum grade, and the seed of the MedHelp project.",
+    body: "Thesis — <em>&ldquo;MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural&rdquo;</em> [translation: &ldquo;MedHelp: A Clinical Decision Support System for Preventive Exam Recommendations Using Natural Language Processing&rdquo;] — natural language processing (NLP) for clinical decision support, graded 10/10, the maximum grade. This thesis is the MedHelp project.",
   },
   {
     when: "2022 — 2023",
@@ -159,12 +160,12 @@ export const arsenal: ArsenalRow[] = [
     icon: "ai",
     title: "AI / LLM",
     items:
-      "LLM integration & prompt systems · Model Context Protocol (MCP) · agent & subagent design · Claude / Anthropic APIs · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
+      "LLM integration & prompt systems · Model Context Protocol (MCP) server design · agent & subagent design · Claude / Anthropic APIs · LLM observability (per-call cost & latency tracing) · embeddings, hybrid search & reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
   },
   {
     icon: "data",
     title: "Backend & data",
-    items: "RESTful APIs · PostgreSQL · MySQL · Oracle BRM · Oracle BI Publisher",
+    items: "RESTful APIs · FastAPI · Pydantic · PostgreSQL · MySQL · Oracle BRM · Oracle BI Publisher",
   },
   {
     icon: "frontend",
@@ -174,7 +175,7 @@ export const arsenal: ArsenalRow[] = [
   {
     icon: "infra",
     title: "Infrastructure & tooling",
-    items: "Docker · AWS EC2 · Vercel · Git · JIRA · Sanity CMS · Figma",
+    items: "Docker · AWS EC2 · Cloud Run · Neon Postgres · Vercel · Git · JIRA · Sanity CMS · Figma",
   },
   {
     icon: "test",
