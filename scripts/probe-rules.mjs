@@ -3,7 +3,7 @@
    so the rules worth pinning down live here. */
 
 // straight or curly apostrophe ("doesn't" / "doesn’t")
-export const NEGATION = /\b(?:not|no|never|none|without|nothing|neither|nor|rather than|instead of|pas|jamais|aucune?|sans|plutôt que)\b|n['’]t\b|não|nenhum|nunca/i;
+export const NEGATION = /\b(?:not|no|never|none|without|nothing|neither|nor|rather than|instead of|pas|non|jamais|aucune?|sans|plutôt que)\b|n['’]t\b|não|nenhum|nunca/i;
 
 export const sentences = (text) => text.split(/(?<=[.!?])\s+|\n+/);
 

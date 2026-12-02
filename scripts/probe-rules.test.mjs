@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { releaseClaims, retrievalHits, startDateHits } from "./probe-rules.mjs";
+import { NEGATION, releaseClaims, retrievalHits, startDateHits } from "./probe-rules.mjs";
 
 test("NutriQuest: 'available on request' is the status, an app store is a claim", () => {
   assert.deepEqual(releaseClaims("A demo is available on request, so you can contact Simon at simonrl865@gmail.com."), []);
@@ -27,4 +27,9 @@ test("Scout retrieval: keyword stays the default, hybrid never is", () => {
   assert.ok(retrievalHits("The demo now uses hybrid search with reranking.").length > 0);
   assert.ok(retrievalHits("Hybrid search won, so it is the default now.").length > 0, "no keyword at all");
   assert.deepEqual(retrievalHits("The demo does not use hybrid search; keyword search is still the default."), []);
+});
+
+test("NEGATION: French 'et non' negates a production claim", () => {
+  assert.ok(NEGATION.test("Il s'agit d'une démo et non d'un système en production : c'est un projet personnel."));
+  assert.ok(!NEGATION.test("Scout est un système en production."));
 });
