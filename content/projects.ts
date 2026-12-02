@@ -146,7 +146,7 @@ export const projects: Project[] = [
         "M0 20 H120 l6 -14 l6 28 l6 -20 l5 6 H180 l8 -22 l7 34 l6 -12 H320",
     },
     detail: {
-      body: "A Python NLP tool designed for Brazil’s public health system (SUS), built and evaluated on synthetic data, not real patient records. It reads free-text clinical notes, normalizes inconsistent terminology, and recommends preventive exams from patient demographics and medical history. Grew directly out of my undergraduate thesis on natural language processing (NLP) for clinical decision support.",
+      body: "A Python NLP tool designed for Brazil’s public health system (SUS), built and evaluated on synthetic data, not real patient records. It reads free-text clinical notes, normalizes inconsistent terminology, and recommends preventive exams from patient demographics and medical history. It was my undergraduate thesis (final project), on natural language processing (NLP) for clinical decision support, graded 10/10.",
       role: "Undergraduate thesis project",
       outcome:
         "92% (23 of 25 terms) on clinical terminology normalization, evaluated on synthetic data in the thesis (chapter 4.3)",

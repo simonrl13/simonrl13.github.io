@@ -191,7 +191,7 @@ const copy: Omit<Bundle, "services"> = {
       when: "2020 — 2025",
       title: "Bachelor en systèmes d’information (UNIFACISA, Brésil)",
       org: "UNIFACISA — Campina Grande",
-      body: "Mémoire de fin d’études — <em>« MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural »</em> [traduction : « MedHelp : système d’aide à la décision clinique pour la recommandation d’examens de prévention par traitement automatique du langage naturel »] — traitement automatique du langage naturel (NLP) pour l’aide à la décision clinique, noté 10/10, la note maximale, et point de départ du projet MedHelp.",
+      body: "Mémoire de fin d’études — <em>« MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural »</em> [traduction : « MedHelp : système d’aide à la décision clinique pour la recommandation d’examens de prévention par traitement automatique du langage naturel »] — traitement automatique du langage naturel (NLP) pour l’aide à la décision clinique, noté 10/10, la note maximale. Ce mémoire est le projet MedHelp.",
     },
     {
       when: "2022 — 2023",
@@ -291,7 +291,7 @@ const copy: Omit<Bundle, "services"> = {
         ],
       },
       detail: {
-        body: "Un outil Python de NLP conçu pour le système de santé public brésilien (SUS), développé et évalué sur des données synthétiques, et non sur de vrais dossiers de patients. Il lit des notes cliniques en texte libre, normalise une terminologie incohérente et recommande des examens de prévention à partir des données démographiques et des antécédents médicaux du patient. Il est né directement de mon mémoire de fin d’études sur le traitement automatique du langage naturel (NLP) pour l’aide à la décision clinique.",
+        body: "Un outil Python de NLP conçu pour le système de santé public brésilien (SUS), développé et évalué sur des données synthétiques, et non sur de vrais dossiers de patients. Il lit des notes cliniques en texte libre, normalise une terminologie incohérente et recommande des examens de prévention à partir des données démographiques et des antécédents médicaux du patient. C’était mon mémoire de fin d’études (projet final), sur le traitement automatique du langage naturel (NLP) pour l’aide à la décision clinique, noté 10/10.",
         role: "Projet de mémoire de fin d’études (bachelor)",
         outcome:
           "92 % (23 termes sur 25) en normalisation de la terminologie clinique, évalué sur des données synthétiques dans le mémoire (chapitre 4.3)",

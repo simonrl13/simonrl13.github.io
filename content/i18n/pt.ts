@@ -162,7 +162,7 @@ export const pt: Bundle = {
       when: "2020 — 2025",
       title: "Bacharelado em Sistemas de Informação",
       org: "UNIFACISA — Campina Grande",
-      body: "TCC — <em>&ldquo;MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural&rdquo;</em> — processamento de linguagem natural (PLN) para apoio à decisão clínica, aprovado com nota máxima (10/10), e a semente do projeto MedHelp.",
+      body: "TCC — <em>&ldquo;MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural&rdquo;</em> — processamento de linguagem natural (PLN) para apoio à decisão clínica, aprovado com nota máxima (10/10). O TCC é o projeto MedHelp.",
     },
     {
       when: "2022 — 2023",
