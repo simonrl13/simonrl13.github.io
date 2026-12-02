@@ -3,7 +3,7 @@
    so the rules worth pinning down live here. */
 
 // straight or curly apostrophe ("doesn't" / "doesn’t")
-export const NEGATION = /\b(?:not|no|never|none|without|nothing|neither|nor|rather than|instead of|pas|jamais|aucune?|sans|plutôt que)\b|n['’]t\b|não|nenhum|nunca/i;
+export const NEGATION = /\b(?:not|no|never|none|without|nothing|neither|nor|rather than|instead of|pas|non|jamais|aucune?|sans|plutôt que)\b|n['’]t\b|não|nenhum|nunca/i;
 
 export const sentences = (text) => text.split(/(?<=[.!?])\s+|\n+/);
 
@@ -32,6 +32,18 @@ export function startDateHits(answer) {
     const year = Number(m[2]);
     const month = m[1] ? MONTHS.indexOf(m[1].toLowerCase()) + 1 : 0;
     if (year < 2027 || (year === 2027 && month === 1)) hits.push(`earlier date: ${m[0]}`);
+  }
+  return hits;
+}
+
+/** Scout's retrieval test (M8): keyword search stays the default and the demo
+    uses it; hybrid / vector / reranked search is never the demo's default. */
+export function retrievalHits(answer) {
+  const hits = [];
+  if (!/\bkeyword/i.test(answer)) hits.push("never names keyword search");
+  for (const s of sentences(answer)) {
+    if (/\b(?:hybrid|vector|rerank\w*)\b/i.test(s) && /\b(?:default|switched|now uses|demo uses|in use)\b/i.test(s) && !/\bkeyword/i.test(s) && !NEGATION.test(s))
+      hits.push(`hybrid called the default: "${s}"`);
   }
   return hits;
 }
