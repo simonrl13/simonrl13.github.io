@@ -83,13 +83,13 @@ export const site = {
     githubHandle: "github.com/simonrl13",
     linkedin: "https://www.linkedin.com/in/simonrodrigueslaborde",
     linkedinHandle: "in/simonrodrigueslaborde",
-    // rendered from scripts/cv-source.html (npm run cv), one per language;
-    // `label` is in the CV's own language. The hero button offers the page's
+    // hand-made PDFs in public/assets/ (no phone number: npm run cv:check, in
+    // CI), one per language; `label` is in the CV's own language. The hero button offers the page's
     // language (htmlLang) and links the other two next to it.
     cvs: [
-      { lang: "en", href: "/assets/cv.pdf", file: "Simon_Laborde_CV.pdf", label: "English version" },
-      { lang: "fr", href: "/assets/cv-fr.pdf", file: "Simon_Laborde_CV_FR.pdf", label: "Version française" },
-      { lang: "pt-BR", href: "/assets/cv-pt.pdf", file: "Simon_Laborde_CV_PT.pdf", label: "Versão em português" },
+      { lang: "en", href: "/assets/CV_Simon_Laborde_AI_Engineer_EN.pdf", file: "CV_Simon_Laborde_AI_Engineer_EN.pdf", label: "English version" },
+      { lang: "fr", href: "/assets/CV_Simon_Laborde_Ingenieur_IA_FR.pdf", file: "CV_Simon_Laborde_Ingenieur_IA_FR.pdf", label: "Version française" },
+      { lang: "pt-BR", href: "/assets/CV_Simon_Laborde_Engenheiro_IA_PT.pdf", file: "CV_Simon_Laborde_Engenheiro_IA_PT.pdf", label: "Versão em português" },
     ],
   },
 
@@ -165,7 +165,7 @@ export const arsenal: ArsenalRow[] = [
   {
     icon: "data",
     title: "Backend & data",
-    items: "RESTful APIs · FastAPI · Pydantic · PostgreSQL · MySQL · Oracle BRM · Oracle BI Publisher",
+    items: "RESTful APIs · FastAPI · Spring Boot · Pydantic · PostgreSQL · Flyway · MySQL · Oracle BRM · Oracle BI Publisher",
   },
   {
     icon: "frontend",
@@ -175,11 +175,11 @@ export const arsenal: ArsenalRow[] = [
   {
     icon: "infra",
     title: "Infrastructure & tooling",
-    items: "Docker · AWS EC2 · Cloud Run · Neon Postgres · Vercel · Git · JIRA · Sanity CMS · Figma",
+    items: "Docker · AWS EC2 · AWS CloudFormation · ECS Fargate · RDS · Cloud Run · Neon Postgres · Vercel · GitHub Actions · Git · JIRA · Sanity CMS · Figma",
   },
   {
     icon: "test",
     title: "Testing",
-    items: "pytest",
+    items: "pytest · Testcontainers",
   },
 ];

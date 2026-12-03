@@ -66,12 +66,15 @@ reaches the rendered page.
 
 ## CV
 
-`scripts/cv-source.html` is the CV's single source of truth.
+The public CVs are hand-made PDFs in `public/assets/` (EN, FR, PT), linked from
+`content/site.ts` (`links.cvs`). There is no source for them in the repo.
 
-- `npm run cv` → `public/assets/cv.pdf`, the public copy (no phone number; the
-  renderer refuses to write it if one slips in).
-- `npm run cv:full` → `cv-private/Simon_Laborde_CV_full.pdf` with the phone from
-  `CV_PHONE` in `.env.local`. The folder is gitignored and never published.
+- `npm run cv:check` → fails if any PDF in `public/assets/` contains a phone
+  number, or has no readable text to check (needs `pdftotext`, from
+  poppler-utils). CI runs it.
+- The old addresses (`/assets/cv.pdf`, `cv-fr.pdf`, `cv-pt.pdf`) redirect
+  permanently to the new files (`next.config.mjs`), so links already shared
+  keep working.
 
 ## Assets
 

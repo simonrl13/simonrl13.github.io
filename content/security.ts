@@ -69,7 +69,7 @@ export const securityPage = {
     },
     {
       title: "Personal data",
-      body: "The public CV is generated without a phone number — the generator refuses to build it otherwise — and the git history was rewritten to remove the number from every past commit.",
+      body: "The public CVs contain no phone number — CI reads every published PDF and fails if one does — and the git history was rewritten to remove the number from every past commit.",
     },
   ] satisfies SecurityItem[],
 

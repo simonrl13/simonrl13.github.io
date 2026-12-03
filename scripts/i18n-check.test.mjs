@@ -1,6 +1,6 @@
 /* Every translation of the site carries the same facts as the English: the
-   same numbers, month + year dates and "present", string by string (the
-   CV's comparator, scripts/cv-check.mjs). Run: npm test.
+   same numbers, month + year dates and "present", string by string
+   (scripts/i18n-facts.mjs). Run: npm test.
 
    Compares each locale's bundle with the English one field by field, and the
    projects as the page shows them (localizedProjects: card + dialog). */
@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { facts } from "./cv-check.mjs";
+import { facts } from "./i18n-facts.mjs";
 
 // compile the real bundles with the project's TypeScript (as grounding.test.mjs does)
 mkdirSync(path.join("node_modules", ".cache"), { recursive: true });
