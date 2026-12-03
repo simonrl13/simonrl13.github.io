@@ -36,5 +36,8 @@ next-env.d.ts
 # local verification artifacts
 /scripts/.shots
 
-# private CV with phone number (npm run cv:full) — never published
+# private CVs with the phone number — never published
 /cv-private/
+
+# Simon's CV drop folder — never committed (only public/assets/ CVs ship)
+/public/incoming-cvs/

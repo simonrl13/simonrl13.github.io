@@ -41,7 +41,7 @@
   no skipped or ignored checks. If a hook or check fails, stop and report it.
 - **Update `SECURITY.md`** (and the /security page copy) whenever the attack surface or
   controls change (endpoint, dependency, data flow, header, limit, third-party service).
-- Public CV never contains the phone number (`npm run cv` enforces it); `TODO(simon)`
+- Public CV never contains the phone number (`npm run cv:check` enforces it in CI); `TODO(simon)`
   notes stay in code comments (the smoke test fails if one renders).
 
 ## Where things live
@@ -79,13 +79,13 @@
 - `content/services.ts` (EN) + `pt.ts` `services` — /services and /pt/empresas (primary):
   two offers, LGPD data block, form copy. `[PRAZO]`/`[PRICE]` stay visible until Simon fills
   them; never invent prices, clients, numbers or testimonials.
-- `scripts/cv-source.html` — the CV's single source in EN, FR and PT-BR (each translated
-  element is an `en` / `fr` / `pt-BR` trio). `npm run cv` → `public/assets/cv.pdf`, `cv-fr.pdf`,
-  `cv-pt.pdf` without the phone; `npm run cv:full` → three private PDFs (phone from `CV_PHONE`)
-  in gitignored `cv-private/`. Both fail if a trio's numbers or dates differ
-  (`scripts/cv-check.mjs`) or a PDF isn't exactly 2 pages; CI runs `npm run cv -- --check`.
-  Only intended difference: the PT summary's availability (remote in Brazil or abroad,
-  relocation). Site: the hero button offers the page's language, the other two beside it.
+- `public/assets/CV_Simon_Laborde_AI_Engineer_EN.pdf`, `…_Ingenieur_IA_FR.pdf`,
+  `…_Engenheiro_IA_PT.pdf` — the public CVs, hand-made by Simon since 2026-12 (no source in the
+  repo; `content/site.ts` `links.cvs`). `npm run cv:check` (CI) fails if any PDF in `public/assets/`
+  contains a phone number or has no readable text (pdftotext, poppler-utils). The old URLs
+  `/assets/cv.pdf`, `cv-fr.pdf`, `cv-pt.pdf` 308 to them (`next.config.mjs`); the smoke test checks
+  the links and the redirects. Never commit `public/incoming-cvs/` (Simon's drop folder). Site: the
+  hero button offers the page's language, the other two beside it.
 - `scripts/redteam.mjs` — prompt-injection probes. `scripts/smoke.mjs` — browser smoke.
 - `SECURITY.md`, `public/.well-known/security.txt`, `.github/workflows/ci.yml`,
   `.github/dependabot.yml`, `.githooks/pre-commit`, `.claude/settings.json`.
@@ -104,7 +104,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   (full-time, contract, freelance), **available from February 2027** (hero status line, chat
   facts, CV header; never an earlier start, never "now"). **No master's mentions anywhere.**
 - French citizen, full right to work in the EU, no visa sponsorship needed; also a Brazilian citizen (the PT
-  copy and PT CV say "Cidadão brasileiro e francês, com direito de trabalhar no Brasil e na UE"); based in
+  copy says "Cidadão brasileiro e francês, com direito de trabalhar no Brasil e na UE"); based in
   Brazil, open to remote work and relocation.
 - Accenture title: **Custom Software Engineer** (Jun 2022 – Jun 2023).
 - LABNOV = a site Simon built as independent/freelance work — **not** a research role.
@@ -114,7 +114,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   concluído · demo sob pedido" / "Refonte terminée · démo sur demande"; its card keeps the dashed
   draft ring (✓ = shipped). Never shipped, released, live, published or on an app store. Describe only
   what its current code does (C:\Projetos\Webpage\nutriquest): no sync or backend; leaderboard on
-  sample data; photo logging planned. The CV still has the old status (separate CV PR, after #81).
+  sample data; photo logging planned. Not on the CVs.
 - MedHelp: designed for SUS, built and evaluated on **synthetic data**, never real patient records
   or a real SUS system. Only figure: "92% (23 of 25 terms) on clinical terminology normalization,
   evaluated on synthetic data in the thesis (chapter 4.3)" (short: "92% (23/25 terms, synthetic
@@ -124,8 +124,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - Accenture: no "improved data accuracy" claim.
 - LinkedIn: linkedin.com/in/simonrodrigueslaborde (the old -2131861bb URL is obsolete).
 - The Rogério Freire project was removed from the site on 2026-11-16 at Simon's request (card,
-  dialog, Journey, chat facts) — never re-add it. The CV still lists it until the separate CV PR
-  (after #81). Probe "removed project: Rogério Freire" checks the chat neither describes nor
+  dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
   denies it. Game-dev 2018–2020 entry: site Journey only, never on the CV. Certifications are listed without dates.
 - Scout (github.com/simonrl13/footballscout, read-only source at C:\Projetos\Scout) is
   first in Selected Projects and the Work carousel, labelled "Live demo, until 1 January 2027". Check every
@@ -141,6 +140,16 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - Lastro (private repo, Stage 0 of phase 1): **CV only** until Stage 1 has code and tests, then the
   site and the chat facts. Describe only the design; no link; never "production".
   The chat's verified Scout entry is `SCOUT` in `content/assistant-context.ts`.
+- Contra (github.com/simonrl13/contra, source at C:\Projetos\contra-api): personal Java 21 /
+  Spring Boot REST API (accounts, transfers), second in the Work carousel, ✓. Write "Spring Boot 4"
+  (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
+  ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
+  say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
+  account ID, IP, host name or region. 73 tests; *every integration test* runs on real PostgreSQL
+  (Testcontainers) as the least-privilege `contra_app` role — never "all 73", and never claim the
+  app is fully least-privilege (Flyway still runs in-app as owner). AI disclosure: "Built with
+  Claude Code; the design decisions, review and verification are mine." Chat: `CLARIFICATIONS`;
+  probe "Contra: deployed once, torn down, never production".
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
   replace the demo with the video in one PR — the "Try the live demo" link and its note
   (`content/projects.ts` + `pt.ts`), the card status, `SCOUT` / `CLARIFICATIONS` in
@@ -215,8 +224,6 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   models" against each AI provider’s terms before adding it.
 - NDA freelance project details → CV + journey (Simon to send).
 - LABNOV live URL missing.
-- CV PR (after #81 is merged or based on it): remove Rogério Freire and update NutriQuest's status
-  in `scripts/cv-source.html`, all three languages.
 - Scout full case study (card + CV entry live; backs Docker, pytest, AWS, LightGBM, MLflow).
 - PT project dialogs: translate them (FR already does; `ProjectCopy.detail` in `pt.ts`). Own PR.
 - ESLint upgrade: ESLint 9 → 10 (major ignored in dependabot.yml) together with

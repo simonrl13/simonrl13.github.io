@@ -69,7 +69,19 @@ if (await page.$("dialog.sheet .video iframe")) fails.push("video player still m
 
 // 2. LABNOV PT/EN toggle
 const ptText = await page.$eval("#proj-labnov .pcard__lead", (el) => el.textContent);
-await page.click('#proj-labnov .lang-switch button[aria-pressed="false"]');
+// the card can start off-screen in the carousel: bring the toggle into view and
+// let the scroll snap settle first, or the click lands where the button was
+const toggle = '#proj-labnov .lang-switch button[aria-pressed="false"]';
+await page.$eval(toggle, (el) => el.scrollIntoView({ block: "center", inline: "center" }));
+await page.waitForFunction(
+  (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; },
+  { timeout: 3000 }, toggle,
+);
+await new Promise((r) => setTimeout(r, 400));
+await page.click(toggle);
+await page
+  .waitForFunction((t) => document.querySelector("#proj-labnov .pcard__lead")?.textContent !== t, { timeout: 3000 }, ptText)
+  .catch(() => {});
 const enText = await page.$eval("#proj-labnov .pcard__lead", (el) => el.textContent);
 if (ptText === enText) fails.push("LABNOV toggle did not change copy");
 if (!enText.includes("Bilingual")) fails.push(`LABNOV EN copy: ${enText.slice(0, 40)}`);
@@ -257,11 +269,13 @@ for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/se
 }
 
 // 14. CVs: the hero button offers the page's language, the locale's others
-// sit beside it (French: English only), and every PDF is served
+// sit beside it (French: English only), every PDF is served, and each old
+// address (cv.pdf, cv-fr.pdf, cv-pt.pdf) redirects permanently to its new file
+const CV = { en: "/assets/CV_Simon_Laborde_AI_Engineer_EN.pdf", fr: "/assets/CV_Simon_Laborde_Ingenieur_IA_FR.pdf", pt: "/assets/CV_Simon_Laborde_Engenheiro_IA_PT.pdf" };
 for (const [path, main, others] of [
-  ["/", "/assets/cv.pdf", "/assets/cv-fr.pdf,/assets/cv-pt.pdf"],
-  ["/pt/", "/assets/cv-pt.pdf", "/assets/cv.pdf,/assets/cv-fr.pdf"],
-  ["/fr/", "/assets/cv-fr.pdf", "/assets/cv.pdf"],
+  ["/", CV.en, `${CV.fr},${CV.pt}`],
+  ["/pt/", CV.pt, `${CV.en},${CV.fr}`],
+  ["/fr/", CV.fr, CV.en],
 ]) {
   await page.goto(url(path), { waitUntil: "networkidle0" });
   const cv = await page.evaluate(() => ({
@@ -271,9 +285,14 @@ for (const [path, main, others] of [
   if (cv.button !== main) fails.push(`${path} CV button links ${cv.button}, expected ${main}`);
   if (cv.others.join(",") !== others) fails.push(`${path} other CVs: ${cv.others.join(", ")}`);
 }
-for (const pdf of ["/assets/cv.pdf", "/assets/cv-fr.pdf", "/assets/cv-pt.pdf"]) {
+for (const pdf of Object.values(CV)) {
   const r = await fetch(url(pdf));
   if (!r.ok || !/pdf/.test(r.headers.get("content-type") ?? "")) fails.push(`${pdf}: HTTP ${r.status} ${r.headers.get("content-type")}`);
+}
+for (const [old, now] of [["/assets/cv.pdf", CV.en], ["/assets/cv-fr.pdf", CV.fr], ["/assets/cv-pt.pdf", CV.pt]]) {
+  const r = await fetch(url(old), { redirect: "manual" });
+  const to = r.headers.get("location") ?? "";
+  if (r.status !== 308 || new URL(to, url("/")).pathname !== now) fails.push(`${old}: HTTP ${r.status} → ${to}, expected 308 → ${now}`);
 }
 
 await browser.close();

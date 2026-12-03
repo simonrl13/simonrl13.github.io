@@ -1199,7 +1199,8 @@ main .origin__cv-others a:hover { color: var(--brass); }
     line-height: 1.7;
     color: var(--green);
     overflow-x: auto;
-    white-space: pre;
+    /* wraps: a long log line (Contra) must not widen the card on a phone */
+    white-space: pre-wrap;
 }
 
 .carousel__ctrl {
@@ -1439,7 +1440,9 @@ main .origin__cv-others a:hover { color: var(--brass); }
 .contact__list li:first-child { border-top: 0; }
 .contact__k { color: var(--paper-dim); letter-spacing: .1em; }
 .contact__list a { font-size: 1.02rem; }
-.contact__cvs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.contact__cvs { display: flex; flex-wrap: wrap; gap: 6px 18px; min-width: 0; }
+/* the CV file names are long and have no spaces: let them wrap on a phone */
+.contact__cvs a { overflow-wrap: anywhere; }
 
 @media (max-width: 560px) {
     .contact__list li { grid-template-columns: 1fr; gap: 4px; }

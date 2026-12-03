@@ -215,10 +215,10 @@ const copy: Omit<Bundle, "services"> = {
       items:
         "Intégration de LLM et systèmes de prompts · conception de serveurs Model Context Protocol (MCP) · conception d’agents et de sous-agents · API Claude / Anthropic · observabilité des LLM (coût et latence par appel) · embeddings, recherche hybride et reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
     },
-    { icon: "data", title: "Backend et données", items: "API RESTful · FastAPI · Pydantic · PostgreSQL · MySQL · Oracle BRM · Oracle BI Publisher" },
+    { icon: "data", title: "Backend et données", items: "API RESTful · FastAPI · Spring Boot · Pydantic · PostgreSQL · Flyway · MySQL · Oracle BRM · Oracle BI Publisher" },
     { icon: "frontend", title: "Frontend et mobile", items: "Next.js · React · React Native · Expo · Tailwind · HTML/CSS sémantique" },
-    { icon: "infra", title: "Infrastructure et outils", items: "Docker · AWS EC2 · Cloud Run · Neon Postgres · Vercel · Git · JIRA · Sanity CMS · Figma" },
-    { icon: "test", title: "Tests", items: "pytest" },
+    { icon: "infra", title: "Infrastructure et outils", items: "Docker · AWS EC2 · AWS CloudFormation · ECS Fargate · RDS · Cloud Run · Neon Postgres · Vercel · GitHub Actions · Git · JIRA · Sanity CMS · Figma" },
+    { icon: "test", title: "Tests", items: "pytest · Testcontainers" },
   ],
 
   // course names stay English (site.training); only the dates are French
@@ -280,8 +280,26 @@ const copy: Omit<Bundle, "services"> = {
         stack: "Python · LightGBM · FastAPI · Pydantic · Postgres · MLflow · API Claude · MCP (stdio) · RAG · Cloud Run",
       },
     },
+    contra: {
+      tag: "02 · API bancaire, Java + AWS",
+      dialogTitle: "Contra — API de comptes et de virements",
+      status: "Déployée une fois sur AWS, puis démontée",
+      links: [
+        { label: "Code sur GitHub", href: "https://github.com/simonrl13/contra" },
+        { label: "Notes du déploiement AWS", href: "https://github.com/simonrl13/contra/blob/main/docs/deploy-notes.md" },
+      ],
+      lead: "Une API REST de comptes bancaires et de virements en Java 21 et Spring Boot 4 : grand livre en partie double, virements idempotents et verrouillage pessimiste, testée sur un vrai PostgreSQL et déployée une fois sur AWS avec CloudFormation, puis démontée.",
+      layers: ["AWS · ECS Fargate · RDS", "REST · erreurs RFC 9457", "Virements idempotents", "Grand livre partie double", "PostgreSQL 16 · Flyway"],
+      detail: {
+        body: "Une API REST de comptes bancaires et de virements, en Java 21 et Spring Boot 4 sur PostgreSQL 16, dont le schéma est géré par Flyway. Chaque virement écrit un débit et un crédit dans un grand livre en partie double, dans la même transaction que la mise à jour des soldes. Les virements sont idempotents : une nouvelle tentative avec la même Idempotency-Key renvoie le virement d’origine sans déplacer d’argent, et 8 requêtes simultanées avec une même clé ne déplacent l’argent qu’une fois. Des verrous pessimistes sur les lignes, toujours pris dans le même ordre, font que 200 virements simultanés sur 16 threads ne laissent aucun solde négatif. Les erreurs sont des réponses ProblemDetail RFC 9457. La base de données garde elle-même le grand livre en ajout seul : le rôle de l’application n’a ni UPDATE ni DELETE sur les virements et les écritures. Déployée une fois sur AWS avec CloudFormation (ECS Fargate derrière un Application Load Balancer, RDS PostgreSQL dans des sous-réseaux privés, Secrets Manager, identifiants de courte durée et aucune clé d’accès), testée via le load balancer (une nouvelle tentative idempotente, une erreur ProblemDetail 422, des soldes conformes au grand livre), puis démontée le jour même. Un projet d’apprentissage et de portfolio, réalisé en novembre 2026, sans authentification. Réalisé avec Claude Code ; les choix de conception, la relecture et la vérification sont les miens.",
+        role: "Projet indépendant — novembre 2026",
+        outcome:
+          "73 tests ; chaque test d’intégration tourne sur un vrai PostgreSQL (Testcontainers) avec un rôle aux droits minimaux ; 200 virements simultanés sur 16 threads ne laissent aucun solde négatif ; déployée une fois sur AWS avec CloudFormation, testée, puis démontée le jour même",
+        stack: "Java 21 · Spring Boot 4 · PostgreSQL 16 · Flyway · Testcontainers · Docker · GitHub Actions · AWS · CloudFormation · ECS Fargate · RDS · Secrets Manager",
+      },
+    },
     medhelp: {
-      tag: "02 · Aide à la décision clinique par IA",
+      tag: "03 · Aide à la décision clinique par IA",
       lead: "Un outil de NLP conçu pour le système de santé public brésilien (SUS), développé et évalué sur des données synthétiques, et non sur de vrais dossiers de patients : il normalise des notes cliniques et signale des examens de prévention à partir du profil et des antécédents du patient.",
       layers: ["Recommandation d’examens", "Normalisation par NLP", "Notes cliniques synthétiques"],
       skin: {
@@ -299,7 +317,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     nutriquest: {
-      tag: "03 · Suivi nutritionnel ludique",
+      tag: "04 · Suivi nutritionnel ludique",
       status: "Refonte terminée · démo sur demande",
       lead: "Une application mobile qui transforme le suivi des repas en jeu — séries, niveaux d’XP et défis hebdomadaires, en portugais du Brésil.",
       layers: ["UI mobile · séries, XP, défis", "Recherche d’aliments · TACO", "Stockage sur l’appareil"],
@@ -321,7 +339,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     labnov: {
-      tag: "04 · Plateforme de recherche bilingue",
+      tag: "05 · Plateforme de recherche bilingue",
       dialogTitle: "Laboratoire de recherche LABNOV",
       lead: "Site bilingue pour le laboratoire de recherche LABNOV de l’UFCG, avec synchronisation automatique des publications depuis la Plataforma Lattes (Brésil) et édition du contenu via Sanity CMS pour une équipe non technique.",
       layers: ["Site Next.js bilingue", "Modèle de contenu Sanity", "Synchro Lattes automatique"],
@@ -334,7 +352,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     financial: {
-      tag: "05 · Backend d’entreprise, Accenture",
+      tag: "06 · Backend d’entreprise, Accenture",
       title: "Optimisation de la facturation d’entreprise",
       dialogTitle: "Optimisation de la facturation d’entreprise — Accenture",
       lead: "Performance backend et automatisation du reporting sur une plateforme de facturation d’entreprise — analyse et optimisation de traitements batch, et remplacement d’étapes de reporting manuelles par des pipelines scriptés.",
@@ -402,7 +420,7 @@ const copy: Omit<Bundle, "services"> = {
       },
       {
         title: "Données personnelles",
-        body: "Le CV public est généré sans numéro de téléphone — le générateur refuse de le produire sinon — et l’historique git a été réécrit pour retirer le numéro de tous les anciens commits.",
+        body: "Les CV publics ne contiennent aucun numéro de téléphone — la CI lit chaque PDF publié et échoue si elle en trouve un — et l’historique git a été réécrit pour retirer le numéro de tous les anciens commits.",
       },
     ],
     limitations: [

@@ -20,6 +20,12 @@ const localeRedirects = [
   { source: `/${defaultLocale}`, destination: "/", permanent: true },
   { source: `/${defaultLocale}/:path+`, destination: "/:path+/", permanent: true },
 ];
+// the CVs' old addresses (2026-12: renamed), still in shared links and applications
+const cvRedirects = [
+  { source: "/assets/cv.pdf", destination: "/assets/CV_Simon_Laborde_AI_Engineer_EN.pdf", permanent: true },
+  { source: "/assets/cv-fr.pdf", destination: "/assets/CV_Simon_Laborde_Ingenieur_IA_FR.pdf", permanent: true },
+  { source: "/assets/cv-pt.pdf", destination: "/assets/CV_Simon_Laborde_Engenheiro_IA_PT.pdf", permanent: true },
+];
 
 const csp = [
   "default-src 'self'",
@@ -55,7 +61,7 @@ const securityHeaders = [
 const nextConfig = {
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   rewrites: async () => ({ afterFiles: localeRewrites }),
-  redirects: async () => localeRedirects,
+  redirects: async () => [...cvRedirects, ...localeRedirects],
   poweredByHeader: false,
   // images are pre-sized and compressed by hand; no optimizer needed
   images: { unoptimized: true },

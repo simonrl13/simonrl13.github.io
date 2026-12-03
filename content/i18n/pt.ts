@@ -186,10 +186,10 @@ export const pt: Bundle = {
       items:
         "Integração de LLMs e sistemas de prompts · design de servidores Model Context Protocol (MCP) · design de agentes e subagentes · APIs Claude / Anthropic · observabilidade de LLMs (custo e latência por chamada) · embeddings, busca híbrida e reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
     },
-    { icon: "data", title: "Backend e dados", items: "APIs RESTful · FastAPI · Pydantic · PostgreSQL · MySQL · Oracle BRM · Oracle BI Publisher" },
+    { icon: "data", title: "Backend e dados", items: "APIs RESTful · FastAPI · Spring Boot · Pydantic · PostgreSQL · Flyway · MySQL · Oracle BRM · Oracle BI Publisher" },
     { icon: "frontend", title: "Frontend e mobile", items: "Next.js · React · React Native · Expo · Tailwind · HTML/CSS semântico" },
-    { icon: "infra", title: "Infraestrutura e ferramentas", items: "Docker · AWS EC2 · Cloud Run · Neon Postgres · Vercel · Git · JIRA · Sanity CMS · Figma" },
-    { icon: "test", title: "Testes", items: "pytest" },
+    { icon: "infra", title: "Infraestrutura e ferramentas", items: "Docker · AWS EC2 · AWS CloudFormation · ECS Fargate · RDS · Cloud Run · Neon Postgres · Vercel · GitHub Actions · Git · JIRA · Sanity CMS · Figma" },
+    { icon: "test", title: "Testes", items: "pytest · Testcontainers" },
   ],
 
   // course names stay English; dates as on the PT CV
@@ -243,8 +243,18 @@ export const pt: Bundle = {
         ],
       },
     },
+    contra: {
+      tag: "02 · API bancária, Java + AWS",
+      status: "Deploy único na AWS, depois desmontado",
+      links: [
+        { label: "Código no GitHub", href: "https://github.com/simonrl13/contra" },
+        { label: "Notas do deploy na AWS", href: "https://github.com/simonrl13/contra/blob/main/docs/deploy-notes.md" },
+      ],
+      lead: "Uma API REST de contas bancárias e transferências em Java 21 e Spring Boot 4: razão contábil de partidas dobradas, transferências idempotentes e lock pessimista, testada em PostgreSQL real e com um deploy único na AWS via CloudFormation, depois desmontado.",
+      layers: ["AWS · ECS Fargate · RDS", "REST · erros RFC 9457", "Transferências idempotentes", "Partidas dobradas", "PostgreSQL 16 · Flyway"],
+    },
     medhelp: {
-      tag: "02 · Apoio à decisão clínica com IA",
+      tag: "03 · Apoio à decisão clínica com IA",
       lead: "Uma ferramenta de NLP projetada para o SUS, desenvolvida e avaliada com dados sintéticos, não com prontuários reais: normaliza anotações clínicas e sinaliza exames preventivos a partir do perfil e do histórico do paciente.",
       layers: ["Recomendação de exames", "Normalização com NLP", "Notas clínicas (sintéticas)"],
       skin: {
@@ -255,7 +265,7 @@ export const pt: Bundle = {
       },
     },
     nutriquest: {
-      tag: "03 · App de nutrição gamificado",
+      tag: "04 · App de nutrição gamificado",
       status: "Redesign concluído · demo sob pedido",
       lead: "Um app mobile que transforma o registro de refeições em jogo — sequências, níveis de XP e desafios semanais, em português do Brasil.",
       layers: ["UI mobile · XP e desafios", "Busca de alimentos · tabela TACO", "Dados no aparelho"],
@@ -271,12 +281,12 @@ export const pt: Bundle = {
       },
     },
     labnov: {
-      tag: "04 · Plataforma de pesquisa bilíngue",
+      tag: "05 · Plataforma de pesquisa bilíngue",
       lead: "Site bilíngue para o laboratório de pesquisa LABNOV, da UFCG, com sincronização automática de publicações a partir da Plataforma Lattes e edição de conteúdo pelo Sanity CMS para a equipe não técnica.",
       layers: ["Site bilíngue em Next.js", "Modelo de conteúdo Sanity", "Sync automático do Lattes"],
     },
     financial: {
-      tag: "05 · Backend corporativo, Accenture",
+      tag: "06 · Backend corporativo, Accenture",
       title: "Otimização de faturamento corporativo",
       lead: "Performance de backend e automação de relatórios em uma plataforma corporativa de faturamento — análise e ajuste de processos batch e troca de etapas manuais de relatório por pipelines em script.",
       layers: ["Relatórios no BI Publisher", "Rating e billing batch (C)", "Plataforma Oracle BRM"],
@@ -337,7 +347,7 @@ export const pt: Bundle = {
       },
       {
         title: "Dados pessoais",
-        body: "O CV público é gerado sem número de telefone — o gerador se recusa a criá-lo se houver um — e o histórico do git foi reescrito para remover o número de todos os commits antigos.",
+        body: "Os CVs públicos não têm número de telefone — o CI lê cada PDF publicado e falha se encontrar um — e o histórico do git foi reescrito para remover o número de todos os commits antigos.",
       },
     ],
     limitations: [

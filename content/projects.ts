@@ -130,8 +130,45 @@ export const projects: Project[] = [
     },
   },
   {
+    // Verified against github.com/simonrl13/contra (README, NOTES.md stages
+    // 7a/7b, docs/deploy-notes.md; 2026-12-03). Deployed to AWS ONCE and torn
+    // down the same day: never "production", "in production" or "live". No
+    // account ID, IP, host name or region here. The repo is on Spring Boot 4.2:
+    // write "Spring Boot 4". 73 tests; the unit tests don't touch a database,
+    // so only "every integration test" runs on PostgreSQL as contra_app.
+    id: "contra",
+    tag: "02 · Banking API, Java + AWS",
+    title: "Contra",
+    dialogTitle: "Contra — accounts and transfers API",
+    status: "Deployed to AWS once, then torn down",
+    lead: "A REST API for bank accounts and transfers in Java 21 and Spring Boot 4: a double-entry ledger, idempotent transfers and pessimistic locking, tested on real PostgreSQL and deployed to AWS once with CloudFormation, then torn down.",
+    skinClass: "pcard--term",
+    layers: [
+      "AWS · ECS Fargate · RDS",
+      "REST · RFC 9457 errors",
+      "Idempotent transfers",
+      "Double-entry ledger",
+      "PostgreSQL 16 · Flyway",
+    ],
+    skin: {
+      kind: "term",
+      log: "$ ./mvnw verify\n[ok]   73 tests · integration on PostgreSQL 16 (Testcontainers)\n[ok]   8 concurrent requests · one Idempotency-Key: money moved once\n",
+    },
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/simonrl13/contra" },
+      { label: "AWS deploy notes", href: "https://github.com/simonrl13/contra/blob/main/docs/deploy-notes.md" },
+    ],
+    detail: {
+      body: "A REST API for bank accounts and money transfers, in Java 21 and Spring Boot 4 on PostgreSQL 16, with the schema owned by Flyway. Every transfer writes a debit and a credit to a double-entry ledger in the same transaction as the balance updates. Transfers are idempotent: a retry with the same Idempotency-Key returns the original transfer and moves no money, and 8 concurrent requests with one key still move money once. Pessimistic row locks, always taken in the same order, mean 200 concurrent transfers on 16 threads leave no negative balance. Errors are RFC 9457 ProblemDetail responses. The database itself keeps the ledger append-only: the app’s role has no UPDATE or DELETE on transfers or ledger entries. Deployed to AWS once with CloudFormation (ECS Fargate behind an Application Load Balancer, RDS PostgreSQL in private subnets, Secrets Manager, short-lived credentials and no access keys), smoke-tested over the load balancer (an idempotent retry, a 422 ProblemDetail, balances matching the ledger), then torn down the same day. A learning and portfolio project, built in November 2026, with no authentication. Built with Claude Code; the design decisions, review and verification are mine.",
+      role: "Independent project — November 2026",
+      outcome:
+        "73 tests; every integration test runs on real PostgreSQL (Testcontainers) as a least-privilege role; 200 concurrent transfers on 16 threads leave no negative balance; deployed to AWS once with CloudFormation, smoke-tested, then torn down the same day",
+      stack: "Java 21 · Spring Boot 4 · PostgreSQL 16 · Flyway · Testcontainers · Docker · GitHub Actions · AWS · CloudFormation · ECS Fargate · RDS · Secrets Manager",
+    },
+  },
+  {
     id: "medhelp",
-    tag: "02 · AI clinical decision support",
+    tag: "03 · AI clinical decision support",
     title: "MedHelp",
     lead: "An NLP tool designed for Brazil’s public health system (SUS), built and evaluated on synthetic data, not real patient records: it normalizes clinical notes and flags preventive exams from patient demographics and history.",
     skinClass: "pcard--clinical",
@@ -157,7 +194,7 @@ export const projects: Project[] = [
   },
   {
     id: "nutriquest",
-    tag: "03 · gamified nutrition tracker",
+    tag: "04 · gamified nutrition tracker",
     title: "NutriQuest",
     accentTitle: true,
     status: "Redesign complete · demo on request",
@@ -193,7 +230,7 @@ export const projects: Project[] = [
   },
   {
     id: "labnov",
-    tag: "04 · bilingual research platform",
+    tag: "05 · bilingual research platform",
     title: "LABNOV",
     dialogTitle: "LABNOV Research Lab",
     lead: "Bilingual site for UFCG’s LABNOV research lab, with automatic publication sync from Brazil’s Plataforma Lattes and content editing through Sanity CMS for non-technical staff.",
@@ -220,7 +257,7 @@ export const projects: Project[] = [
   },
   {
     id: "financial",
-    tag: "05 · enterprise backend, Accenture",
+    tag: "06 · enterprise backend, Accenture",
     title: "Enterprise Billing Optimization",
     dialogTitle: "Enterprise Billing Optimization — Accenture",
     lead: "Backend performance and reporting-automation work on an enterprise billing platform — profiling and tuning batch processes and replacing manual reporting steps with scripted pipelines.",
