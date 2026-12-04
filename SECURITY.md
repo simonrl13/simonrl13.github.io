@@ -83,17 +83,17 @@ OWASP Top 10 (2021):
 - Dependency audits in CI (`npm audit --omit=dev --audit-level=high` blocks;
   the full audit is reported); Dependabot for npm and GitHub Actions.
 - Static analysis: CodeQL, `security-extended` queries.
-- **Known dev-only findings (logged 2026-10-15).** The full audit reports 5 high,
-  all one chain: `eslint-config-next@16.3.8` → `@next/eslint-plugin-next` →
-  `fast-glob@3.3.1` → `micromatch` → `braces@3.0.3`
-  ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm),
-  stack-exhaustion DoS on deeply nested glob patterns). Dev-only: it runs only in
-  `npm run lint` on repo-authored patterns, never in the build output or on
-  Vercel at runtime; the runtime audit (`--omit=dev`, the CI gate) is 0. No fix
-  exists yet: `braces` has no patched release, `eslint-config-next@16.4.1` still
-  pins `fast-glob@3.3.1`, and `npm audit fix` only offers a downgrade to 14.x.
-  Revisit with the ESLint 10 upgrade (ignored as a major in `.github/dependabot.yml`;
-  backlog in CLAUDE.md → Open) or as soon as a patched `braces` ships.
+- **Known dev-only finding (logged 2026-12-04).** The full audit reports 1
+  critical: `cross-spawn@7.0.6`, used by ESLint
+  ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+  command injection on Windows when spawning batch files). Not reachable here: ESLint
+  only spawns through it for `--env-info` and `--inspect-config` (fixed `npm`/`npx`
+  commands, no outside input), which no script or CI job runs; CI runs on Linux; it is
+  never in the build output or on Vercel. The runtime audit (`--omit=dev`, the CI
+  gate) is 0. The fix (`7.1.0`, released 2026-11-28) is newer than our two-week rule
+  for new releases; bump it once it is two weeks old (from 2026-12-12). The
+  older `braces` chain (via `eslint-config-next` → `fast-glob@3.3.1`) is still
+  installed but no longer reported by `npm audit`.
 - `main` is protected: the `verify`, `secret-scan` and `codeql` checks are
   required, no admin bypass. `node scripts/ci-wait.mjs <sha>` waits until every
   check run on a commit has completed and reports their final conclusions
@@ -202,8 +202,9 @@ OWASP Top 10 (2021):
   reduce it; the chat note asks visitors to verify with Simon directly.
 - **The injection tests are probes, not proof.** Six heuristic cases plus
   manual review of every answer.
-- **Dev-only advisory:** `braces` (via the ESLint tooling) has no non-breaking
-  fix upstream. It isn't shipped to the site; CI reports it without blocking.
+- **Dev-only advisory:** `cross-spawn` (via ESLint) waits for a fix that is two
+  weeks old (see Development safeguards). It isn't shipped to the site; CI reports
+  it without blocking.
 - **Git history:** rewritten on 2026-10-08 (git filter-repo) to remove the
   phone number from every commit; verified from a fresh clone. Old Vercel
   deployment URLs are covered by Vercel Standard Protection (anonymous
