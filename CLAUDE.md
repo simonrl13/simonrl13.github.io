@@ -226,6 +226,9 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - LABNOV live URL missing.
 - Scout full case study (card + CV entry live; backs Docker, pytest, AWS, LightGBM, MLflow).
 - PT project dialogs: translate them (FR already does; `ProjectCopy.detail` in `pt.ts`). Own PR.
+- **cross-spawn: bump on or after 2026-12-12** (two-week rule). Critical, dev-only (ESLint):
+  7.0.6 → the latest 7.1.x that is ≥14 days old (`npm update cross-spawn --before=<today−14d>`),
+  then drop the note in SECURITY.md → Development safeguards. Its own PR.
 - ESLint upgrade: ESLint 9 → 10 (major ignored in dependabot.yml) together with
   eslint-config-next; clears the dev-only braces/micromatch audit chain once a patched
   `braces` exists (logged in SECURITY.md → Development safeguards). Its own PR.
