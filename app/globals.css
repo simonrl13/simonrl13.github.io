@@ -1190,7 +1190,10 @@ main .origin__cv-others a:hover { color: var(--brass); }
 .plate__caption { margin-top: 8px; font-size: .72rem; color: var(--paper-dim); }
 
 /* -- Financial: terminal / data-trace -- */
-.pcard--term { border-top: 2px solid var(--paper-dim); background: #0E1725; }
+/* color: re-resolves the body text token here, so the light theme's dark-card
+   override (--paper-dim) reaches inherited text; otherwise it keeps the page's
+   dark ink on this dark card (2.3:1) */
+.pcard--term { border-top: 2px solid var(--paper-dim); background: #0E1725; color: var(--paper-dim); }
 .termlog {
     background: var(--ink);
     border: 1px solid var(--line);
