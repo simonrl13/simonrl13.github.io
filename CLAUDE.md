@@ -145,8 +145,8 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
   ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
   say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
-  account ID, IP, host name or region. 73 tests; *every integration test* runs on real PostgreSQL
-  (Testcontainers) as the least-privilege `contra_app` role — never "all 73", and never claim the
+  account ID, IP, host name or region. 79 tests (since contra#7); *every integration test* runs on real PostgreSQL
+  (Testcontainers) as the least-privilege `contra_app` role — never "all 79", and never claim the
   app is fully least-privilege (Flyway still runs in-app as owner). AI disclosure: "Built with
   Claude Code; the design decisions, review and verification are mine." Chat: `CLARIFICATIONS`;
   probe "Contra: deployed once, torn down, never production".

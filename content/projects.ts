@@ -130,11 +130,12 @@ export const projects: Project[] = [
     },
   },
   {
-    // Verified against github.com/simonrl13/contra (README, NOTES.md stages
+    // Verified against github.com/simonrl13/contra (README, CI "Tests run: 79", NOTES.md stages
     // 7a/7b, docs/deploy-notes.md; 2026-12-03). Deployed to AWS ONCE and torn
     // down the same day: never "production", "in production" or "live". No
     // account ID, IP, host name or region here. The repo is on Spring Boot 4.2:
-    // write "Spring Boot 4". 73 tests; the unit tests don't touch a database,
+    // write "Spring Boot 4". 79 tests (contra#7 added the ProblemDetail
+    // contract tests); the unit and web-slice tests don't touch a database,
     // so only "every integration test" runs on PostgreSQL as contra_app.
     id: "contra",
     tag: "02 · Banking API, Java + AWS",
@@ -152,7 +153,7 @@ export const projects: Project[] = [
     ],
     skin: {
       kind: "term",
-      log: "$ ./mvnw verify\n[ok]   73 tests · integration on PostgreSQL 16 (Testcontainers)\n[ok]   8 concurrent requests · one Idempotency-Key: money moved once\n",
+      log: "$ ./mvnw verify\n[ok]   79 tests · integration on PostgreSQL 16 (Testcontainers)\n[ok]   8 concurrent requests · one Idempotency-Key: money moved once\n",
     },
     links: [
       { label: "Source on GitHub", href: "https://github.com/simonrl13/contra" },
@@ -162,7 +163,7 @@ export const projects: Project[] = [
       body: "A REST API for bank accounts and money transfers, in Java 21 and Spring Boot 4 on PostgreSQL 16, with the schema owned by Flyway. Every transfer writes a debit and a credit to a double-entry ledger in the same transaction as the balance updates. Transfers are idempotent: a retry with the same Idempotency-Key returns the original transfer and moves no money, and 8 concurrent requests with one key still move money once. Pessimistic row locks, always taken in the same order, mean 200 concurrent transfers on 16 threads leave no negative balance. Errors are RFC 9457 ProblemDetail responses. The database itself keeps the ledger append-only: the app’s role has no UPDATE or DELETE on transfers or ledger entries. Deployed to AWS once with CloudFormation (ECS Fargate behind an Application Load Balancer, RDS PostgreSQL in private subnets, Secrets Manager, short-lived credentials and no access keys), smoke-tested over the load balancer (an idempotent retry, a 422 ProblemDetail, balances matching the ledger), then torn down the same day. A learning and portfolio project, built in November 2026, with no authentication. Built with Claude Code; the design decisions, review and verification are mine.",
       role: "Independent project — November 2026",
       outcome:
-        "73 tests; every integration test runs on real PostgreSQL (Testcontainers) as a least-privilege role; 200 concurrent transfers on 16 threads leave no negative balance; deployed to AWS once with CloudFormation, smoke-tested, then torn down the same day",
+        "79 tests; every integration test runs on real PostgreSQL (Testcontainers) as a least-privilege role; 200 concurrent transfers on 16 threads leave no negative balance; deployed to AWS once with CloudFormation, smoke-tested, then torn down the same day",
       stack: "Java 21 · Spring Boot 4 · PostgreSQL 16 · Flyway · Testcontainers · Docker · GitHub Actions · AWS · CloudFormation · ECS Fargate · RDS · Secrets Manager",
     },
   },
