@@ -141,7 +141,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   site and the chat facts. Describe only the design; no link; never "production".
   The chat's verified Scout entry is `SCOUT` in `content/assistant-context.ts`.
 - Contra (github.com/simonrl13/contra, source at C:\Projetos\contra-api): personal Java 21 /
-  Spring Boot REST API (accounts, transfers), second in the Work carousel, ✓. Write "Spring Boot 4"
+  Spring Boot REST API (accounts, transfers), third in the Work carousel, ✓. Write "Spring Boot 4"
   (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
   ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
   say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
@@ -150,6 +150,15 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   app is fully least-privilege (Flyway still runs in-app as owner). AI disclosure: "Built with
   Claude Code; the design decisions, review and verification are mine." Chat: `CLARIFICATIONS`;
   probe "Contra: deployed once, torn down, never production".
+- disease-ner-qlora (github.com/simonrl13/disease-ner-qlora, public): pre-registered QLoRA fine-tuning
+  (PEFT, 4-bit NF4) of the open-weight Qwen3-4B-Instruct-2507 for disease-mention extraction (NCBI Disease),
+  trained on an 8 GB laptop GPU (RTX 5050 Laptop; deviation D2: it spilled into shared system memory). Second
+  in the Work carousel (metrics skin, ✓). Test micro-F1 0.4016 (zero-shot base) → 0.8762 (QLoRA), +0.4747,
+  paired-bootstrap 95% CI [0.4387, 0.5101]: "fine-tuning helped" is met. Check figures against its README and
+  `docs/test_results.json`. An experiment: never "production", "live" or "state of the art". **No comparison
+  with BioBERT or any published model in either direction**: its scoring differs, so the figures aren't
+  comparable (never "never approaches" either: the numbers are close). Pre-registration, amendments and
+  deviations are public: say so. Chat: `CLARIFICATIONS`; probes "disease-ner-qlora: …" and "fit: fine-tuning".
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
   replace the demo with the video in one PR — the "Try the live demo" link and its note
   (`content/projects.ts` + `pt.ts`), the card status, `SCOUT` / `CLARIFICATIONS` in

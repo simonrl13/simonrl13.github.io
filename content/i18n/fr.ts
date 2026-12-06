@@ -144,7 +144,7 @@ const copy: Omit<Bundle, "services"> = {
     description:
       "Simon Laborde — ingénieur backend et full-stack qui conçoit des fonctionnalités d’IA vérifiées avant leur mise en ligne. Portfolio, expérience et contact.",
     roleLine:
-      "Ingénieur backend et full-stack qui conçoit des fonctionnalités d’IA <strong>vérifiées avant leur mise en&nbsp;ligne</strong> : évaluations, garde-fous et réponses ancrées dans les&nbsp;sources.",
+      "Ingénieur backend et full-stack qui conçoit des fonctionnalités d’IA (agents LLM, RAG et fine-tuning) <strong>vérifiées avant leur mise en&nbsp;ligne</strong> : évaluations, garde-fous et réponses ancrées dans les&nbsp;sources.",
     thesis:
       "Je fais le lien entre des systèmes complexes et les personnes qui en dépendent — avec un accent sur les outils basés sur des LLM.",
     status: {
@@ -213,7 +213,7 @@ const copy: Omit<Bundle, "services"> = {
       icon: "ai",
       title: "IA / LLM",
       items:
-        "Intégration de LLM et systèmes de prompts · conception de serveurs Model Context Protocol (MCP) · conception d’agents et de sous-agents · API Claude / Anthropic · observabilité des LLM (coût et latence par appel) · embeddings, recherche hybride et reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
+        "Intégration de LLM et systèmes de prompts · conception de serveurs Model Context Protocol (MCP) · conception d’agents et de sous-agents · API Claude / Anthropic · observabilité des LLM (coût et latence par appel) · embeddings, recherche hybride et reranking · fine-tuning QLoRA / LoRA · PyTorch · Hugging Face Transformers · PEFT · quantification 4 bits · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
     },
     { icon: "data", title: "Backend et données", items: "API RESTful · FastAPI · Spring Boot · Pydantic · PostgreSQL · Flyway · MySQL · Oracle BRM · Oracle BI Publisher" },
     { icon: "frontend", title: "Frontend et mobile", items: "Next.js · React · React Native · Expo · Tailwind · HTML/CSS sémantique" },
@@ -280,8 +280,34 @@ const copy: Omit<Bundle, "services"> = {
         stack: "Python · LightGBM · FastAPI · Pydantic · Postgres · MLflow · API Claude · MCP (stdio) · RAG · Cloud Run",
       },
     },
+    diseasener: {
+      tag: "02 · Expérience de fine-tuning de LLM",
+      dialogTitle: "disease-ner-qlora — fine-tuning d’un LLM open-weight",
+      status: "Expérience préenregistrée · résultats publiés",
+      links: [
+        { label: "Code sur GitHub", href: "https://github.com/simonrl13/disease-ner-qlora" },
+        { label: "Préenregistrement", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/PREREGISTRATION.md" },
+        { label: "Écarts", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/DEVIATIONS.md" },
+      ],
+      lead: "Fine-tuning QLoRA d’un LLM open-weight (Qwen3-4B, 4 bits) pour extraire les mentions de maladies d’abstracts PubMed, entraîné sur un GPU portable de 8 Go — préenregistré avant tout score, avec chaque amendement et chaque écart publiés.",
+      layers: ["Protocole préenregistré", "Test bootstrap apparié", "Adaptateur QLoRA · PEFT", "Qwen3-4B · 4 bits NF4", "Corpus NCBI Disease"],
+      skin: {
+        readings: [
+          { dt: "Micro-F1 du test, base", value: "0,40" },
+          { dt: "Micro-F1 du test, QLoRA", value: "0,88" },
+          { dt: "Gain, IC à 95 % 0,44–0,51", value: "+0,47" },
+        ],
+      },
+      detail: {
+        body: "Le fine-tuning QLoRA aide-t-il un petit LLM open-weight à extraire des mentions de maladies ? Le modèle, Qwen3-4B-Instruct-2507 chargé en 4 bits NF4, lit une phrase d’un abstract PubMed (corpus NCBI Disease) et renvoie les mentions de maladies sous forme de liste JSON ; le score est le micro-F1 au niveau des entités, sur correspondance exacte des spans. Le protocole a été préenregistré avant tout téléchargement de données, toute sortie du modèle et tout score : hyperparamètres choisis sur le jeu de dev uniquement, jeu de test évalué une seule fois par système, et contrôles de fuite entre les jeux. Chaque amendement et chaque écart est public dans le dépôt, y compris le passage de l’entraînement sur un GPU portable de 8 Go (RTX 5050 Laptop), dont il a dépassé la mémoire, si bien que le pilote a utilisé la mémoire système partagée. Sur les 940 phrases de test, le micro-F1 passe de 0,4016 pour le modèle de base en zero-shot à 0,8762 après QLoRA : un gain de 0,4747, avec un intervalle de confiance à 95 % par bootstrap apparié de [0,4387 ; 0,5101], si bien que le critère préenregistré « le fine-tuning a aidé » est rempli. L’intervalle est calculé sur les phrases, et les phrases d’un même abstract sont corrélées : il peut donc être trop étroit. Le score diffère des protocoles publiés en NER biomédicale, si bien que les chiffres ne sont pas comparables aux leurs, et aucune affirmation d’état de l’art ou de parité n’est faite. Une expérience, pas un produit.",
+        role: "Projet indépendant — novembre–décembre 2026",
+        outcome:
+          "Micro-F1 sur le test de 0,4016 (modèle de base, zero-shot) à 0,8762 (QLoRA) : +0,4747, IC à 95 % par bootstrap apparié [0,4387 ; 0,5101], si bien que le critère préenregistré « le fine-tuning a aidé » est rempli ; 0 sortie invalide ; chaque amendement et chaque écart publiés ; CI avec tests et CodeQL",
+        stack: "Python · PyTorch · Hugging Face Transformers · PEFT · bitsandbytes (4 bits NF4) · QLoRA · Qwen3-4B · pytest · GitHub Actions",
+      },
+    },
     contra: {
-      tag: "02 · API bancaire, Java + AWS",
+      tag: "03 · API bancaire, Java + AWS",
       dialogTitle: "Contra — API de comptes et de virements",
       status: "Déployée une fois sur AWS, puis démontée",
       links: [
@@ -299,7 +325,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     medhelp: {
-      tag: "03 · Aide à la décision clinique par IA",
+      tag: "04 · Aide à la décision clinique par IA",
       lead: "Un outil de NLP conçu pour le système de santé public brésilien (SUS), développé et évalué sur des données synthétiques, et non sur de vrais dossiers de patients : il normalise des notes cliniques et signale des examens de prévention à partir du profil et des antécédents du patient.",
       layers: ["Recommandation d’examens", "Normalisation par NLP", "Notes cliniques synthétiques"],
       skin: {
@@ -317,7 +343,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     nutriquest: {
-      tag: "04 · Suivi nutritionnel ludique",
+      tag: "05 · Suivi nutritionnel ludique",
       status: "Refonte terminée · démo sur demande",
       lead: "Une application mobile qui transforme le suivi des repas en jeu — séries, niveaux d’XP et défis hebdomadaires, en portugais du Brésil.",
       layers: ["UI mobile · séries, XP, défis", "Recherche d’aliments · TACO", "Stockage sur l’appareil"],
@@ -339,7 +365,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     labnov: {
-      tag: "05 · Plateforme de recherche bilingue",
+      tag: "06 · Plateforme de recherche bilingue",
       dialogTitle: "Laboratoire de recherche LABNOV",
       lead: "Site bilingue pour le laboratoire de recherche LABNOV de l’UFCG, avec synchronisation automatique des publications depuis la Plataforma Lattes (Brésil) et édition du contenu via Sanity CMS pour une équipe non technique.",
       layers: ["Site Next.js bilingue", "Modèle de contenu Sanity", "Synchro Lattes automatique"],
@@ -352,7 +378,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     financial: {
-      tag: "06 · Backend d’entreprise, Accenture",
+      tag: "07 · Backend d’entreprise, Accenture",
       title: "Optimisation de la facturation d’entreprise",
       dialogTitle: "Optimisation de la facturation d’entreprise — Accenture",
       lead: "Performance backend et automatisation du reporting sur une plateforme de facturation d’entreprise — analyse et optimisation de traitements batch, et remplacement d’étapes de reporting manuelles par des pipelines scriptés.",
