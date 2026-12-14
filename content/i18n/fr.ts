@@ -398,7 +398,7 @@ const copy: Omit<Bundle, "services"> = {
     description:
       "Comment simonlaborde.com et son assistant IA sont protégés : limites de dépenses, contrôle des entrées, tests d’injection de prompt, en-têtes de sécurité, contrôles de CI et limites connues.",
     intro:
-      "Ce portfolio fait tourner un assistant IA en direct, dont chaque réponse coûte de l’argent réel : il est donc construit comme un petit service de production. Voici ce qui le protège, en termes simples — et ce qui ne le protège pas encore.",
+      "Ce portfolio fait tourner un assistant IA en direct, dont chaque réponse coûte de l’argent réel : il est donc construit comme un petit service en ligne. Voici ce qui le protège, en termes simples — et ce qui ne le protège pas encore.",
     items: [
       {
         title: "Limites de dépenses de l’assistant IA",

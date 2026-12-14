@@ -123,7 +123,9 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   rule-based FastAPI service (C:\Projetos\Medhelper) — no scikit-learn, pandas or NumPy.
   Role line: "Undergraduate thesis project".
 - Accenture: no "improved data accuracy" claim. It **was production**: backend code (C, PL/SQL) on a
-  live high-volume billing system for a financial-services client.
+  live high-volume billing system for a financial-services client. Its performance figures are under
+  NDA: never state one, on the site, in the chat or on a CV.
+- Contra is Java: never list it as Python or Python-backend work (the chat facts say so).
 - "Production" wording: true of the Accenture work only. Never for Scout (a live demo), Lastro,
   Contra or any other personal project, the thesis, or LABNOV. The chat enforces it
   (`CLARIFICATIONS`); `productionClaims` in `scripts/probe-rules.mjs` checks it.

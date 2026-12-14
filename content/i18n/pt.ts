@@ -317,7 +317,7 @@ export const pt: Bundle = {
     description:
       "Como o simonlaborde.com e o seu assistente de IA são protegidos: limites de gasto, validação de entrada, testes de prompt injection, cabeçalhos de segurança, checagens de CI e limitações conhecidas.",
     intro:
-      "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço de produção. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
+      "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço no ar. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
     items: [
       {
         title: "Limites de gasto no assistente de IA",

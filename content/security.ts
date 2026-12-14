@@ -20,7 +20,7 @@ export const securityPage = {
   description:
     "How simonlaborde.com and its AI assistant are protected: spending limits, input checks, prompt-injection tests, security headers, CI gates and known limitations.",
   intro:
-    "This portfolio runs a live AI assistant that costs real money on every answer, so it’s built like a small production service. Here is what protects it, in plain language — and what doesn’t yet.",
+    "This portfolio runs a live AI assistant that costs real money on every answer, so it’s built like a small live service. Here is what protects it, in plain language — and what doesn’t yet.",
 
   items: [
     {
