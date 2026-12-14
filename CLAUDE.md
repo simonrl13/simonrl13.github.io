@@ -101,8 +101,9 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 
 ## Facts to keep right
 - Availability: open to AI and software engineering roles, remote or on-site in the EU
-  (full-time, contract, freelance), **available from February 2027** (hero status line, chat
-  facts, CV header; never an earlier start, never "now"). **No master's mentions anywhere.**
+  (full-time, contract, freelance): **remote work available now; on-site in Europe from
+  January 2027** (hero status line, chat facts, CV header; never on-site earlier, no other
+  date). **No master's mentions anywhere.**
 - French citizen, full right to work in the EU, no visa sponsorship needed; also a Brazilian citizen (the PT
   copy says "Cidadão brasileiro e francês, com direito de trabalhar no Brasil e na UE"); based in
   Brazil, open to remote work and relocation.
@@ -121,7 +122,11 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   data)") — never cite the repo's 8-case gold set as its source. No recall claim. Stack: a
   rule-based FastAPI service (C:\Projetos\Medhelper) — no scikit-learn, pandas or NumPy.
   Role line: "Undergraduate thesis project".
-- Accenture: no "improved data accuracy" claim.
+- Accenture: no "improved data accuracy" claim. It **was production**: backend code (C, PL/SQL) on a
+  live high-volume billing system for a financial-services client.
+- "Production" wording: true of the Accenture work only. Never for Scout (a live demo), Lastro,
+  Contra or any other personal project, the thesis, or LABNOV. The chat enforces it
+  (`CLARIFICATIONS`); `productionClaims` in `scripts/probe-rules.mjs` checks it.
 - LinkedIn: linkedin.com/in/simonrodrigueslaborde (the old -2131861bb URL is obsolete).
 - The Rogério Freire project was removed from the site on 2026-11-16 at Simon's request (card,
   dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
