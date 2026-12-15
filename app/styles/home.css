@@ -1,0 +1,290 @@
+/* =========================================================
+   Home: hero (claim + figure tape), the ledger, the assistant
+   with its guard path, journey, arsenal, contact.
+   ========================================================= */
+
+/* ---- hero: the role line is the headline ---- */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 61px);
+    overflow: hidden;
+    background: radial-gradient(70rem 34rem at 88% 108%, rgba(95, 211, 154, .14), transparent 62%), var(--bg);
+}
+.hero__body { padding-top: clamp(32px, 6.5vw, 88px); padding-bottom: clamp(28px, 4vw, 44px); }
+.hero__id { margin-bottom: clamp(16px, 2.6vw, 28px); font-size: .76rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.hero__id span { color: var(--dim); }
+.hero__claim {
+    max-width: 30em;
+    font-family: var(--font-display);
+    font-weight: 380;
+    font-size: clamp(2rem, 4.5vw, 4.15rem);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    color: var(--dim);
+}
+.hero__claim .w { position: relative; display: inline-block; }
+.hero__claim strong { font-weight: inherit; color: var(--fg); }
+/* the underline under "checked before they ship", one word at a time */
+.hero__claim strong .w::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: -.3em;
+    bottom: .02em;
+    height: .07em;
+    background: var(--acc);
+    transform-origin: left;
+}
+.hero__claim strong .w--end::after { right: 0; }
+
+.hero__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
+    gap: 20px clamp(24px, 3vw, 44px);
+    align-items: start;
+    margin-top: clamp(26px, 3.6vw, 44px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line-2);
+    font-size: .92rem;
+    color: var(--dim);
+}
+.status { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; }
+.status strong { font-weight: 600; color: var(--fg); }
+.status span:last-child { grid-column: 2; }
+.status__dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); }
+.status__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--acc); opacity: 0; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; max-width: 27rem; }
+.hero__cv-others { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .84rem; }
+.hero__cv-others a { padding: 12px 0; }
+
+/* ---- the tape: every measured figure, large; it travels as the page scrolls ---- */
+.tape { margin-top: auto; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tape::-webkit-scrollbar { display: none; }
+.tape__track { display: flex; width: max-content; }
+.tape__track li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 28px) clamp(22px, 3.2vw, 52px) clamp(18px, 2.4vw, 30px); border-right: 1px solid var(--line); }
+.tape__val { font-size: clamp(3.2rem, 7.6vw, 7rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tape__val small { margin-left: .06em; font-size: .42em; letter-spacing: -.02em; color: var(--dim); }
+.tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
+.tape__src { display: flex; align-items: center; gap: 6px; font-size: .7rem; }
+.tape__src .mark { width: 1.15em; height: 1.15em; }
+@keyframes tape { to { transform: translateX(min(0px, calc(100vw - 100%))); } }
+
+/* ---- the ledger: one row per project, evidence on the right ---- */
+.work { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
+.work > h2 { margin-bottom: clamp(24px, 3.4vw, 40px); }
+.row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+    gap: 18px clamp(24px, 3.5vw, 56px);
+    align-items: start;
+    padding: clamp(24px, 3vw, 40px) 0;
+    border-top: 1px solid var(--fg);
+}
+.row__tag { color: var(--dim); }
+.row h3 {
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    width: fit-content;
+    margin: 6px 0 12px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+.row h3 .mark { width: .68em; height: .68em; }
+.row__link { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; text-decoration-thickness: 2px; }
+/* the whole row opens the case study; the row's other links sit above it */
+.row__link::after { content: ""; position: absolute; inset: 0; }
+.row .links { position: relative; z-index: 1; width: fit-content; }
+.row__body { color: var(--dim); }
+.row__body > p:first-child { color: var(--fg); }
+.row__body:last-child { grid-column: 2 / -1; max-width: 70ch; }
+.row__stack { margin-top: 12px; font-size: .74rem; line-height: 1.7; }
+.row__open { margin-top: 14px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+.row__open span { display: inline-block; transition: transform .25s var(--ease-out); }
+.row .mark--draft { transition: transform .6s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+    .row:hover .row__link { text-decoration-color: var(--acc); }
+    .row:hover .row__open span { transform: translateX(6px); }
+    .row:hover .mark--draft { transform: rotate(90deg); }
+}
+
+/* ---- ask: the guard path and the assistant ---- */
+.ask { padding: clamp(56px, 8vw, 112px) 0; }
+.ask__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.ask__intro > p:not(.eyebrow) { max-width: 46ch; margin-top: 14px; color: var(--dim); }
+
+.guard { margin-top: clamp(24px, 3.6vw, 40px); }
+.guard__node { position: relative; display: grid; grid-template-columns: 13px 1.6rem minmax(0, 1fr); gap: 0 14px; align-items: start; min-height: 56px; }
+/* the trace to the next node */
+.guard__node:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 28px; bottom: -22px; width: 1px; background: var(--line-2); }
+.guard__dot { position: relative; z-index: 1; width: 13px; height: 13px; margin-top: 21px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--bg); }
+.guard__dot::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; background: var(--acc); }
+.guard__idx { padding-top: 19px; font-size: .7rem; color: var(--dim); }
+.guard__label { padding: 15px 0; font-weight: 500; line-height: 1.4; }
+[data-state="done"] .guard__node:last-child .guard__label { text-decoration-color: var(--acc); }
+
+.chat { padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.chat__form { display: flex; gap: 10px; }
+.chat__field { position: relative; flex: 1; min-width: 0; }
+.chat__input {
+    width: 100%;
+    height: 64px;
+    padding: 0 18px;
+    border: 1.5px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--bg);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--fg);
+}
+.chat__input:focus-visible { outline-offset: 2px; border-color: var(--acc); }
+.chat__ghost {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 19.5px;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    white-space: nowrap;
+    color: var(--dim);
+    pointer-events: none;
+    transition: opacity .16s ease;
+}
+.chat__field:focus-within .chat__ghost { opacity: .45; }
+.chat__caret { flex: none; width: 2px; height: 1.25em; margin-left: 3px; background: var(--acc); }
+.chat__send { height: 64px; padding: 0 24px; border: 0; border-radius: 8px; background: var(--acc); color: #0B0C0E; font-weight: 600; cursor: pointer; transition: opacity .16s ease; }
+.chat__send:disabled { opacity: .45; cursor: default; }
+.chat__suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chat__suggestions button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    font-size: .9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .16s ease, background-color .16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .chat__suggestions button:hover:not(:disabled) { border-color: var(--acc); background: var(--bg); }
+}
+.chat__log { display: grid; gap: 18px; max-height: 60vh; overflow-y: auto; }
+.chat__log:not(:empty) { margin-top: 22px; }
+.chat__msg { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 12px; }
+.chat__role { padding-top: .3em; color: var(--dim); }
+.chat__msg--user p { color: var(--dim); }
+.chat__msg p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat__thinking { color: var(--dim); }
+.chat__note { max-width: 70ch; margin-top: 12px; font-size: .8rem; line-height: 1.5; color: var(--dim); }
+.chat__note + .chat__note { margin-top: 6px; }
+.chat__note a { display: inline-block; padding: 13px 0; color: var(--fg); }
+
+/* ---- journey ---- */
+.journey > li { display: grid; grid-template-columns: 11rem minmax(0, 64ch); gap: 8px clamp(24px, 4vw, 56px); padding: 22px 0; border-top: 1px solid var(--line); }
+.journey__when { padding-top: .35em; color: var(--dim); }
+.journey h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+.journey__org { margin-bottom: 6px; font-size: .92rem; color: var(--dim); }
+.journey p { color: var(--dim); }
+
+/* ---- arsenal, credentials, languages ---- */
+.arsenal > div { display: grid; grid-template-columns: 11rem minmax(0, 80ch); gap: 4px clamp(24px, 4vw, 56px); padding: 16px 0; border-top: 1px solid var(--line); }
+.arsenal dt { font-weight: 600; }
+.arsenal dd { color: var(--dim); }
+.creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); margin-top: clamp(32px, 5vw, 56px); padding-top: 28px; border-top: 1px solid var(--fg); }
+.creds h3 { margin-bottom: 10px; font-size: 1.05rem; }
+.creds li { padding: 5px 0; font-size: .92rem; color: var(--dim); }
+.creds__intro { margin-bottom: 8px; font-size: .86rem; color: var(--dim); }
+.meter li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 14px; align-items: center; color: var(--fg); }
+.meter .mono { color: var(--dim); }
+.meter__bar { display: flex; gap: 3px; }
+.meter__bar i { width: 14px; height: 6px; border-radius: 1px; background: var(--line); }
+.meter__bar i.is-on { background: var(--acc); }
+
+/* ---- contact ---- */
+.contact > h2 { margin-bottom: clamp(20px, 3vw, 32px); }
+.contact__intro { max-width: 34ch; font-family: var(--font-display); font-weight: 380; font-size: clamp(1.5rem, 2.8vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; }
+.contact__rights { max-width: 62ch; margin-top: 16px; color: var(--dim); }
+.contact__mail {
+    display: inline-block;
+    margin-top: clamp(24px, 4vw, 44px);
+    padding: 10px 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 4.6vw, 3.9rem);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: .05em;
+}
+.contact__mail span { display: inline-block; color: var(--acc); transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+    .contact__mail:hover span { transform: translateX(.18em); }
+}
+.contact__list { margin-top: clamp(24px, 4vw, 40px); border-bottom: 1px solid var(--line); }
+.contact__list li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 clamp(24px, 4vw, 56px); align-items: center; min-height: 52px; border-top: 1px solid var(--line); }
+.contact__list .mono { color: var(--dim); }
+.contact__list a { padding: 13px 0; overflow-wrap: anywhere; }
+.contact__cvs { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+@media (max-width: 900px) {
+    .hero__meta, .row, .ask__grid { grid-template-columns: 1fr; }
+    .row__body:last-child { grid-column: auto; }
+    .figs { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+    .creds { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .journey > li, .arsenal > div { grid-template-columns: 1fr; }
+    .contact__list li { grid-template-columns: 5.2rem 1fr; gap: 0 12px; }
+    .chat__form { flex-wrap: wrap; }
+    .chat__field { flex-basis: 100%; }
+    .chat__send { flex: 1; height: 52px; }
+    .chat__input, .chat__ghost { font-size: 1.1rem; }
+}
+
+/* =========================================================
+   Motion. The entrance plays once per tab session
+   (data-drawn, set in app/document.tsx); the rest follows the
+   scroll, so nothing moves on its own for long.
+   ========================================================= */
+@keyframes ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+@keyframes lit { from { opacity: 0; transform: scale(.3); } }
+@keyframes hit { 0%, 55%, 100% { opacity: 0; transform: scale(.3); } 12%, 30% { opacity: 1; transform: scale(1); } }
+
+.guard__dot::after { opacity: 0; }
+.guard__node:first-child .guard__dot::after, [data-state="done"] .guard__dot::after { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* the claim itself is there from the first paint (it is the page's largest
+       text: fading it in would delay it); what moves is the check under it,
+       then the evidence arriving */
+    :root:not([data-drawn]) .hero__claim strong .w::after { animation: grow-x .5s var(--ease-out) both; animation-delay: calc(.35s + (var(--i) - var(--k0, 0)) * 140ms); }
+    :root:not([data-drawn]) .hero__meta { animation: rise .7s var(--ease-out) .25s both; }
+    :root:not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
+    :root:not([data-drawn]) .tape__src .mark { animation: pop .45s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 110ms); }
+    :root:not([data-drawn]) .status__dot::after { animation: ping 1.6s var(--ease-out) 1.2s 3; }
+
+    @supports (animation-timeline: scroll()) {
+        .tape { overflow: hidden; }
+        .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+        /* each guard lights as it scrolls past the middle of the screen */
+        .guard__dot::after { opacity: 1; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }
+    }
+
+    /* a question in flight: the guards light in turn until the answer lands */
+    [data-state="busy"] .guard__dot::after { opacity: 0; animation: hit 1.6s var(--ease-out) infinite; animation-delay: calc(var(--n) * .24s); animation-timeline: auto; }
+    [data-state="done"] .guard__dot::after { animation: pop .4s var(--ease-out) both; animation-delay: calc(var(--n) * 60ms); animation-timeline: auto; }
+
+    .chat__msg { animation: rise .28s var(--ease-out) both; }
+}

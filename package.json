@@ -2,19 +2,19 @@
   "name": "simonrl13-portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "Simon Laborde — portfolio. Next.js port of the schematic/systems-diagram identity.",
+  "description": "Simon Laborde — portfolio (Next.js).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test scripts/grounding.test.mjs scripts/geo.test.mjs scripts/ci-wait.test.mjs scripts/i18n-facts.test.mjs scripts/cv-phone-check.test.mjs scripts/i18n-check.test.mjs scripts/probe-rules.test.mjs",
+    "test": "node --test scripts/grounding.test.mjs scripts/ci-wait.test.mjs scripts/i18n-facts.test.mjs scripts/cv-phone-check.test.mjs scripts/i18n-check.test.mjs scripts/probe-rules.test.mjs",
     "gen:assets": "node scripts/gen-assets.mjs",
     "shots": "node scripts/shots.mjs",
     "smoke": "node scripts/smoke.mjs",
     "cv:check": "node scripts/cv-phone-check.mjs",
     "redteam": "node --env-file-if-exists=.env.local scripts/redteam.mjs",
-    "gen:map": "node scripts/gen-map.mjs"
+    "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",
@@ -28,12 +28,10 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "d3-geo": "3.1.1",
+    "axe-core": "4.14.1",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
     "puppeteer-core": "^25.14.0",
-    "topojson-client": "3.1.0",
-    "typescript": "^5",
-    "world-atlas": "2.0.2"
+    "typescript": "^5"
   }
 }
