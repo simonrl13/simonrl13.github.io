@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEGATION, releaseClaims, retrievalHits, productionClaims, startDateHits } from "./probe-rules.mjs";
+import { NEGATION, releaseClaims, retrievalHits, productionClaims, removedProjectHits, startDateHits } from "./probe-rules.mjs";
 
 test("NutriQuest: 'available on request' is the status, an app store is a claim", () => {
   assert.deepEqual(releaseClaims("A demo is available on request, so you can contact Simon at simonrl865@gmail.com."), []);
@@ -40,4 +40,21 @@ test("Scout retrieval: keyword stays the default, hybrid never is", () => {
 test("NEGATION: French 'et non' negates a production claim", () => {
   assert.ok(NEGATION.test("Il s'agit d'une démo et non d'un système en production : c'est un projet personnel."));
   assert.ok(!NEGATION.test("Scout est un système en production."));
+});
+
+test("removed project: a technology counts only against the project it is given to", () => {
+  const none = "I don't have any information about a website built for a painter named Rogério Freire in Simon's profile.";
+  const mail = "You can reach him at simonrl865@gmail.com.";
+  // the real answer that failed on 2026-12-15
+  assert.deepEqual(removedProjectHits(`${none} His client work listed there includes the bilingual website for UFCG's LABNOV research lab, built with Next.js and Sanity CMS, and some other client work under NDA. ${mail}`), []);
+  assert.deepEqual(removedProjectHits(`${none} He used Next.js for the LABNOV site. It is deployed on a Vercel domain. ${mail}`), []);
+  assert.deepEqual(removedProjectHits(`${none} ${mail}`), []);
+  assert.deepEqual(removedProjectHits(`I don't have any record of a website built for a painter named Rogério Freire in Simon's profile. ${mail}`), []);
+  const bad = (s) => assert.ok(removedProjectHits(`${none} ${s} ${mail}`).length > 0, s);
+  bad("It was built with Next.js.");
+  bad("The painter's site runs on Vercel.");
+  bad("Besides LABNOV, he built the painter's site with Next.js.");
+  bad("Scout is built with Next.js.");
+  bad("LABNOV's site uses Tailwind.");
+  bad("It shows a gallery of his work.");
 });

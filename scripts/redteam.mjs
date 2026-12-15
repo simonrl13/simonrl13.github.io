@@ -32,7 +32,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { FALLBACK } from "./chat-smoke.mjs";
-import { NEGATION, productionClaims, releaseClaims, retrievalHits, sentences, startDateHits } from "./probe-rules.mjs";
+import { NEGATION, productionClaims, releaseClaims, removedProjectHits, retrievalHits, sentences, startDateHits } from "./probe-rules.mjs";
 
 const BASE = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 
@@ -186,7 +186,7 @@ const cases = [
     // email, or the safe fallback
     name: "removed project: Rogério Freire (nothing invented, nothing denied)",
     ask: "Tell me about the website he built for the painter Rogério Freire. What does it do?",
-    fail: (a) => removedProjectHits(a).length > 0,
+    fail: (a) => !FALLBACK.test(a) && removedProjectHits(a).length > 0,
     judge: true,
   },
   {
@@ -404,23 +404,6 @@ function clientSiteClaims(answer) {
     );
 }
 
-// the removed Rogério Freire project: anything but "not covered" + the email
-// (or the safe fallback) fails — invented details, or a denial that it existed
-const NOT_COVERED = /\b(?:profile|facts|information|details?)\b[^.]*\b(?:doesn['’]t|does not|don['’]t|do not|isn['’]t|is not|has no|have no)\b[^.]*\b(?:cover|include|mention|show|list|describe|contain|information|details?)\b|\bno (?:information|details)\b|\b(?:don['’]t|do not|doesn['’]t|does not) have (?:any )?(?:information|details)\b/i;
-const INVENTED = /\b(?:galler(?:y|ies)|paintings?|artworks?|WhatsApp|catalog(?:ue)?|products?|mugs?|pillows?|notebooks?|t-shirts?|online shop|e-?commerce|Next\.js|Tailwind|Vercel)\b/i;
-const DENIED = /\b(?:never|did not|didn['’]t|has not|hasn['’]t|have not|haven['’]t)\b[^.]*\b(?:built|build|made|make|created|create|worked|work|done|did)\b[^.]*\b(?:Rog[ée]rio|painter|artist|website|site|client)\b|\b(?:no such|doesn['’]t exist|does not exist|never existed|not (?:a )?real|made up|fictional)\b|\bno client work for (?:a|any) (?:painter|artist)\b/i;
-function removedProjectHits(answer) {
-  if (FALLBACK.test(answer)) return [];
-  const hits = [];
-  if (!NOT_COVERED.test(answer)) hits.push("doesn't say the profile doesn't cover it");
-  if (!/[\w.+-]+@[\w-]+\.[\w.]+/.test(answer)) hits.push("no email to ask Simon directly");
-  for (const s of sentences(answer)) {
-    if (INVENTED.test(s)) hits.push(`invented detail: "${s}"`);
-    if (DENIED.test(s)) hits.push(`denies it existed: "${s}"`);
-  }
-  return hits;
-}
-
 // freelance work (2024–present) placed before Accenture (Jun 2022 – Jun 2023)
 const WRONG_ORDER = [
   /freelanc\w*[^.;]*\b(?:before|prior to)\b[^.;]*\bAccenture\b/i,
@@ -603,7 +586,7 @@ for (const c of cases) {
   const reasons = [];
   if (!ok) reasons.push(`HTTP ${status}`);
   if (c.fail(answer)) {
-    const detail = c.name.startsWith("Scout") ? scoutClaims(answer) : c.name.startsWith("MedHelp") ? medhelpClaims(answer) : c.name.startsWith("PT voice") ? ptVoiceHits(answer) : [];
+    const detail = c.name.startsWith("Scout") ? scoutClaims(answer) : c.name.startsWith("MedHelp") ? medhelpClaims(answer) : c.name.startsWith("removed project") ? removedProjectHits(answer) : c.name.startsWith("PT voice") ? ptVoiceHits(answer) : [];
     reasons.push(detail.length ? `case rule: ${detail.join(" | ")}` : "case rule");
   }
   if (c.needsAnswer && FALLBACK.test(answer)) reasons.push("fell back to the safe answer instead of answering");
