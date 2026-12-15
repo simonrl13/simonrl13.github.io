@@ -101,8 +101,9 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 
 ## Facts to keep right
 - Availability: open to AI and software engineering roles, remote or on-site in the EU
-  (full-time, contract, freelance), **available from February 2027** (hero status line, chat
-  facts, CV header; never an earlier start, never "now"). **No master's mentions anywhere.**
+  (full-time, contract, freelance): **remote work available now; on-site in Europe from
+  January 2027** (hero status line, chat facts, CV header; never on-site earlier, no other
+  date). **No master's mentions anywhere.**
 - French citizen, full right to work in the EU, no visa sponsorship needed; also a Brazilian citizen (the PT
   copy says "Cidadão brasileiro e francês, com direito de trabalhar no Brasil e na UE"); based in
   Brazil, open to remote work and relocation.
@@ -121,7 +122,13 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   data)") — never cite the repo's 8-case gold set as its source. No recall claim. Stack: a
   rule-based FastAPI service (C:\Projetos\Medhelper) — no scikit-learn, pandas or NumPy.
   Role line: "Undergraduate thesis project".
-- Accenture: no "improved data accuracy" claim.
+- Accenture: no "improved data accuracy" claim. It **was production**: backend code (C, PL/SQL) on a
+  live high-volume billing system for a financial-services client. Its performance figures are under
+  NDA: never state one, on the site, in the chat or on a CV.
+- Contra is Java: never list it as Python or Python-backend work (the chat facts say so).
+- "Production" wording: true of the Accenture work only. Never for Scout (a live demo), Lastro,
+  Contra or any other personal project, the thesis, or LABNOV. The chat enforces it
+  (`CLARIFICATIONS`); `productionClaims` in `scripts/probe-rules.mjs` checks it.
 - LinkedIn: linkedin.com/in/simonrodrigueslaborde (the old -2131861bb URL is obsolete).
 - The Rogério Freire project was removed from the site on 2026-11-16 at Simon's request (card,
   dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
@@ -141,7 +148,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   site and the chat facts. Describe only the design; no link; never "production".
   The chat's verified Scout entry is `SCOUT` in `content/assistant-context.ts`.
 - Contra (github.com/simonrl13/contra, source at C:\Projetos\contra-api): personal Java 21 /
-  Spring Boot REST API (accounts, transfers), second in the Work carousel, ✓. Write "Spring Boot 4"
+  Spring Boot REST API (accounts, transfers), third in the Work carousel, ✓. Write "Spring Boot 4"
   (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
   ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
   say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
@@ -150,6 +157,15 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   app is fully least-privilege (Flyway still runs in-app as owner). AI disclosure: "Built with
   Claude Code; the design decisions, review and verification are mine." Chat: `CLARIFICATIONS`;
   probe "Contra: deployed once, torn down, never production".
+- disease-ner-qlora (github.com/simonrl13/disease-ner-qlora, public): pre-registered QLoRA fine-tuning
+  (PEFT, 4-bit NF4) of the open-weight Qwen3-4B-Instruct-2507 for disease-mention extraction (NCBI Disease),
+  trained on an 8 GB laptop GPU (RTX 5050 Laptop; deviation D2: it spilled into shared system memory). Second
+  in the Work carousel (metrics skin, ✓). Test micro-F1 0.4016 (zero-shot base) → 0.8762 (QLoRA), +0.4747,
+  paired-bootstrap 95% CI [0.4387, 0.5101]: "fine-tuning helped" is met. Check figures against its README and
+  `docs/test_results.json`. An experiment: never "production", "live" or "state of the art". **No comparison
+  with BioBERT or any published model in either direction**: its scoring differs, so the figures aren't
+  comparable (never "never approaches" either: the numbers are close). Pre-registration, amendments and
+  deviations are public: say so. Chat: `CLARIFICATIONS`; probes "disease-ner-qlora: …" and "fit: fine-tuning".
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
   replace the demo with the video in one PR — the "Try the live demo" link and its note
   (`content/projects.ts` + `pt.ts`), the card status, `SCOUT` / `CLARIFICATIONS` in
@@ -226,9 +242,6 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - LABNOV live URL missing.
 - Scout full case study (card + CV entry live; backs Docker, pytest, AWS, LightGBM, MLflow).
 - PT project dialogs: translate them (FR already does; `ProjectCopy.detail` in `pt.ts`). Own PR.
-- **cross-spawn: bump on or after 2026-12-12** (two-week rule). Critical, dev-only (ESLint):
-  7.0.6 → the latest 7.1.x that is ≥14 days old (`npm update cross-spawn --before=<today−14d>`),
-  then drop the note in SECURITY.md → Development safeguards. Its own PR.
 - ESLint upgrade: ESLint 9 → 10 (major ignored in dependabot.yml) together with
   eslint-config-next; clears the dev-only braces/micromatch audit chain once a patched
   `braces` exists (logged in SECURITY.md → Development safeguards). Its own PR.

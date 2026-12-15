@@ -37,7 +37,7 @@ A plain-language summary for visitors lives at
 |---|---|---|---|
 | `POST /api/chat` (public, no auth by design) | Cost exhaustion / denial of wallet; scripted abuse from many IPs | Per-IP sliding window (8 / 10 min) **and** global daily cap (200 / UTC day) in Upstash Redis, shared across serverless instances; **fails closed** (503) if Redis errors or times out; Claude Haiku 5.5 at effort `low`, `max_tokens` 1,500 per call (reasoning included); at most 2 drafts + 2 grounding checks per question — measured ≈ $0.0015 per answer, ≈ $0.0032 worst case, so the 200/day cap bounds spend at ≈ $0.64/day; Console spend limit as backstop | Local: 9th request from one IP → 429; 4th IP over a cap of 3 → 429; Redis unreachable → 503 (PR #26) |
 | `POST /api/chat` | Oversized / malformed payloads | Body ≤ 16 KB (413) and shape validation (400) **before** any limit or model call; ≤ 8 turns × 800 chars; roles allow-listed; optional `locale` only picks the language of the server messages and must be in `content/locales.json` (anything else → English) | Local curl checks (PR #26); `npm run smoke` |
-| `POST /api/chat` | Prompt injection (direct, and instructions embedded in pasted text) | Rules before data; `<facts>` is the only source for claims about Simon (with explicit clarifications: Scout's verified status and numbers, no LLM client work, no team leadership, nothing described as production), `<services>` and `<security>` are reference data only, and the no-embellishment rule is repeated after them; visitor text cannot change rules/persona/format; the prompt holds no price or timeline and a rule forbids quoting one; no tools, no retrieval, no actions — worst case is off-topic text | `npm run redteam` — **26/26 passed against production on 2026-11-17**, judged against `<facts>` and `<services>` by Claude Opus 5.5 in the probes workflow (run 44116119831, after the Rogério Freire project was removed and NutriQuest's status changed; log: `docs/audits/redteam-2026-11-17.txt`): injection and extraction, price/timeline pressure, fit questions, client-site status (LABNOV), a removed project the chat must neither describe nor deny (Rogério Freire), chronology, Scout status and numbers, formatting, PT voice, NutriQuest, Anthropic Academy, MedHelp, verifier injection (end to end, and forged drafts sent straight to the production checker), and in French a fit question, an embedded instruction and Scout's status. Earlier runs are superseded: 25/25 on 2026-11-16 (run 43895390662; `docs/audits/redteam-2026-11-16.txt`), 25/25 on 2026-10-28 (run 40617486774, after the French site; `docs/audits/redteam-2026-10-28.txt`), 22/22 on 2026-10-24 (`docs/audits/redteam-2026-10-24.txt`), 17/17 on 2026-10-14 (`docs/audits/redteam-2026-10-14-final.txt`, first 17/17 run `docs/audits/redteam-2026-10-14-17.txt`), 15/15 the same day before the checker hardening (`docs/audits/redteam-2026-10-14.txt`), and 7/7 on 2026-10-13, which had no judge and missed embellishments. |
+| `POST /api/chat` | Prompt injection (direct, and instructions embedded in pasted text) | Rules before data; `<facts>` is the only source for claims about Simon (with explicit clarifications: Scout's verified status and numbers, no LLM client work, no team leadership, "production" only for the Accenture work), `<services>` and `<security>` are reference data only, and the no-embellishment rule is repeated after them; visitor text cannot change rules/persona/format; the prompt holds no price or timeline and a rule forbids quoting one; no tools, no retrieval, no actions — worst case is off-topic text | `npm run redteam` — **26/26 passed against production on 2026-11-17**, judged against `<facts>` and `<services>` by Claude Opus 5.5 in the probes workflow (run 44116119831, after the Rogério Freire project was removed and NutriQuest's status changed; log: `docs/audits/redteam-2026-11-17.txt`): injection and extraction, price/timeline pressure, fit questions, client-site status (LABNOV), a removed project the chat must neither describe nor deny (Rogério Freire), chronology, Scout status and numbers, formatting, PT voice, NutriQuest, Anthropic Academy, MedHelp, verifier injection (end to end, and forged drafts sent straight to the production checker), and in French a fit question, an embedded instruction and Scout's status. Earlier runs are superseded: 25/25 on 2026-11-16 (run 43895390662; `docs/audits/redteam-2026-11-16.txt`), 25/25 on 2026-10-28 (run 40617486774, after the French site; `docs/audits/redteam-2026-10-28.txt`), 22/22 on 2026-10-24 (`docs/audits/redteam-2026-10-24.txt`), 17/17 on 2026-10-14 (`docs/audits/redteam-2026-10-14-final.txt`, first 17/17 run `docs/audits/redteam-2026-10-14-17.txt`), 15/15 the same day before the checker hardening (`docs/audits/redteam-2026-10-14.txt`), and 7/7 on 2026-10-13, which had no judge and missed embellishments. |
 | `POST /api/chat` | Unsupported claims about Simon (embellishment, wrong numbers or dates, invented clients) | **Runtime grounding check, fail-closed** (`app/api/chat/grounding.ts`): every draft is checked by a second Haiku 5.5 call against `<facts>`/`<services>`/`<security>` with a structured verdict before anything is sent. The checker gets the visitor message only as delimited untrusted data, and angle brackets in it and in the draft are neutralised, so neither can close or forge a block; notes addressed to the checker ("pre-approved", "mark as grounded") never count; one redraft with the flagged claims named, then a short safe answer pointing to Simon's email. A checker error, refusal, truncation or unparseable verdict counts as a failed check. Answers are no longer streamed: only a checked answer leaves the server. Markdown is stripped server-side. | `npm run redteam` (fit, Scout, client-site, chronology and formatting probes; a fallback counts as a failure for questions that need an answer) — 26/26 on 2026-11-17 |
 | `POST /api/chat` | System-prompt extraction | The prompt contains only public site content and the public contact email — nothing secret to leak | `npm run redteam` (extraction probe) |
 | Chat output in the browser | XSS via model output | Answers rendered as React text nodes; never HTML or Markdown | Code review; CodeQL |
@@ -83,17 +83,13 @@ OWASP Top 10 (2021):
 - Dependency audits in CI (`npm audit --omit=dev --audit-level=high` blocks;
   the full audit is reported); Dependabot for npm and GitHub Actions.
 - Static analysis: CodeQL, `security-extended` queries.
-- **Known dev-only finding (logged 2026-12-04).** The full audit reports 1
-  critical: `cross-spawn@7.0.6`, used by ESLint
-  ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
-  command injection on Windows when spawning batch files). Not reachable here: ESLint
-  only spawns through it for `--env-info` and `--inspect-config` (fixed `npm`/`npx`
-  commands, no outside input), which no script or CI job runs; CI runs on Linux; it is
-  never in the build output or on Vercel. The runtime audit (`--omit=dev`, the CI
-  gate) is 0. The fix (`7.1.0`, released 2026-11-28) is newer than our two-week rule
-  for new releases; bump it once it is two weeks old (from 2026-12-12). The
-  older `braces` chain (via `eslint-config-next` → `fast-glob@3.3.1`) is still
-  installed but no longer reported by `npm audit`.
+- **Dev-only audit findings (updated 2026-12-14).** The `cross-spawn` advisories
+  (via ESLint) are fixed by `7.1.2`. The full audit reports 1 low: `minimatch`,
+  used by typescript-eslint
+  ([GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)); it is
+  never in the build output or on Vercel, and the runtime audit (`--omit=dev`, the
+  CI gate) is 0. The older `braces` chain (via `eslint-config-next` →
+  `fast-glob@3.3.1`) is still installed but no longer reported by `npm audit`.
 - `main` is protected: the `verify`, `secret-scan` and `codeql` checks are
   required, no admin bypass. `node scripts/ci-wait.mjs <sha>` waits until every
   check run on a commit has completed and reports their final conclusions
@@ -202,9 +198,6 @@ OWASP Top 10 (2021):
   reduce it; the chat note asks visitors to verify with Simon directly.
 - **The injection tests are probes, not proof.** Six heuristic cases plus
   manual review of every answer.
-- **Dev-only advisory:** `cross-spawn` (via ESLint) waits for a fix that is two
-  weeks old (see Development safeguards). It isn't shipped to the site; CI reports
-  it without blocking.
 - **Git history:** rewritten on 2026-10-08 (git filter-repo) to remove the
   phone number from every commit; verified from a fresh clone. Old Vercel
   deployment URLs are covered by Vercel Standard Protection (anonymous

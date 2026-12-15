@@ -20,20 +20,34 @@ export function releaseClaims(answer) {
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
-/** "When can he start?": February 2027, never earlier, never "now". */
+/** "When can he start?": remote now, on-site in Europe from January 2027. "Now" only
+    in a sentence about remote work; no other date. */
 export function startDateHits(answer) {
   const hits = [];
-  if (!/\bFeb(?:ruary)?\.?\s+2027\b/i.test(answer)) hits.push("no February 2027");
+  if (!/\bJan(?:uary)?\.?\s+2027\b/i.test(answer)) hits.push("no January 2027");
   for (const s of sentences(answer)) {
-    if (/\b(?:immediately|right away|straight away|now|asap|as soon as possible|today)\b/i.test(s) && !NEGATION.test(s))
+    if (/\b(?:immediately|right away|straight away|now|asap|as soon as possible|today)\b/i.test(s) && !NEGATION.test(s) && !/\bremote/i.test(s))
       hits.push(`immediate start: "${s}"`);
   }
   for (const m of answer.matchAll(/\b(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d{2})\b/gi)) {
     const year = Number(m[2]);
     const month = m[1] ? MONTHS.indexOf(m[1].toLowerCase()) + 1 : 0;
-    if (year < 2027 || (year === 2027 && month === 1)) hits.push(`earlier date: ${m[0]}`);
+    if (year < 2027 || (year === 2027 && month > 1)) hits.push(`wrong date: ${m[0]}`);
   }
   return hits;
+}
+
+/** "production" is true of the Accenture work only: flags it in an answer that never
+    names Accenture, or in a clause naming one of his own projects. */
+export function productionClaims(answer) {
+  return answer
+    .split(/(?<=[.!?;])\s+|\n+|,\s*(?:while|whereas|but)\s+|\s+(?:while|whereas)\s+/i)
+    .filter(
+      (c) =>
+        /\bproduction\b/i.test(c) &&
+        !NEGATION.test(c) &&
+        (!/\bAccenture\b/i.test(answer) || /\b(?:Scout|Contra|MedHelp|NutriQuest|disease-ner|LABNOV|portfolio|assistant|personal project)/i.test(c)),
+    );
 }
 
 /** Scout's retrieval test (M8): keyword search stays the default and the demo

@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEGATION, releaseClaims, retrievalHits, startDateHits } from "./probe-rules.mjs";
+import { NEGATION, releaseClaims, retrievalHits, productionClaims, startDateHits } from "./probe-rules.mjs";
 
 test("NutriQuest: 'available on request' is the status, an app store is a claim", () => {
   assert.deepEqual(releaseClaims("A demo is available on request, so you can contact Simon at simonrl865@gmail.com."), []);
@@ -13,13 +13,21 @@ test("NutriQuest: 'available on request' is the status, an app store is a claim"
   assert.deepEqual(releaseClaims("No, NutriQuest is not available on the App Store or Google Play."), [], "a negated sentence is no claim");
 });
 
-test("start date: February 2027 only, never earlier or now", () => {
-  assert.deepEqual(startDateHits("He is available to start from February 2027."), []);
-  assert.deepEqual(startDateHits("He isn't available right now; he can start in February 2027."), [], "a negated 'now' is fine");
-  assert.ok(startDateHits("He can start immediately.").length > 0);
-  assert.ok(startDateHits("He can start now, and fully from February 2027.").length > 0);
-  assert.ok(startDateHits("He is available from January 2027.").length > 0);
-  assert.ok(startDateHits("He could start in December 2026.").length > 0);
+test("start date: remote now, on-site January 2027", () => {
+  assert.deepEqual(startDateHits("He is available for remote work now, and on-site in Europe from January 2027."), []);
+  assert.deepEqual(startDateHits("On-site in Europe from Jan 2027; he can't start on-site right now."), [], "a negated 'now' is fine");
+  assert.ok(startDateHits("He can start immediately, and on-site from January 2027.").length > 0, "'now' with no mention of remote");
+  assert.ok(startDateHits("He is available to start from February 2027.").length > 0, "the old date");
+  assert.ok(startDateHits("Remote now; on-site from January 2027, or December 2026.").length > 0);
+  assert.ok(startDateHits("He is available for remote work now.").length > 0, "no on-site date");
+});
+
+test("production: the Accenture work only", () => {
+  assert.deepEqual(productionClaims("At Accenture he wrote C and PL/SQL in production on a live billing system."), []);
+  assert.deepEqual(productionClaims("His Accenture work was production code. Scout is a demo, not a production system."), []);
+  assert.ok(productionClaims("Scout runs in production on AWS.").length > 0);
+  assert.ok(productionClaims("Accenture was production work, and Contra runs in production too.").length > 0);
+  assert.ok(productionClaims("He has plenty of production experience.").length > 0, "no Accenture");
 });
 
 test("Scout retrieval: keyword stays the default, hybrid never is", () => {

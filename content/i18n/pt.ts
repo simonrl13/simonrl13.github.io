@@ -115,12 +115,12 @@ export const pt: Bundle = {
     description:
       "Simon Laborde — engenheiro backend e full-stack que cria funcionalidades de IA verificadas antes de irem ao ar. Portfólio, experiência e contato.",
     roleLine:
-      "Engenheiro backend e full-stack que cria funcionalidades de IA <strong>verificadas antes de irem ao&nbsp;ar</strong>: avaliações, guardrails e respostas&nbsp;fundamentadas.",
+      "Engenheiro backend e full-stack que cria funcionalidades de IA (agentes LLM, RAG e fine-tuning) <strong>verificadas antes de irem ao&nbsp;ar</strong>: avaliações, guardrails e respostas&nbsp;fundamentadas.",
     thesis:
       "Faço a ponte entre sistemas complexos e as pessoas que dependem deles — hoje, construindo ferramentas com LLMs.",
     status: {
       label: "Aberto a vagas em IA e engenharia de software",
-      available: "Disponível a partir de fevereiro de 2027",
+      available: "Remoto: disponível já · Presencial na Europa: a partir de janeiro de 2027",
       detail: "Remoto ou presencial na UE — tempo integral, contrato ou freelance",
     },
     workRights:
@@ -184,7 +184,7 @@ export const pt: Bundle = {
       icon: "ai",
       title: "IA / LLM",
       items:
-        "Integração de LLMs e sistemas de prompts · design de servidores Model Context Protocol (MCP) · design de agentes e subagentes · APIs Claude / Anthropic · observabilidade de LLMs (custo e latência por chamada) · embeddings, busca híbrida e reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
+        "Integração de LLMs e sistemas de prompts · design de servidores Model Context Protocol (MCP) · design de agentes e subagentes · APIs Claude / Anthropic · observabilidade de LLMs (custo e latência por chamada) · embeddings, busca híbrida e reranking · fine-tuning QLoRA / LoRA · PyTorch · Hugging Face Transformers · PEFT · quantização 4 bits · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
     },
     { icon: "data", title: "Backend e dados", items: "APIs RESTful · FastAPI · Spring Boot · Pydantic · PostgreSQL · Flyway · MySQL · Oracle BRM · Oracle BI Publisher" },
     { icon: "frontend", title: "Frontend e mobile", items: "Next.js · React · React Native · Expo · Tailwind · HTML/CSS semântico" },
@@ -243,8 +243,26 @@ export const pt: Bundle = {
         ],
       },
     },
+    diseasener: {
+      tag: "02 · Experimento de fine-tuning de LLM",
+      status: "Experimento pré-registrado · resultados publicados",
+      links: [
+        { label: "Código no GitHub", href: "https://github.com/simonrl13/disease-ner-qlora" },
+        { label: "Pré-registro", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/PREREGISTRATION.md" },
+        { label: "Desvios", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/DEVIATIONS.md" },
+      ],
+      lead: "Fine-tuning QLoRA de um LLM open-weight (Qwen3-4B, 4 bits) para extrair menções de doenças em resumos do PubMed, treinado em uma GPU de notebook de 8 GB — pré-registrado antes de qualquer resultado, com todas as emendas e desvios públicos.",
+      layers: ["Protocolo pré-registrado", "Teste bootstrap pareado", "Adaptador QLoRA · PEFT", "Qwen3-4B · 4 bits NF4", "Corpus NCBI Disease"],
+      skin: {
+        readings: [
+          { dt: "Micro-F1 no teste, base", value: "0,40" },
+          { dt: "Micro-F1 no teste, QLoRA", value: "0,88" },
+          { dt: "Ganho, IC 95% 0,44–0,51", value: "+0,47" },
+        ],
+      },
+    },
     contra: {
-      tag: "02 · API bancária, Java + AWS",
+      tag: "03 · API bancária, Java + AWS",
       status: "Deploy único na AWS, depois desmontado",
       links: [
         { label: "Código no GitHub", href: "https://github.com/simonrl13/contra" },
@@ -254,7 +272,7 @@ export const pt: Bundle = {
       layers: ["AWS · ECS Fargate · RDS", "REST · erros RFC 9457", "Transferências idempotentes", "Partidas dobradas", "PostgreSQL 16 · Flyway"],
     },
     medhelp: {
-      tag: "03 · Apoio à decisão clínica com IA",
+      tag: "04 · Apoio à decisão clínica com IA",
       lead: "Uma ferramenta de NLP projetada para o SUS, desenvolvida e avaliada com dados sintéticos, não com prontuários reais: normaliza anotações clínicas e sinaliza exames preventivos a partir do perfil e do histórico do paciente.",
       layers: ["Recomendação de exames", "Normalização com NLP", "Notas clínicas (sintéticas)"],
       skin: {
@@ -265,7 +283,7 @@ export const pt: Bundle = {
       },
     },
     nutriquest: {
-      tag: "04 · App de nutrição gamificado",
+      tag: "05 · App de nutrição gamificado",
       status: "Redesign concluído · demo sob pedido",
       lead: "Um app mobile que transforma o registro de refeições em jogo — sequências, níveis de XP e desafios semanais, em português do Brasil.",
       layers: ["UI mobile · XP e desafios", "Busca de alimentos · tabela TACO", "Dados no aparelho"],
@@ -281,12 +299,12 @@ export const pt: Bundle = {
       },
     },
     labnov: {
-      tag: "05 · Plataforma de pesquisa bilíngue",
+      tag: "06 · Plataforma de pesquisa bilíngue",
       lead: "Site bilíngue para o laboratório de pesquisa LABNOV, da UFCG, com sincronização automática de publicações a partir da Plataforma Lattes e edição de conteúdo pelo Sanity CMS para a equipe não técnica.",
       layers: ["Site bilíngue em Next.js", "Modelo de conteúdo Sanity", "Sync automático do Lattes"],
     },
     financial: {
-      tag: "06 · Backend corporativo, Accenture",
+      tag: "07 · Backend corporativo, Accenture",
       title: "Otimização de faturamento corporativo",
       lead: "Performance de backend e automação de relatórios em uma plataforma corporativa de faturamento — análise e ajuste de processos batch e troca de etapas manuais de relatório por pipelines em script.",
       layers: ["Relatórios no BI Publisher", "Rating e billing batch (C)", "Plataforma Oracle BRM"],
@@ -299,7 +317,7 @@ export const pt: Bundle = {
     description:
       "Como o simonlaborde.com e o seu assistente de IA são protegidos: limites de gasto, validação de entrada, testes de prompt injection, cabeçalhos de segurança, checagens de CI e limitações conhecidas.",
     intro:
-      "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço de produção. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
+      "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço no ar. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
     items: [
       {
         title: "Limites de gasto no assistente de IA",

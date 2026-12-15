@@ -130,6 +130,50 @@ export const projects: Project[] = [
     },
   },
   {
+    // Verified against github.com/simonrl13/disease-ner-qlora (README,
+    // docs/test_results.json, docs/PREREGISTRATION.md, docs/DEVIATIONS.md;
+    // 2026-12-05). Test micro-F1 on 940 sentences: B0 zero-shot base 0.4016 →
+    // Q (QLoRA) 0.8762; Q − B0 = 0.4747, paired-bootstrap 95% CI
+    // [0.4387, 0.5101]: the pre-registered "fine-tuning helped" criterion is met.
+    // An experiment: never "production", "live" or "state of the art". No
+    // comparison with BioBERT or any other published model, in either
+    // direction: the repo's scoring differs, so the figures aren't comparable.
+    id: "diseasener",
+    tag: "02 · LLM fine-tuning experiment",
+    title: "disease-ner-qlora",
+    dialogTitle: "disease-ner-qlora — fine-tuning an open-weight LLM",
+    status: "Pre-registered experiment · results in",
+    lead: "QLoRA fine-tuning of an open-weight LLM (Qwen3-4B, 4-bit) to extract disease mentions from PubMed abstracts, trained on an 8 GB laptop GPU — pre-registered before any score, with every amendment and deviation public.",
+    skinClass: "pcard--data",
+    layers: [
+      "Pre-registered protocol",
+      "Paired-bootstrap test",
+      "QLoRA adapter · PEFT",
+      "Qwen3-4B · 4-bit NF4",
+      "NCBI Disease corpus",
+    ],
+    skin: {
+      kind: "metrics",
+      readings: [
+        { dt: "Test micro-F1, base", value: "0.40" },
+        { dt: "Test micro-F1, QLoRA", value: "0.88" },
+        { dt: "Gain, 95% CI 0.44–0.51", value: "+0.47" },
+      ],
+    },
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/simonrl13/disease-ner-qlora" },
+      { label: "Pre-registration", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/PREREGISTRATION.md" },
+      { label: "Deviations", href: "https://github.com/simonrl13/disease-ner-qlora/blob/main/docs/DEVIATIONS.md" },
+    ],
+    detail: {
+      body: "Does QLoRA fine-tuning help a small open-weight LLM extract disease mentions? The model, Qwen3-4B-Instruct-2507 loaded in 4-bit NF4, reads one sentence from a PubMed abstract (NCBI Disease corpus) and returns the disease mentions as a JSON list; scoring is entity-level micro-F1 on exact span match. The protocol was pre-registered before any data download, model output or score: hyperparameters chosen on the dev split only, the test split scored once per system, and leakage checks across the splits. Every amendment and deviation is public in the repo, including that training moved to an 8 GB laptop GPU (RTX 5050 Laptop) and peaked above its memory, so the driver used shared system memory. On the 940 test sentences, micro-F1 rose from 0.4016 for the zero-shot base model to 0.8762 after QLoRA: a gain of 0.4747, with a paired-bootstrap 95% confidence interval of [0.4387, 0.5101], so the pre-registered criterion “fine-tuning helped” is met. The interval is computed over sentences, and sentences from the same abstract are correlated, so it may be too narrow. The scoring differs from published biomedical NER setups, so the figures aren’t comparable with theirs, and no state-of-the-art or parity claim is made. An experiment, not a product.",
+      role: "Independent project — November–December 2026",
+      outcome:
+        "Test micro-F1 0.4016 (zero-shot base) → 0.8762 (QLoRA): +0.4747, paired-bootstrap 95% CI [0.4387, 0.5101], so the pre-registered “fine-tuning helped” criterion is met; 0 invalid outputs; every amendment and deviation published; CI with tests and CodeQL",
+      stack: "Python · PyTorch · Hugging Face Transformers · PEFT · bitsandbytes (4-bit NF4) · QLoRA · Qwen3-4B · pytest · GitHub Actions",
+    },
+  },
+  {
     // Verified against github.com/simonrl13/contra (README, CI "Tests run: 79", NOTES.md stages
     // 7a/7b, docs/deploy-notes.md; 2026-12-03). Deployed to AWS ONCE and torn
     // down the same day: never "production", "in production" or "live". No
@@ -138,7 +182,7 @@ export const projects: Project[] = [
     // contract tests); the unit and web-slice tests don't touch a database,
     // so only "every integration test" runs on PostgreSQL as contra_app.
     id: "contra",
-    tag: "02 · Banking API, Java + AWS",
+    tag: "03 · Banking API, Java + AWS",
     title: "Contra",
     dialogTitle: "Contra — accounts and transfers API",
     status: "Deployed to AWS once, then torn down",
@@ -169,7 +213,7 @@ export const projects: Project[] = [
   },
   {
     id: "medhelp",
-    tag: "03 · AI clinical decision support",
+    tag: "04 · AI clinical decision support",
     title: "MedHelp",
     lead: "An NLP tool designed for Brazil’s public health system (SUS), built and evaluated on synthetic data, not real patient records: it normalizes clinical notes and flags preventive exams from patient demographics and history.",
     skinClass: "pcard--clinical",
@@ -195,7 +239,7 @@ export const projects: Project[] = [
   },
   {
     id: "nutriquest",
-    tag: "04 · gamified nutrition tracker",
+    tag: "05 · gamified nutrition tracker",
     title: "NutriQuest",
     accentTitle: true,
     status: "Redesign complete · demo on request",
@@ -231,7 +275,7 @@ export const projects: Project[] = [
   },
   {
     id: "labnov",
-    tag: "05 · bilingual research platform",
+    tag: "06 · bilingual research platform",
     title: "LABNOV",
     dialogTitle: "LABNOV Research Lab",
     lead: "Bilingual site for UFCG’s LABNOV research lab, with automatic publication sync from Brazil’s Plataforma Lattes and content editing through Sanity CMS for non-technical staff.",
@@ -258,7 +302,7 @@ export const projects: Project[] = [
   },
   {
     id: "financial",
-    tag: "06 · enterprise backend, Accenture",
+    tag: "07 · enterprise backend, Accenture",
     title: "Enterprise Billing Optimization",
     dialogTitle: "Enterprise Billing Optimization — Accenture",
     lead: "Backend performance and reporting-automation work on an enterprise billing platform — profiling and tuning batch processes and replacing manual reporting steps with scripted pipelines.",

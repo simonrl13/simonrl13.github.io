@@ -17,14 +17,14 @@ export const site = {
 
   // Hero copy
   roleLine:
-    "Backend & full-stack engineer building AI features that are <strong>checked before they&nbsp;ship</strong>: evals, guardrails and grounded&nbsp;answers.",
+    "Backend & full-stack engineer building AI features (LLM agents, RAG and fine-tuning) that are <strong>checked before they&nbsp;ship</strong>: evals, guardrails and grounded&nbsp;answers.",
   thesis:
     "I bridge the gap between complex systems and the people who depend on them — currently building LLM-backed tools.",
 
   // The live "now" line in the hero.
   status: {
     label: "Open to AI & software engineering roles",
-    available: "Available from February 2027",
+    available: "Remote: available now · On-site in Europe: from January 2027",
     detail: "Remote or on-site in the EU — full-time, contract or freelance",
   },
 
@@ -160,7 +160,7 @@ export const arsenal: ArsenalRow[] = [
     icon: "ai",
     title: "AI / LLM",
     items:
-      "LLM integration & prompt systems · Model Context Protocol (MCP) server design · agent & subagent design · Claude / Anthropic APIs · LLM observability (per-call cost & latency tracing) · embeddings, hybrid search & reranking · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
+      "LLM integration & prompt systems · Model Context Protocol (MCP) server design · agent & subagent design · Claude / Anthropic APIs · LLM observability (per-call cost & latency tracing) · embeddings, hybrid search & reranking · QLoRA / LoRA fine-tuning · PyTorch · Hugging Face Transformers · PEFT · 4-bit quantization · NLP · scikit-learn · LightGBM · MLflow · pandas · NumPy",
   },
   {
     icon: "data",
