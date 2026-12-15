@@ -56,6 +56,7 @@ export const pt: Bundle = {
       more: "Ver o desenho completo",
       cardLanguage: "Idioma do cartão",
       close: "Fechar",
+      layers: "Camadas do sistema, de cima para baixo",
       detailNote: "Estudo de caso em inglês.",
       // the dialogs stay English, so do their labels
       role: "Role",

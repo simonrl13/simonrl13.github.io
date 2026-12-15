@@ -208,6 +208,7 @@ function ProjectDialog({
     <dialog
       className="sheet sheet--project"
       id="sheet"
+      aria-labelledby="sheet-title"
       ref={ref}
       onClose={onClose}
       onClick={handleBackdrop}
@@ -225,7 +226,7 @@ function ProjectDialog({
                 {project.tag}
                 {project.status && <span className="status-label">{project.status}</span>}
               </p>
-              <h2 lang={project.detailLang ?? "en"}>{project.dialogTitle ?? project.title}</h2>
+              <h2 id="sheet-title" lang={project.detailLang ?? "en"}>{project.dialogTitle ?? project.title}</h2>
               {ui.detailNote && <p className="sheet__note mono">{ui.detailNote}</p>}
               {project.video && (
                 // keyed on open: closing the dialog unmounts the player, so it stops
@@ -252,7 +253,7 @@ function ProjectDialog({
               ))}
             </div>
             <div className="sheet__iso">
-              <IsoStack layers={project.layers} className="iso--lg" />
+              <IsoStack layers={project.layers} label={ui.layers} className="iso--lg" />
             </div>
           </div>
           <div className="sheet__titleblock">
@@ -490,7 +491,7 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
               <h3>{p.title}</h3>
 
               <div className="pcard__iso">
-                <IsoStack layers={p.layers} />
+                <IsoStack layers={p.layers} label={ui.layers} />
               </div>
 
               {p.skin.kind === "lab" ? (

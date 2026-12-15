@@ -54,6 +54,8 @@ export const enUi = {
     more: "Read the full drawing",
     cardLanguage: "Card language",
     close: "Close",
+    /** screen-reader label of a project's layer diagram; the layers follow */
+    layers: "System layers, top to bottom",
     /** shown at the top of an English project dialog in another locale; empty in English */
     detailNote: "",
     /** dialog labels, in the dialog's language (PT keeps them English, like its dialogs) */

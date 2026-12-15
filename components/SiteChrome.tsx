@@ -45,8 +45,12 @@ export default function SiteChrome({
     let ticking = false;
 
     const onScroll = () => {
+      // measure everything first, then write: a read after a class change
+      // forces a layout each time
+      const tops = new Map(sections.map((sec) => [sec.id, sec.getBoundingClientRect().top]));
+      const vh = window.innerHeight;
       const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
+      const max = doc.scrollHeight - vh;
       const progress =
         max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 
@@ -56,23 +60,19 @@ export default function SiteChrome({
         )})`;
       }
       if (toplineRef.current) {
-        toplineRef.current.style.width = (progress * 100).toFixed(2) + "%";
+        toplineRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
 
-      const mid = window.innerHeight * 0.5;
+      const mid = vh * 0.5;
       let activeId = sections.length ? sections[0].id : null;
-      sections.forEach((sec) => {
-        if (sec.getBoundingClientRect().top < mid) activeId = sec.id;
+      tops.forEach((top, id) => {
+        if (top < mid) activeId = id;
       });
 
       railNodeRefs.current.forEach((node, i) => {
         if (!node) return;
-        const sec = document.getElementById(RAIL_NODES[i].target);
-        if (!sec) return;
-        node.classList.toggle(
-          "is-lit",
-          sec.getBoundingClientRect().top < window.innerHeight * 0.66,
-        );
+        const top = tops.get(RAIL_NODES[i].target);
+        if (top !== undefined) node.classList.toggle("is-lit", top < vh * 0.66);
       });
 
       navLinkRefs.current.forEach((a) => {

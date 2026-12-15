@@ -86,6 +86,7 @@ const copy: Omit<Bundle, "services"> = {
       more: "Voir le dessin complet",
       cardLanguage: "Langue de la carte",
       close: "Fermer",
+      layers: "Couches du système, de haut en bas",
       detailNote: "",
       role: "Rôle",
       outcome: "Résultat",

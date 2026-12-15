@@ -13,9 +13,12 @@ const STEP = 38;
 
 export default function IsoStack({
   layers,
+  label,
   className,
 }: {
   layers: readonly string[];
+  /** what the list is, for screen readers ("System layers, top to bottom") */
+  label: string;
   className?: string;
 }) {
   const baseY = layers.map((_, i) => TOP_Y + i * STEP);
@@ -24,7 +27,7 @@ export default function IsoStack({
       className={`iso${className ? ` ${className}` : ""}`}
       viewBox={`0 -16 300 ${44 + layers.length * STEP}`}
       role="img"
-      aria-label={`System layers, top to bottom: ${layers.join("; ")}`}
+      aria-label={`${label}: ${layers.join("; ")}`}
     >
       <g className="iso__links" aria-hidden="true">
         {baseY.slice(0, -1).map((y, i) => (
@@ -32,7 +35,7 @@ export default function IsoStack({
         ))}
       </g>
 
-      {layers.map((label, i) => {
+      {layers.map((layer, i) => {
         const y = baseY[i];
         const top = `${CX},${y - HH} ${CX + HW},${y} ${CX},${y + HH} ${
           CX - HW
@@ -47,7 +50,7 @@ export default function IsoStack({
           <g
             className="iso__layer"
             data-layer={i}
-            key={label}
+            key={layer}
             // --k: distance from the middle (explode spread); --i: order (dialog stagger)
             style={{ ["--k" as string]: i - (layers.length - 1) / 2, ["--i" as string]: i }}
           >
@@ -65,7 +68,7 @@ export default function IsoStack({
               {`0${i + 1}`}
             </text>
             <text className="iso__label" x={156} y={y + 3.5}>
-              {label}
+              {layer}
             </text>
           </g>
         );
