@@ -161,6 +161,26 @@ export function alternatesFor(page?: PageKey) {
   }));
 }
 
+/** The share card (Open Graph + Twitter) of one page. Next replaces these
+    objects whole instead of merging them with the layout's, so each page passes
+    everything. */
+export function shareCard(locale: string, title: string, description: string, page?: PageKey) {
+  const b = getBundle(locale);
+  return {
+    openGraph: {
+      type: "website" as const,
+      siteName: site.name,
+      title,
+      description,
+      url: pathFor(locale, page),
+      locale: b.ui.meta.ogLocale,
+      alternateLocale: locales.filter((l) => l !== locale && hasPage(l, page)).map((l) => bundles[l].ui.meta.ogLocale),
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: b.site.title }],
+    },
+    twitter: { card: "summary_large_image" as const, title, description, images: ["/og.png"] },
+  };
+}
+
 /** canonical + hreflang links for a page (x-default = the default locale);
     only the locales the page exists in. */
 export function languageAlternates(locale: string, page?: PageKey) {

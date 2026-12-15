@@ -44,7 +44,7 @@ await page.waitForFunction(() => !document.querySelector("dialog.sheet[open]"), 
 });
 
 // 1b. no rendered dialog or card leaks an internal TODO note
-for (const id of await page.$eval(".pcard", (cs) => Array.from(cs, (c) => c.id))) {
+for (const id of await page.$$eval(".pcard", (cs) => cs.map((c) => c.id))) {
   await page.click(`#${id} .pcard__more`);
   await page.waitForSelector("dialog.sheet[open]", { timeout: 2000 });
   const txt = await page.$eval("dialog.sheet[open]", (el) => el.textContent);
@@ -135,7 +135,7 @@ const sec = await page.goto(BASE.replace(/\/$/, "") + "/security/", { waitUntil:
 if (!sec || sec.status() !== 200) fails.push(`/security/ status ${sec && sec.status()}`);
 const secH1 = await page.$eval("h1", (el) => el.textContent).catch(() => "");
 if (!/secured/i.test(secH1)) fails.push(`/security/ h1: ${secH1}`);
-const secItems = await page.$eval(".legend__row", (r) => r.length);
+const secItems = await page.$$eval(".legend__row", (r) => r.length);
 if (secItems < 8) fails.push(`/security/ lists only ${secItems} controls`);
 if (/TODO/i.test(await page.$eval("main", (el) => el.textContent))) fails.push("/security/ shows a TODO note");
 
@@ -266,6 +266,19 @@ for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/se
   await page.goto(url(path), { waitUntil: "networkidle0" });
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (over > 0) fails.push(`${path} overflows by ${over}px at 360px`);
+}
+
+// 13b. share card: every page describes itself, not the home page
+for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/securite/", "/services/", "/pt/empresas/"]) {
+  await page.goto(url(path), { waitUntil: "networkidle0" });
+  const m = await page.evaluate(() => {
+    const get = (k) => document.querySelector(`meta[property="${k}"], meta[name="${k}"]`)?.content;
+    return { title: document.title, desc: get("description"), ogTitle: get("og:title"), ogDesc: get("og:description"), ogUrl: get("og:url"), ogImage: get("og:image"), twTitle: get("twitter:title"), canonical: document.querySelector("link[rel=canonical]")?.href };
+  });
+  if (!m.title || m.ogTitle !== m.title || m.twTitle !== m.title) fails.push(`${path} share title: ${m.ogTitle} / ${m.twTitle}, page title ${m.title}`);
+  if (!m.desc || m.ogDesc !== m.desc) fails.push(`${path} og:description: ${m.ogDesc}`);
+  if (!m.canonical || m.ogUrl !== m.canonical) fails.push(`${path} og:url ${m.ogUrl}, canonical ${m.canonical}`);
+  if (!m.ogImage) fails.push(`${path} has no og:image`);
 }
 
 // 14. CVs: the hero button offers the page's language, the locale's others

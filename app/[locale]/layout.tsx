@@ -7,7 +7,7 @@ import "../globals.css";
 
 /* One root layout per locale. English is served at the unprefixed URLs
    (next.config rewrites them here as /en); other locales live under /<locale>.
-   Unknown locales 404. Pages set their own canonical + hreflang. */
+   Unknown locales 404. Pages set their own canonical + hreflang and share card. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
-  const { site: copy, ui } = getBundle((await params).locale);
+  const { site: copy } = getBundle((await params).locale);
   return {
     metadataBase: new URL(site.canonical),
     title: {
@@ -39,27 +39,6 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
       "Campina Grande",
       "Brazil",
     ],
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      title: copy.title,
-      description: copy.description,
-      locale: ui.meta.ogLocale,
-      images: [
-        {
-          url: "/og.png",
-          width: 1200,
-          height: 630,
-          alt: copy.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: copy.title,
-      description: copy.description,
-      images: ["/og.png"],
-    },
     robots: { index: true, follow: true },
   };
 }

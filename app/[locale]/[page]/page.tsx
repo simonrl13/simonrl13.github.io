@@ -4,9 +4,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 import LangSwitch from "@/components/LangSwitch";
 import SheetFrame from "@/components/SheetFrame";
 import ContactForm from "@/components/ContactForm";
-import { alternatesFor, fill, getBundle, languageAlternates, type Bundle } from "@/content/i18n";
+import { alternatesFor, fill, getBundle, languageAlternates, shareCard, type Bundle } from "@/content/i18n";
 import { hasPage, locales, pageForSlug, pageSlugs, pathFor, type PageKey } from "@/content/i18n/routes";
 import { PROBES_PASSED_ON } from "@/content/security";
+import { site } from "@/content/site";
 import { latestProbePass } from "@/lib/probe-pass";
 
 /* Sub-pages, by localized slug (/security/, /pt/seguranca/). A page exists
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: copy.title,
     description: copy.description,
     alternates: languageAlternates(locale, page),
+    ...shareCard(locale, `${copy.title} — ${site.name}`, copy.description, page),
   };
 }
 
