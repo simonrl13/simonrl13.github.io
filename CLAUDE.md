@@ -132,7 +132,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - LinkedIn: linkedin.com/in/simonrodrigueslaborde (the old -2131861bb URL is obsolete).
 - The Rogério Freire project was removed from the site on 2026-11-16 at Simon's request (card,
   dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
-  denies it. Game-dev 2018–2020 entry: site Journey only, never on the CV. Certifications are listed without dates.
+  denies it. UFCG Computer Science 2016–2018 is **not completed**: always say so (site Journey, chat, CVs); never a degree held. Game-dev 2018–2020 entry: site Journey only, never on the CV. Certifications are listed without dates.
 - Scout (github.com/simonrl13/footballscout, read-only source at C:\Projetos\Scout) is
   first in Selected Projects and the Work carousel, labelled "Live demo, until 1 January 2027". Check every
   number against its README/reports before changing copy (8,190 players, 82.2% interval

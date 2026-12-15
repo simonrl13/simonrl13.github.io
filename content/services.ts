@@ -17,7 +17,7 @@ export const servicesPage = {
   title: "Project work for businesses",
   eyebrow: "Services",
   description:
-    "Two fixed-scope projects for small businesses: a customer assistant that answers on WhatsApp from your own documents, and document processing that ends retyping receipts and scanned paperwork.",
+    "Two fixed-scope projects for small businesses: a WhatsApp assistant that answers from your documents, and an end to retyping receipts and scanned paperwork.",
   intro:
     "Two fixed-scope projects for small businesses, built by me end to end and run on my infrastructure. Each one is written below as the result you get, not the technology behind it.",
 

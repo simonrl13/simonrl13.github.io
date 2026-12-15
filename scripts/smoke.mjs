@@ -278,7 +278,9 @@ for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/se
   if (!m.title || m.ogTitle !== m.title || m.twTitle !== m.title) fails.push(`${path} share title: ${m.ogTitle} / ${m.twTitle}, page title ${m.title}`);
   if (!m.desc || m.ogDesc !== m.desc) fails.push(`${path} og:description: ${m.ogDesc}`);
   if (!m.canonical || m.ogUrl !== m.canonical) fails.push(`${path} og:url ${m.ogUrl}, canonical ${m.canonical}`);
-  if (!m.ogImage) fails.push(`${path} has no og:image`);
+  const img = `/og-${/^\/(pt|fr)\//.exec(path)?.[1] ?? "en"}.png`;
+  if (!m.ogImage?.endsWith(img) || !(await fetch(url(img))).ok) fails.push(`${path} og:image: ${m.ogImage}, expected ${img}`);
+  if (m.desc.length > 160) fails.push(`${path} description: ${m.desc.length} characters (max 160)`);
 }
 
 // 14. CVs: the hero button offers the page's language, the locale's others

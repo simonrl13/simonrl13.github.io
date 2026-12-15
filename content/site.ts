@@ -142,6 +142,12 @@ export const journey: JourneyItem[] = [
     org: "UNIFACISA",
     body: "Interactive systems design, C# gameplay logic, and physics-engine work — where the instinct for how systems move and break first took hold.",
   },
+  {
+    when: "2016 — 2018",
+    title: "Computer Science (not completed)",
+    org: "UFCG — Campina Grande",
+    body: "Two years of the degree, before the B.Sc. in Information Systems.",
+  },
 ];
 
 export type ArsenalRow = {

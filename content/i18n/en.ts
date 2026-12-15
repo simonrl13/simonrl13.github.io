@@ -44,7 +44,7 @@ export const enUi = {
   },
   work: {
     title: "Selected work",
-    intro: "Five projects, five problems. Each drawing is styled after what the thing actually is.",
+    intro: "Selected projects. Each drawing is styled after what the thing actually is.",
     hint: "scroll →",
   },
   carousel: {

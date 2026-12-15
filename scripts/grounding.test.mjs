@@ -126,10 +126,11 @@ test("chat facts: Journey and Timeline agree, oldest first, studies before freel
     const text = block(heading);
     const freelance = text.search(/freelance/i);
     assert.ok(freelance > text.indexOf("Accenture"), `${heading}: Accenture before freelance`);
-    for (const study of text.matchAll(/B\.Sc\. Information Systems|undergraduate thesis:/g))
+    for (const study of text.matchAll(/Computer Science|B\.Sc\. Information Systems|undergraduate thesis:/g))
       assert.ok(study.index < freelance, `${heading}: "${study[0]}" before freelance`);
+    assert.match(text, /2016 [–—] 2018.*Computer Science.*not completed/, `${heading}: UFCG studies, not completed`);
   }
   const years = [...block("Journey (").matchAll(/^- (\d{4})/gm)].map((m) => Number(m[1]));
-  assert.equal(years.length, 4);
+  assert.equal(years.length, 5);
   assert.deepEqual(years, years.toSorted((a, b) => a - b));
 });

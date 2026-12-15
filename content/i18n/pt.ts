@@ -46,7 +46,7 @@ export const pt: Bundle = {
     },
     work: {
       title: "Trabalhos selecionados",
-      intro: "Cinco projetos, cinco problemas. Cada desenho tem a cara do que a coisa realmente é.",
+      intro: "Projetos selecionados. Cada desenho tem a cara do que a coisa realmente é.",
       hint: "role →",
     },
     carousel: {
@@ -176,6 +176,12 @@ export const pt: Bundle = {
       title: "Base em desenvolvimento de jogos",
       org: "UNIFACISA",
       body: "Design de sistemas interativos, lógica de gameplay em C# e trabalho com motores de física — onde nasceu o instinto de entender como os sistemas se movem e quebram.",
+    },
+    {
+      when: "2016 — 2018",
+      title: "Ciência da Computação (não concluído)",
+      org: "UFCG — Campina Grande",
+      body: "Dois anos do curso, antes do bacharelado em Sistemas de Informação.",
     },
   ],
 
@@ -316,7 +322,7 @@ export const pt: Bundle = {
     title: "Como este site é protegido",
     eyebrow: "Detalhe — segurança",
     description:
-      "Como o simonlaborde.com e o seu assistente de IA são protegidos: limites de gasto, validação de entrada, testes de prompt injection, cabeçalhos de segurança, checagens de CI e limitações conhecidas.",
+      "Como simonlaborde.com e seu assistente de IA são protegidos: limites de gasto, validação, testes de prompt injection, cabeçalhos, CI e limitações conhecidas.",
     intro:
       "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço no ar. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
     items: [
@@ -387,7 +393,7 @@ export const pt: Bundle = {
     title: "Projetos para empresas",
     eyebrow: "Para empresas",
     description:
-      "Dois projetos com escopo fechado para pequenas empresas: um assistente que responde seus clientes no WhatsApp a partir dos seus próprios documentos, e o processamento de documentos que acaba com a redigitação de recibos, boletos e papéis escaneados.",
+      "Dois projetos de escopo fechado para pequenas empresas: assistente de WhatsApp com base nos seus documentos e fim da redigitação de recibos e boletos.",
     intro:
       "Dois projetos com escopo fechado para pequenas empresas, feitos por mim de ponta a ponta e rodando na minha infraestrutura. Cada um está descrito pelo resultado que você recebe, não pela tecnologia por trás.",
 

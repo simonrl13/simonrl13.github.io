@@ -76,7 +76,7 @@ const copy: Omit<Bundle, "services"> = {
     },
     work: {
       title: "Projets choisis",
-      intro: "Cinq projets, cinq problèmes. Chaque dessin reprend la forme de ce qu’est réellement le projet.",
+      intro: "Projets sélectionnés. Chaque dessin reprend la forme de ce qu’est réellement le projet.",
       hint: "faire défiler →",
     },
     carousel: {
@@ -205,6 +205,12 @@ const copy: Omit<Bundle, "services"> = {
       title: "Formation en développement de jeux vidéo",
       org: "UNIFACISA",
       body: "Conception de systèmes interactifs, logique de gameplay en C# et travail sur des moteurs physiques — c’est là qu’est né le réflexe de comprendre comment les systèmes bougent et cassent.",
+    },
+    {
+      when: "2016 — 2018",
+      title: "Informatique (non terminé)",
+      org: "UFCG — Campina Grande",
+      body: "Deux ans d’études, avant le Bachelor en systèmes d’information.",
     },
   ],
 
@@ -397,7 +403,7 @@ const copy: Omit<Bundle, "services"> = {
     title: "Comment ce site est sécurisé",
     eyebrow: "Détail — sécurité",
     description:
-      "Comment simonlaborde.com et son assistant IA sont protégés : limites de dépenses, contrôle des entrées, tests d’injection de prompt, en-têtes de sécurité, contrôles de CI et limites connues.",
+      "Protection de simonlaborde.com et son assistant IA : limites de dépenses, contrôle des entrées, tests d’injection de prompt, en-têtes, CI et limites connues.",
     intro:
       "Ce portfolio fait tourner un assistant IA en direct, dont chaque réponse coûte de l’argent réel : il est donc construit comme un petit service en ligne. Voici ce qui le protège, en termes simples — et ce qui ne le protège pas encore.",
     items: [

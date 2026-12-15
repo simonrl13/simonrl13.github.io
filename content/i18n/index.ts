@@ -166,6 +166,7 @@ export function alternatesFor(page?: PageKey) {
     everything. */
 export function shareCard(locale: string, title: string, description: string, page?: PageKey) {
   const b = getBundle(locale);
+  const image = `/og-${b.locale}.png`; // npm run gen:assets
   return {
     openGraph: {
       type: "website" as const,
@@ -175,9 +176,9 @@ export function shareCard(locale: string, title: string, description: string, pa
       url: pathFor(locale, page),
       locale: b.ui.meta.ogLocale,
       alternateLocale: locales.filter((l) => l !== locale && hasPage(l, page)).map((l) => bundles[l].ui.meta.ogLocale),
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: b.site.title }],
+      images: [{ url: image, width: 1200, height: 630, alt: b.site.title }],
     },
-    twitter: { card: "summary_large_image" as const, title, description, images: ["/og.png"] },
+    twitter: { card: "summary_large_image" as const, title, description, images: [image] },
   };
 }
 
