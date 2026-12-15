@@ -3,10 +3,11 @@
 **Branched from PR #112's branch (`cv-fix-five`, 4dba7ba), not from `main`.** #112 is still open, so this
 PR targets `cv-fix-five` and shows only this work. Merge #112 first, then point this PR at `main`.
 
-Nothing was merged or deployed, no dependency was added, and nothing was spent.
+Nothing was merged and no dependency was added. The overnight run spent nothing; the probes run
+afterwards, with Simon's approval, used paid API calls (the amount was not measured).
 
-**Still to prove:** the chronology fix has only been checked offline. The probes that failed need paid
-API calls, so they were not run.
+**Updated the same day** with Simon's decisions (section 4 below) and the probe results: the chronology
+fix is now confirmed by live answers. The suite scored 31 of 33.
 
 ## What changed
 
@@ -32,6 +33,16 @@ API calls, so they were not run.
 - The scroll handler reads the layout before writing to it, and the progress line uses `transform`
   instead of `width`.
 
+**4. Simon's decisions, applied** (5b53ab5)
+- **Studies:** Computer Science at UFCG, 2016–2018, not completed, is in the Journey (EN, PT, FR) and the
+  chat facts, as on the CV. The chat is told never to present it as a degree he holds.
+- **Work intro:** "Selected projects" (PT "Projetos selecionados", FR "Projets sélectionnés") replaces
+  "Five projects, five problems".
+- **Share image:** one per language (`og-en.png`, `og-pt.png`, `og-fr.png`), showing revision 2026.5. The
+  generator now reads the revision from the title block. The old `/og.png` is gone.
+- **Meta descriptions:** all are 160 characters or fewer, and the smoke test fails above that.
+- **Colours:** `--brass-text` and the undimmed labels are approved and unchanged.
+
 ## Results
 
 | Check | Result |
@@ -43,11 +54,24 @@ API calls, so they were not run.
 | Secret scan (pre-commit hook) | no leaks |
 | Axe, 150 page states (pages, dialogs and chat; both themes; 375/768/1280 px) | 42 states with violations → **0** |
 | Links, canonical, hreflang, titles, share images | no broken links; no metadata problems left |
-| Chat probes | **not run** (paid API calls) |
+| Chat probes, full suite against the local build of 5b53ab5 | **31 of 33** (no infrastructure errors) |
 
 LinkedIn answers the link checker with 999, its usual response to bots, so that link was not confirmed.
 
-### Lighthouse (local build, median of 3 runs)
+### Chat probes
+
+- **Chronology: passed.** Asked separately for his full history in English and Portuguese, the chat also
+  listed everything oldest first, from UFCG to freelance. Asked about a UFCG degree, it said he does not
+  hold one.
+- **MedHelp: failed once.** The chat gave its safe "ask Simon directly" reply instead of an answer. The same
+  question was then answered correctly 5 times out of 5. Earlier runs had the same kind of one-off.
+- **Removed project: failed** (a failure Simon had already accepted). The chat said it had no information and
+  invented nothing. The likely cause is the probe's own rule: it treats "Next.js" as an invented detail, and
+  the chat used the word, correctly, about LABNOV.
+
+The date on `/security` is unchanged, because it only moves after a full pass.
+
+### Lighthouse (local build, median of 3 runs, before section 4)
 
 | Page | Mobile perf. before → after | Accessibility before → after | Mobile LCP before → after |
 |---|---|---|---|
@@ -76,21 +100,12 @@ LinkedIn answers the link checker with 999, its usual response to bots, so that 
 
 ## Decisions for Simon
 
-1. **Run the probes** (paid) before merging, to confirm the chronology fix.
-2. **Approve the small visual changes:** the `--brass-text` colour, and the card dimension label and chat
-   privacy note, which are no longer dimmed.
-3. **Studies start date.** The brief says 2016–2025, but the site and chat start the B.Sc. in 2020.
-   Nothing was added. Should the earlier studies appear?
-4. **"Five projects"** in the Work intro (EN, PT, FR), but the carousel has seven cards. Copy not changed.
-5. **The share image** says "Revision 2026.4" while the site says 2026.5, and it is in English for every
-   language.
-6. **Long meta descriptions** that search results may cut off: `/pt/empresas/` (249 characters),
-   `/pt/seguranca/` (198), `/services/` (192), `/fr/securite/` (190). Copy not changed.
-7. **The Scout demo ends on 2027-01-01,** and today is the planned reminder date for replacing it with
+1. **Removed-project probe:** fix its rule so a true sentence about LABNOV doesn't fail it, or drop the probe?
+2. **The Scout demo ends on 2027-01-01,** and 2026-12-15 is the planned reminder date for replacing it with
    the video. Not started.
 
 ## Unsure about
 
-- Whether the chat will now always follow the order. The facts are consistent, but only a live run shows
-  how the model answers.
+- The probes ran against a local build, not the deployed site. Merging to `main` starts the production run.
+- Sites that already cached the old share image may show it until they fetch the page again.
 - `SECURITY.md` was not changed: there is no new endpoint, dependency, data flow or header.
