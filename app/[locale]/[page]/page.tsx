@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ThemeToggle from "@/components/ThemeToggle";
-import LangSwitch from "@/components/LangSwitch";
-import SheetFrame from "@/components/SheetFrame";
+import Shell from "@/components/Shell";
 import ContactForm from "@/components/ContactForm";
 import { alternatesFor, fill, getBundle, languageAlternates, shareCard, type Bundle } from "@/content/i18n";
-import { hasPage, locales, pageForSlug, pageSlugs, pathFor, type PageKey } from "@/content/i18n/routes";
+import { hasPage, locales, pageForSlug, pageSlugs, type PageKey } from "@/content/i18n/routes";
 import { PROBES_PASSED_ON } from "@/content/security";
 import { site } from "@/content/site";
 import { latestProbePass } from "@/lib/probe-pass";
@@ -44,35 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SubPage({ params }: Props) {
   const { locale, page, b } = await resolve(params);
-  const home = pathFor(locale);
   // /security: the latest full probe pass (refreshed daily from the probes workflow)
   const passed = page === "security" ? await latestProbePass(PROBES_PASSED_ON) : "";
 
   return (
-    <>
-      <SheetFrame />
-
-      <header className="subnav">
-        <a className="nav__mark" href={home}>
-          S<span>·</span>L
-        </a>
-        <div className="subnav__right">
-          <a className="subnav__back" href={home}>
-            {b.ui.subpage.back}
-          </a>
-          <LangSwitch current={locale} alternates={alternatesFor(page)} label={b.ui.langSwitch.label} />
-          <ThemeToggle labels={b.ui.theme} />
-        </div>
-      </header>
-
-      <main className="subpage">{BODIES[page](b, passed)}</main>
-
-      <footer className="foot foot--sub">
-        <p>
-          <span className="mono">SL&#8209;2026</span> — <a href={home}>{b.ui.subpage.footerBack}</a>
-        </p>
-      </footer>
-    </>
+    <Shell b={b} alternates={alternatesFor(page)}>
+      <main id="main" className="subpage">
+        <div className="wrap">{BODIES[page](b, passed)}</div>
+      </main>
+    </Shell>
   );
 }
 
@@ -83,12 +61,10 @@ const BODIES: Record<PageKey, (b: Bundle, passed: string) => React.ReactNode> = 
 
 function ServicesBody({ services: s, locale }: Bundle) {
   return (
-    <section className="section" aria-labelledby="services-title">
-      <header className="sec-head">
-        <div>
-          <p className="sec-head__eyebrow mono">{s.eyebrow}</p>
-          <h1 id="services-title">{s.title}</h1>
-        </div>
+    <section aria-labelledby="services-title">
+      <header className="subpage__head">
+        <p className="eyebrow mono">{s.eyebrow}</p>
+        <h1 id="services-title">{s.title}</h1>
         <p>{s.intro}</p>
       </header>
 
@@ -154,18 +130,16 @@ function SecurityBody({ security: s, ui, locale }: Bundle, passed: string) {
   const date = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : ui.meta.htmlLang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(`${passed}T00:00:00Z`));
   return (
-    <section className="section" aria-labelledby="security-title">
-      <header className="sec-head">
-        <div>
-          <p className="sec-head__eyebrow mono">{s.eyebrow}</p>
-          <h1 id="security-title">{s.title}</h1>
-        </div>
+    <section aria-labelledby="security-title">
+      <header className="subpage__head">
+        <p className="eyebrow mono">{s.eyebrow}</p>
+        <h1 id="security-title">{s.title}</h1>
         <p>{s.intro}</p>
       </header>
 
       <ol className="legend legend--single" aria-label={ui.securityUi.controls}>
         {s.items.map((item, i) => (
-          <li className="legend__row" key={item.title}>
+          <li className="legend__row" key={item.title} id={`control-${i + 1}`}>
             <span className="legend__key mono" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>

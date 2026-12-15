@@ -13,14 +13,19 @@ export default function NotFoundCopy({ copy }: { copy: Record<string, Copy> }) {
   // English URLs carry no prefix, so anything unmatched falls back to the first (default) locale
   const t = Object.hasOwn(copy, first) ? copy[first] : Object.values(copy)[0];
   return (
-    <header className="sec-head" lang={t.lang}>
-      <div>
-        <p className="sec-head__eyebrow mono">404</p>
-        <h1>{t.title}</h1>
-      </div>
-      <p>
-        {t.body} <a href={t.href}>{t.home} →</a>
+    <div className="wrap" lang={t.lang}>
+      {/* a ledger row with nothing in it: the dashed ring is the site's mark for "not shipped" */}
+      <p className="lost__code" aria-hidden="true">
+        <svg className="mark mark--draft" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+        404
       </p>
-    </header>
+      <h1>{t.title}</h1>
+      <p>{t.body}</p>
+      <a className="btn btn--solid" href={t.href}>
+        {t.home} →
+      </a>
+    </div>
   );
 }

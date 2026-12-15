@@ -15,14 +15,11 @@ export default function IsoStack({
   layers,
   label,
   className,
-  label = "System layers, top to bottom",
 }: {
   layers: readonly string[];
   /** what the list is, for screen readers ("System layers, top to bottom") */
   label: string;
   className?: string;
-  /** accessible name, in the page's language */
-  label?: string;
 }) {
   const baseY = layers.map((_, i) => TOP_Y + i * STEP);
   return (

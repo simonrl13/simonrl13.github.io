@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import NotFoundCopy from "@/components/NotFoundCopy";
-import SheetFrame from "@/components/SheetFrame";
 import { getBundle } from "@/content/i18n";
 import { locales, pathFor } from "@/content/i18n/routes";
 import { fontClasses, ThemeHead } from "./document";
@@ -22,11 +21,8 @@ export default function GlobalNotFound() {
         <ThemeHead />
       </head>
       <body>
-        <SheetFrame />
-        <main className="subpage">
-          <section className="section">
-            <NotFoundCopy copy={copy} />
-          </section>
+        <main id="main" className="lost inv">
+          <NotFoundCopy copy={copy} />
         </main>
       </body>
     </html>
