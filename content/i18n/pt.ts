@@ -5,6 +5,7 @@
 
 import type { Bundle } from "./index";
 import { site } from "../site";
+import { SCOUT_DEMO_URL } from "../projects";
 
 export const pt: Bundle = {
   locale: "pt",
@@ -64,6 +65,12 @@ export const pt: Bundle = {
       videoMark: "Vídeo",
       playVideo: "Reproduzir vídeo",
       videoFrame: "vídeo (YouTube)",
+      walkthrough: "Demonstração guiada",
+      walkthroughPending: "Demonstração guiada: vídeo ainda não gravado",
+      demoOffline: "Demo fora do ar",
+      demoOfflineNote: "A demo ao vivo não está respondendo agora. No lugar dela, uma execução real registrada, palavra por palavra (em inglês).",
+      exampleMeta: "Verificação automática da demo publicada, 10 de novembro de 2026 · 5,6 s · ferramentas: search_players, predict_value_change",
+      exampleSource: "Registro completo no GitHub",
     },
     pipeline: { manualStep: "passo manual" },
     languages: {
@@ -235,7 +242,7 @@ export const pt: Bundle = {
       links: [
         {
           label: "Testar a demo ao vivo",
-          href: "https://scout-246528398633.europe-west1.run.app",
+          href: SCOUT_DEMO_URL,
           note: "A primeira pergunta depois de um tempo parada leva cerca de 20 s enquanto a demo acorda. No ar até 1º de janeiro de 2027.",
         },
         { label: "Código no GitHub", href: "https://github.com/simonrl13/footballscout" },
@@ -364,7 +371,7 @@ export const pt: Bundle = {
       },
       {
         title: "Nenhuma requisição a terceiros até você dar play",
-        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os dois vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play.",
+        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os dois vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play. O servidor do próprio site verifica se a demo do Scout está no ar; essa verificação não leva nada sobre você.",
       },
       {
         title: "Toda mudança passa pelas mesmas checagens",

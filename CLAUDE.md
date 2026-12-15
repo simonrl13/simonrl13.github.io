@@ -73,6 +73,9 @@
 - `app/api/contact/route.ts` — services contact form → one plain-text email via Resend
   (`fetch`, no SDK). Env: `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (Vercel only;
   never write `CONTACT_TO`’s value anywhere). Stores and logs nothing from visitors.
+- `app/api/scout-status/route.ts` — is the Scout demo answering? (cached server-side check; the CSP keeps the
+  browser from asking itself). Down → the carousel swaps the demo link for `demo.example` in `content/projects.ts`
+  (a real logged run, word for word; never edit it) and labels it "Demo offline".
 - `lib/rate-limit.ts` — `createLimiter()`: Upstash per-IP + daily cap, fail closed;
   in-memory fallback when Upstash env vars are absent. Chat 8/10 min + 200/day,
   contact 3/60 min + 20/day.
@@ -166,6 +169,8 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   with BioBERT or any published model in either direction**: its scoring differs, so the figures aren't
   comparable (never "never approaches" either: the numbers are close). Pre-registration, amendments and
   deviations are public: say so. Chat: `CLARIFICATIONS`; probes "disease-ner-qlora: …" and "fit: fine-tuning".
+- **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
+  give it `{ id, poster, seconds }`. The live demo stays until then (Simon, 2026-12-15).
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
   replace the demo with the video in one PR — the "Try the live demo" link and its note
   (`content/projects.ts` + `pt.ts`), the card status, `SCOUT` / `CLARIFICATIONS` in

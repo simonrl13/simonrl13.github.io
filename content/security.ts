@@ -61,7 +61,7 @@ export const securityPage = {
     },
     {
       title: "No third-party requests until you press play",
-      body: "Visiting the site contacts no third party: fonts and video posters are self-hosted, and the Content Security Policy enforces it. The two project videos load from YouTube, in its privacy-enhanced mode (youtube-nocookie.com), only when you press play.",
+      body: "Visiting the site contacts no third party: fonts and video posters are self-hosted, and the Content Security Policy enforces it. The two project videos load from YouTube, in its privacy-enhanced mode (youtube-nocookie.com), only when you press play. This site’s own server checks whether the Scout demo is up; that check carries nothing about you.",
     },
     {
       title: "Every change passes the same gates",

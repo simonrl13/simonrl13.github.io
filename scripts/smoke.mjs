@@ -67,6 +67,34 @@ await page.click("dialog.sheet[open] .sheet__close");
 await page.waitForFunction(() => !document.querySelector("dialog.sheet[open]"), { timeout: 2000 });
 if (await page.$("dialog.sheet .video iframe")) fails.push("video player still mounted after closing the dialog");
 
+// 1d. Scout demo: a slot for the recording, and the logged run when the demo is down
+const scout = async (up) => {
+  const p = await browser.newPage();
+  await p.setViewport({ width: 1440, height: 900 });
+  await p.setRequestInterception(true);
+  p.on("request", (r) =>
+    r.url().includes("/api/scout-status/")
+      ? r.respond({ contentType: "application/json", body: JSON.stringify({ up }) })
+      : r.continue());
+  const asked = p.waitForResponse((r) => r.url().includes("/api/scout-status/"), { timeout: 10000 });
+  await p.goto(BASE, { waitUntil: "networkidle0" });
+  await p.$eval("#proj-scout", (el) => el.scrollIntoView({ block: "center" }));
+  await asked;
+  await new Promise((r) => setTimeout(r, 300));
+  await p.click("#proj-scout .pcard__more");
+  const state = await p.evaluate(() => ({
+    links: document.querySelectorAll('a[href*="run.app"]').length,
+    label: document.querySelector("#proj-scout .status-label").textContent,
+    log: !!document.querySelector(".demolog"),
+    slot: !!document.querySelector(".video--pending"),
+  }));
+  await p.close();
+  return state;
+};
+const demoUp = await scout(true), demoDown = await scout(false);
+if (demoUp.links !== 2 || demoUp.log || !demoUp.slot) fails.push(`Scout, demo up: ${JSON.stringify(demoUp)}`);
+if (demoDown.links !== 0 || !demoDown.log || demoDown.label !== "Demo offline") fails.push(`Scout, demo down: ${JSON.stringify(demoDown)}`);
+
 // 2. LABNOV PT/EN toggle
 const ptText = await page.$eval("#proj-labnov .pcard__lead", (el) => el.textContent);
 // the card can start off-screen in the carousel: bring the toggle into view and

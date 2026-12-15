@@ -13,6 +13,7 @@
 
 import type { Bundle } from "./index";
 import { site } from "../site";
+import { SCOUT_DEMO_URL } from "../projects";
 import { servicesPage } from "../services";
 
 const NBSP = " ";
@@ -93,6 +94,12 @@ const copy: Omit<Bundle, "services"> = {
       videoMark: "Vidéo",
       playVideo: "Lire la vidéo",
       videoFrame: "vidéo (YouTube)",
+      walkthrough: "Visite guidée de la démo",
+      walkthroughPending: "Visite guidée de la démo : vidéo pas encore enregistrée",
+      demoOffline: "Démo hors ligne",
+      demoOfflineNote: "La démo en ligne ne répond pas pour le moment. Voici à la place une exécution réelle issue des journaux, mot pour mot (en anglais).",
+      exampleMeta: "Contrôle automatique de la démo déployée, 10 novembre 2026 · 5,6 s · outils : search_players, predict_value_change",
+      exampleSource: "Journal complet sur GitHub",
     },
     pipeline: { manualStep: "étape manuelle" },
     languages: {
@@ -265,7 +272,7 @@ const copy: Omit<Bundle, "services"> = {
       links: [
         {
           label: "Essayer la démo en ligne",
-          href: "https://scout-246528398633.europe-west1.run.app",
+          href: SCOUT_DEMO_URL,
           note: "La première question après une période d’inactivité prend environ 20 s, le temps que la démo se réveille. En ligne jusqu’au 1er janvier 2027.",
         },
         { label: "Code source sur GitHub", href: "https://github.com/simonrl13/footballscout" },
@@ -445,7 +452,7 @@ const copy: Omit<Bundle, "services"> = {
       },
       {
         title: "Aucune requête vers un tiers avant que vous lanciez une vidéo",
-        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les deux vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture.",
+        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les deux vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture. Le serveur du site vérifie lui-même si la démo de Scout répond ; cette vérification ne transmet rien sur vous.",
       },
       {
         title: "Chaque modification passe les mêmes contrôles",

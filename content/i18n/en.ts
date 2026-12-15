@@ -67,6 +67,14 @@ export const enUi = {
     playVideo: "Play video",
     /** iframe title: "Scout, video (YouTube)" */
     videoFrame: "video (YouTube)",
+    /** the slot for the recording of the demo, before and after it exists */
+    walkthrough: "Demo walkthrough",
+    walkthroughPending: "Demo walkthrough: video not recorded yet",
+    /** shown instead of the demo link when the demo doesn't answer */
+    demoOffline: "Demo offline",
+    demoOfflineNote: "The live demo isn’t answering right now. Here is a real logged run instead, word for word.",
+    exampleMeta: "Automated check of the deployed demo, 10 November 2026 · 5.6 s · tools: search_players, predict_value_change",
+    exampleSource: "Full log on GitHub",
   },
   pipeline: { manualStep: "manual step" },
   languages: {

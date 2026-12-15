@@ -61,11 +61,12 @@ function problems(locale) {
   // a dialog is checked in its own language (Portuguese keeps them English)
   const enProjects = i18n.localizedProjects(en);
   const projectProblems = i18n.localizedProjects(b).flatMap((p, i) => {
-    const { detail, dialogTitle, ...card } = p;
-    const { detail: enDetail, dialogTitle: enTitle, ...enCard } = enProjects[i];
+    const { detail, dialogTitle, demo, ...card } = p;
+    const { detail: enDetail, dialogTitle: enTitle, demo: enDemo, ...enCard } = enProjects[i];
     return [
       ...compare(enCard, card, lang, `projects[${i}]`),
       ...compare({ dialogTitle: enTitle, detail: enDetail }, { dialogTitle, detail }, p.detailLang, `projects[${i}]`),
+      ...compare({ demo: enDemo }, { demo }, "en", `projects[${i}]`), // a logged run, English everywhere
     ];
   });
   return [...compare(strip(en), strip(b), lang), ...projectProblems].filter(

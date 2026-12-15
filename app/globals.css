@@ -1800,6 +1800,33 @@ main.subpage { padding-left: 0; }
     .video__play:hover .video__icon { border-color: var(--paper); }
 }
 .status-label--video { border-style: solid; }
+.video--pending {
+    display: grid;
+    place-items: center;
+    aspect-ratio: auto; /* a slim strip: an empty 16:9 box is just a hole */
+    margin-top: 14px;
+    padding: 16px;
+    border-style: dashed;
+    color: var(--paper-dim);
+    font-size: .78rem;
+    text-align: center;
+}
+/* the logged run shown while a live demo is offline */
+.demolog { margin: 14px 0 18px; max-width: 720px; }
+.demolog figcaption { color: var(--paper); font-size: .9rem; }
+.demolog blockquote {
+    margin: 10px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--paper-dim);
+    font-size: .85rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+.demolog__q { margin-bottom: 10px; color: var(--paper); }
+.demolog__meta { color: var(--paper-dim); font-size: .74rem; line-height: 1.5; overflow-wrap: anywhere; }
+.demolog__meta a { color: var(--paper); border-bottom: 1px solid var(--brass); }
 
 @media (max-width: 480px) { .sheet__meta { grid-template-columns: 1fr; } }
 
