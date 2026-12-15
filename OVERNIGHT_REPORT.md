@@ -1,13 +1,13 @@
 # Overnight report, 2026-12-15: chat chronology, accessibility, metadata
 
-**Branched from PR #112's branch (`cv-fix-five`, 4dba7ba), not from `main`.** #112 is still open, so this
-PR targets `cv-fix-five` and shows only this work. Merge #112 first, then point this PR at `main`.
+**Built on PR #112's branch; rebased onto `main` once #112 was merged** (merge commit a8f4233), so this PR
+targets `main`. Commit hashes in this report are from before that rebase.
 
-Nothing was merged and no dependency was added. The overnight run spent nothing; the probes run
-afterwards, with Simon's approval, used paid API calls (the amount was not measured).
+No dependency was added. The overnight run spent nothing; the probes run afterwards, with Simon's approval,
+used paid API calls (the amount was not measured).
 
 **Updated the same day** with Simon's decisions (section 4 below) and the probe results: the chronology
-fix is now confirmed by live answers. The suite scored 31 of 33.
+fix is now confirmed by live answers. The suite scored 31 of 33. A second round of decisions is in section 5.
 
 ## What changed
 
@@ -43,13 +43,27 @@ fix is now confirmed by live answers. The suite scored 31 of 33.
 - **Meta descriptions:** all are 160 characters or fewer, and the smoke test fails above that.
 - **Colours:** `--brass-text` and the undimmed labels are approved and unchanged.
 
+**5. Second round of decisions**
+- **Removed-project probe:** a technology now fails the probe only when the answer gives it to a project that
+  doesn't use it, so "LABNOV, built with Next.js" passes. The first rerun scored 4 of 5: one correct answer said
+  "I don't have any record of…", a wording the rule didn't know. With that added, 5 of 5 passed. Unit tests
+  cover both cases, and the probe now prints why it failed.
+- **Scout, demo offline:** if the demo doesn't answer, the card and dialog say "Demo offline", the demo link
+  goes away, and a real logged run appears: one question and answer from the 10 November 2026 check of the
+  deployed demo, word for word, linked to the public log. The demo is still live and linked.
+- **How it checks:** a new endpoint, `GET /api/scout-status`, asks the demo's `/health` from the server and
+  shares one answer for 5 minutes (1 when down). It reads no input. `SECURITY.md` and `/security` describe it.
+- **Scout, video slot:** a placeholder strip in the dialog until the walkthrough is recorded. The existing
+  25-second video stays.
+
 ## Results
 
 | Check | Result |
 |---|---|
-| `npm test` | 32 of 32 pass |
+| `npm test` | 33 of 33 pass |
 | Lint, build | pass, run before every commit |
-| Browser smoke test | pass on the final build |
+| Browser smoke test | pass, including Scout with the demo up and down |
+| Scout dialog at 375, 768 and 1280 px | looked at in dark and light; no sideways scrolling |
 | `npm run cv:check` | pass |
 | Secret scan (pre-commit hook) | no leaks |
 | Axe, 150 page states (pages, dialogs and chat; both themes; 375/768/1280 px) | 42 states with violations → **0** |
@@ -65,7 +79,7 @@ LinkedIn answers the link checker with 999, its usual response to bots, so that 
   hold one.
 - **MedHelp: failed once.** The chat gave its safe "ask Simon directly" reply instead of an answer. The same
   question was then answered correctly 5 times out of 5. Earlier runs had the same kind of one-off.
-- **Removed project: failed** (a failure Simon had already accepted). The chat said it had no information and
+- **Removed project: failed** (since fixed, section 5). The chat said it had no information and
   invented nothing. The likely cause is the probe's own rule: it treats "Next.js" as an invented detail, and
   the chat used the word, correctly, about LABNOV.
 
@@ -98,14 +112,14 @@ The date on `/security` is unchanged, because it only moves after a full pass.
 - Axe could not decide the contrast of some text. Those cases were not checked by hand.
 - No real phone or screen reader was used.
 
-## Decisions for Simon
+## Still to do
 
-1. **Removed-project probe:** fix its rule so a true sentence about LABNOV doesn't fail it, or drop the probe?
-2. **The Scout demo ends on 2027-01-01,** and 2026-12-15 is the planned reminder date for replacing it with
-   the video. Not started.
+- **Record the Scout walkthrough.** The demo ends on 2027-01-01. From then on the offline example shows by
+  itself, but the copy that says "live until 1 January 2027", the chat facts and the CV link need their own change.
 
 ## Unsure about
 
 - The probes ran against a local build, not the deployed site. Merging to `main` starts the production run.
 - Sites that already cached the old share image may show it until they fetch the page again.
-- `SECURITY.md` was not changed: there is no new endpoint, dependency, data flow or header.
+- The demo's `/health` answers without touching its database, so a database failure alone would not trigger
+  the offline example.
