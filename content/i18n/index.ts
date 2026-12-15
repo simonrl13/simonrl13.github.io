@@ -18,7 +18,7 @@ import { servicesPage } from "../services";
 import { enUi } from "./en";
 import { pt } from "./pt";
 import { fr } from "./fr";
-import { defaultLocale, hasPage, locales, pathFor, type PageKey } from "./routes";
+import { defaultLocale, hasPage, locales, pathFor, projectPath, type PageKey } from "./routes";
 
 /** Recursively widens literal types so another locale can supply its strings. */
 type Widen<T> = T extends string
@@ -180,6 +180,27 @@ export function shareCard(locale: string, title: string, description: string, pa
     },
     twitter: { card: "summary_large_image" as const, title, description, images: [image] },
   };
+}
+
+/** canonical + hreflang links for a project page (it exists in every locale). */
+export function projectAlternates(locale: string, id: string) {
+  return {
+    canonical: projectPath(locale, id),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [bundles[l].ui.meta.htmlLang, projectPath(l, id)])),
+      "x-default": projectPath(defaultLocale, id),
+    },
+  };
+}
+
+/** The same project page in every locale, for the language switcher. */
+export function projectSwitch(id: string) {
+  return locales.map((l) => ({
+    locale: l,
+    lang: bundles[l].ui.meta.htmlLang,
+    href: projectPath(l, id),
+    name: bundles[l].ui.meta.languageName,
+  }));
 }
 
 /** canonical + hreflang links for a page (x-default = the default locale);

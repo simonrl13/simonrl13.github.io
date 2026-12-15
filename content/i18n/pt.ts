@@ -15,11 +15,11 @@ export const pt: Bundle = {
 
     skipLink: "Pular para o conteúdo",
     navLabel: "Índice de seções",
-    nav: { journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", languages: "Idiomas", contact: "Contato" },
+    nav: { journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", languages: "Idiomas", contact: "Contato", ask: "Pergunte" },
     navServices: "Para empresas",
     rail: { origin: "Origem", journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", pipeline: "Detalhe", languages: "Idiomas", contact: "Contato" },
     menu: { open: "Abrir menu", close: "Fechar menu" },
-    theme: { toLight: "Mudar para whiteprint (claro)", toDark: "Mudar para blueprint (escuro)", lightTitle: "Whiteprint", darkTitle: "Blueprint" },
+    theme: { toLight: "Mudar para o tema claro", toDark: "Mudar para o tema escuro", lightTitle: "Claro", darkTitle: "Escuro" },
     langSwitch: { label: "Idioma" },
 
     origin: {
@@ -72,6 +72,13 @@ export const pt: Bundle = {
       exampleMeta: "Verificação automática da demo publicada, 10 de novembro de 2026 · 5,6 s · ferramentas: search_players, predict_value_change",
       exampleSource: "Registro completo no GitHub",
     },
+    project: {
+      open: "Ler o estudo de caso",
+      caseStudy: "Estudo de caso",
+      stack: "Stack",
+      layers: "Camadas do sistema, de cima para baixo",
+      all: "Todos os trabalhos",
+    },
     pipeline: { manualStep: "passo manual" },
     languages: {
       title: "Idiomas",
@@ -81,7 +88,7 @@ export const pt: Bundle = {
     },
     contact: { title: "Contato" },
     footer: {
-      builtWith: "feito à mão com Next.js, TypeScript e CSS puro, sobre a identidade esquemática da versão original em HTML.",
+      builtWith: "feito à mão com Next.js, TypeScript e CSS puro.",
       security: "Como este site é protegido",
     },
     securityUi: {
@@ -91,7 +98,7 @@ export const pt: Bundle = {
       threatModel: "Modelo de ameaças completo: SECURITY.md no GitHub (em inglês)",
     },
     subpage: { back: "← Voltar ao desenho", footerBack: "voltar para simonlaborde.com" },
-    notFound: { title: "Fora do desenho", body: "Esta página não existe.", home: "Voltar ao desenho" },
+    notFound: { title: "Nenhum registro neste endereço", body: "Esta página não existe.", home: "Voltar à página inicial" },
 
     chat: {
       tag: "CONSOLE DE CONSULTA AO VIVO",

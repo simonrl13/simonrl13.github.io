@@ -57,8 +57,8 @@ export const site = {
       "Privacy: your questions are sent to Anthropic’s Claude API to generate answers. This site doesn’t save conversations; your IP address is held for up to 10 minutes for rate limiting.",
   },
 
-  // Browser/status-bar colour per theme — must match --ink in globals.css.
-  themeColor: { dark: "#0F1A2B", light: "#ECE4D3" },
+  // Browser/status-bar colour per theme — the header bar's background (.inv in app/styles/base.css).
+  themeColor: { dark: "#08090A", light: "#15171C" },
 
   // Blueprint title block
   titleBlock: [

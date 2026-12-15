@@ -13,17 +13,20 @@ function subscribe(cb: () => void) {
 }
 
 function getSnapshot(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-function setTheme(next: Theme) {
-  // "diazo exposure": the new print wipes across the old one (CSS in
-  // globals.css). Browsers without view transitions just switch instantly.
-  if (document.startViewTransition) {
-    document.startViewTransition(() => applyTheme(next));
-  } else {
-    applyTheme(next);
-  }
+function setTheme(next: Theme, from: HTMLElement) {
+  // the new theme opens as a circle from the button (CSS: .theming in
+  // app/styles/base.css). Without view transitions, or with reduced motion,
+  // it just switches.
+  const root = document.documentElement;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return applyTheme(next);
+  const r = from.getBoundingClientRect();
+  root.style.setProperty("--tx", `${r.left + r.width / 2}px`);
+  root.style.setProperty("--ty", `${r.top + r.height / 2}px`);
+  root.classList.add("theming");
+  document.startViewTransition(() => applyTheme(next)).finished.finally(() => root.classList.remove("theming"));
 }
 
 function applyTheme(next: Theme) {
@@ -43,19 +46,18 @@ function applyTheme(next: Theme) {
 export type ThemeLabels = { toLight: string; toDark: string; lightTitle: string; darkTitle: string };
 
 export default function ThemeToggle({ labels }: { labels: ThemeLabels }) {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, () => "dark");
+  const theme = useSyncExternalStore(subscribe, getSnapshot, () => "light");
 
   return (
     <button
       className="theme-toggle"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={(e) => setTheme(theme === "dark" ? "light" : "dark", e.currentTarget)}
       aria-label={theme === "dark" ? labels.toLight : labels.toDark}
       title={theme === "dark" ? labels.lightTitle : labels.darkTitle}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="1" />
-        <path d="M12 3v18" />
-        <path className="theme-toggle__fill" d="M12 3 21 3 21 21 12 21z" />
+        <circle cx="12" cy="12" r="8.5" />
+        <path className="theme-toggle__fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z" />
       </svg>
     </button>
   );

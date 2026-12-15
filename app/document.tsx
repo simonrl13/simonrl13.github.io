@@ -48,18 +48,19 @@ const jetbrains = localFont({
 
 export const fontClasses = `${fraunces.variable} ${inter.variable} ${jetbrains.variable}`;
 
-/** Theme without a flash + the once-per-session draw-in flag. */
+/** Theme without a flash + the once-per-session entrance flag. Light is the
+    default; a stored choice wins, then the system preference. */
 export function ThemeHead() {
   return (
     <>
-      <meta name="color-scheme" content="dark light" />
-      {/* must precede the script below, which retints it for whiteprint */}
-      <meta name="theme-color" content={site.themeColor.dark} />
+      <meta name="color-scheme" content="light dark" />
+      {/* must precede the script below, which retints it for the dark theme */}
+      <meta name="theme-color" content={site.themeColor.light} />
       <script
         dangerouslySetInnerHTML={{
-          // theme (no flash) + the load draw-in plays once per tab session:
+          // theme (no flash) + the hero entrance plays once per tab session:
           // later loads in the same tab get data-drawn and render finished
-          __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='light')m.content='${site.themeColor.light}'}catch(e){}try{if(sessionStorage.getItem('drawn'))document.documentElement.dataset.drawn='';else sessionStorage.setItem('drawn','1')}catch(e){}`,
+          __html: `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='dark')m.content='${site.themeColor.dark}'}catch(e){}try{if(sessionStorage.getItem('drawn'))document.documentElement.dataset.drawn='';else sessionStorage.setItem('drawn','1')}catch(e){}`,
         }}
       />
     </>

@@ -45,11 +45,11 @@ const copy: Omit<Bundle, "services"> = {
 
     skipLink: "Aller au contenu",
     navLabel: "Index des sections",
-    nav: { journey: "Parcours", arsenal: "Arsenal", work: "Projets", languages: "Langues", contact: "Contact" },
+    nav: { journey: "Parcours", arsenal: "Arsenal", work: "Projets", languages: "Langues", contact: "Contact", ask: "Questions" },
     navServices: "",
     rail: { origin: "Origine", journey: "Parcours", arsenal: "Arsenal", work: "Projets", pipeline: "Détail", languages: "Langues", contact: "Contact" },
     menu: { open: "Ouvrir le menu", close: "Fermer le menu" },
-    theme: { toLight: "Passer au whiteprint (clair)", toDark: "Passer au blueprint (sombre)", lightTitle: "Whiteprint", darkTitle: "Blueprint" },
+    theme: { toLight: "Passer au thème clair", toDark: "Passer au thème sombre", lightTitle: "Clair", darkTitle: "Sombre" },
     langSwitch: { label: "Langue" },
 
     origin: {
@@ -101,6 +101,13 @@ const copy: Omit<Bundle, "services"> = {
       exampleMeta: "Contrôle automatique de la démo déployée, 10 novembre 2026 · 5,6 s · outils : search_players, predict_value_change",
       exampleSource: "Journal complet sur GitHub",
     },
+    project: {
+      open: "Lire l’étude de cas",
+      caseStudy: "Étude de cas",
+      stack: "Stack",
+      layers: "Couches du système, de haut en bas",
+      all: "Tous les projets",
+    },
     pipeline: { manualStep: "étape manuelle" },
     languages: {
       title: "Langues",
@@ -110,7 +117,7 @@ const copy: Omit<Bundle, "services"> = {
     },
     contact: { title: "Contact" },
     footer: {
-      builtWith: "fait main avec Next.js, TypeScript et du CSS pur, sur l’identité schématique de la version HTML d’origine.",
+      builtWith: "fait main avec Next.js, TypeScript et du CSS pur.",
       security: "Comment ce site est sécurisé",
     },
     securityUi: {
@@ -120,7 +127,7 @@ const copy: Omit<Bundle, "services"> = {
       threatModel: "Modèle de menaces complet : SECURITY.md sur GitHub (en anglais)",
     },
     subpage: { back: "← Retour au dessin", footerBack: "retour à simonlaborde.com" },
-    notFound: { title: "Hors du dessin", body: "Cette page n’existe pas.", home: "Retour au dessin" },
+    notFound: { title: "Aucune entrée à cette adresse", body: "Cette page n’existe pas.", home: "Retour à l’accueil" },
 
     chat: {
       tag: "CONSOLE DE REQUÊTE EN DIRECT",
