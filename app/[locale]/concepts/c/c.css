@@ -1,0 +1,104 @@
+/* Concept C — "The system drawing". Everything here uses the blueprint /
+   whiteprint tokens and components from globals.css; only the new hero,
+   the work index and the project sheet are added. */
+
+.c-nav { display: flex; gap: clamp(14px, 3vw, 26px); }
+.c-nav a { font-size: .9rem; color: var(--paper-dim); padding: 12px 0; }
+.c-nav a:hover { color: var(--paper); }
+
+/* ---- hero ---- */
+.c-hero { padding-top: clamp(28px, 5vw, 64px); }
+.c-hero__eyebrow { color: var(--brass); margin-bottom: 14px; }
+.c-hero__cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; }
+.c-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.8rem, 8vw, 6.4rem); line-height: .95; letter-spacing: -.03em; color: var(--paper); margin-bottom: 20px; }
+.c-hero__role { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 46ch; }
+.c-hero__role strong { color: var(--paper); font-weight: 600; }
+.c-hero__side { font-size: .9rem; display: grid; gap: 12px; }
+.c-hero__status { display: grid; gap: 2px; }
+.c-hero__status .mono { color: var(--paper); }
+.c-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+/* ---- the assistant's request path, drawn ---- */
+.c-sys { margin-top: clamp(28px, 4vw, 48px); }
+.c-sys figcaption { font-size: .86rem; margin-bottom: 6px; max-width: 80ch; }
+.c-sys figcaption .mono { color: var(--brass); margin-right: 8px; }
+.c-flow { --g: clamp(14px, 2vw, 24px); }
+.c-flow h2 { font-family: var(--font-body); font-weight: 600; font-size: .95rem; line-height: 1.3; color: var(--paper); }
+.c-flow h2 a { display: inline-block; padding-bottom: 10px; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .22em; }
+.c-flow h2 a:hover { text-decoration-color: var(--brass); }
+.c-flow .flow__node--gate h2 a { color: var(--brass); }
+.c-flow__end .flow__dot { background: var(--green); border-color: var(--green); }
+.c-flow__ask { margin-top: 2px; font-size: .78rem; font-family: var(--font-mono); letter-spacing: .04em; min-height: 44px; }
+/* the question travelling the path: one pass, after the trace is drawn */
+.c-flow__signal { position: absolute; top: 24px; left: 0; width: 100%; height: 13px; pointer-events: none; opacity: 0; }
+.c-flow__signal::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(var(--gold-rgb), .22); }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .anim-ready .c-flow.is-revealed .c-flow__signal { animation: c-signal 2.4s cubic-bezier(.77, 0, .175, 1) .8s both; }
+    .anim-ready .c-flow.is-revealed .c-flow__ask { animation: c-arrive .5s ease-out 3.1s both; }
+}
+@keyframes c-signal {
+    0% { opacity: 0; transform: translateX(0); }
+    8%, 92% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(calc((100% + var(--g)) * 5 / 6)); }
+}
+@keyframes c-arrive { 0% { box-shadow: 0 0 0 0 rgba(var(--gold-rgb), .6); } 100% { box-shadow: 0 0 0 12px rgba(var(--gold-rgb), 0); } }
+
+/* ---- work: one row per project, its layers drawn beside it ---- */
+.c-sheets { list-style: none; }
+.c-sheet { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px clamp(24px, 5vw, 72px); align-items: center; padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--line); }
+.c-sheet__iso { width: 100%; }
+.c-sheet__tag { color: var(--brass); }
+.c-sheet h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; color: var(--paper); margin: 4px 0 8px; overflow-wrap: anywhere; }
+.c-sheet h3 a { border-bottom: 2px solid var(--brass); }
+.c-sheet__status { display: inline-block; margin-bottom: 10px; padding: 2px 8px; border: 1px solid var(--green); color: var(--paper); font-size: .72rem; }
+.c-sheet__status--draft { border-style: dashed; border-color: var(--brass); }
+.c-sheet > div > p:not(.mono) { max-width: 64ch; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .c-sheet:hover .iso__layer { transform: translate(calc(var(--k) * 9px), calc(var(--k) * 15px)); }
+}
+.c-readings { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 16px; }
+.c-readings > div { display: flex; flex-direction: column-reverse; }
+.c-readings dd { font-family: var(--font-mono); font-size: 1.5rem; color: var(--paper); line-height: 1.2; }
+.c-readings dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; max-width: 26ch; }
+.c-readings--lg { margin: 0 0 24px; }
+.c-readings--lg dd { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+
+.cx-c .cx-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+.cx-c .cx-links li { display: flex; flex-direction: column; }
+.cx-c .cx-links a { padding: 10px 0 3px; margin-bottom: 7px; font-size: .9rem; border-bottom: 1px solid var(--brass); align-self: flex-start; }
+.cx-c .cx-links a:hover { color: var(--brass); }
+.cx-c .cx-links__note { font-size: .8rem; max-width: 44ch; }
+
+/* ---- project sheet ---- */
+.c-drawing { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
+.c-drawing__iso { position: sticky; top: 24px; }
+.c-drawing__iso .c-sheet__status { margin-top: 16px; }
+.c-record { border-top: 1px solid var(--line); margin-bottom: 24px; grid-template-columns: 1fr; }
+.c-record dd.mono { font-size: .78rem; line-height: 1.7; }
+
+.c-foot { padding: 0 clamp(20px, 5vw, 64px); }
+.c-foot .cx-foot { padding: 24px 0 40px; border-top: 1px solid var(--line); }
+.c-foot a { border-bottom: 1px solid var(--brass); }
+
+@media (max-width: 900px) {
+    .c-hero__cols, .c-sheet, .c-drawing { grid-template-columns: 1fr; }
+    .c-sheet__iso { max-width: 300px; }
+    .c-drawing__iso { position: static; max-width: 340px; }
+    .c-flow__signal { display: none; }
+}
+
+/* ---- fixes to reused live-site parts (see DESIGN_REVIEW.md: these fail on the live site too) ---- */
+.cx-c .pipeline__meta dt, .c-sys figcaption .mono { color: var(--paper); }      /* brass on surface: 4.2:1 */
+.c-sys figcaption { text-wrap: pretty; }
+.cx-c .c-flow h2 a { padding: 12px 0; }
+.cx-c .cx-links a { padding: 14px 0 5px; }
+.cx-c .contact__list a { display: inline-block; padding: 8px 0 6px; }
+.cx-c .nav__mark, .cx-c .subnav__back { display: inline-flex; align-items: center; min-height: 44px; }
+.cx-c .theme-toggle { min-width: 44px; min-height: 44px; }
+.cx-c .chat-launcher { min-height: 44px; }
+.cx-c .meter__name .mono, .cx-c .c-flow .flow__node--gate h2 a { color: var(--paper); }   /* brass on surface, again */
+.cx-c h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.cx-c .contact__list a { padding: 10px 0 8px; }
+.cx-c .flow__node--gate h3 { color: var(--paper); }
+.c-flow .flow__node:not(:has(a, button)) h2 { padding: 12px 0; }
+.cx-c .flow__assist { color: var(--paper); }
