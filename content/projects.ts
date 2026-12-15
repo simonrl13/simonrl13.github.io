@@ -38,6 +38,11 @@ type SkinMetrics = {
   readings: { dt: string; value: string; unit?: string }[];
 };
 
+type Video = { id: string; poster: string; seconds: number };
+
+/** The public demo. A demo, never "production". */
+export const SCOUT_DEMO_URL = "https://scout-246528398633.europe-west1.run.app";
+
 export type Project = {
   id: string;
   tag: string;
@@ -66,7 +71,13 @@ export type Project = {
   links?: { label: string; href: string; note?: string }[];
   /** YouTube video in the dialog, behind a click-to-load poster
       (public/assets/video/): nothing loads from YouTube before the click */
-  video?: { id: string; poster: string; seconds: number };
+  video?: Video;
+  /** a longer recording of the demo in use; "pending" shows a placeholder
+      until it is recorded (then give it the same three fields as `video`) */
+  walkthrough?: Video | "pending";
+  /** the live demo, and a real logged run to show when it doesn't answer
+      (/api/scout-status); the run's date, time and tools are in ui.carousel.exampleMeta */
+  demo?: { href: string; example: { question: string; answer: string; source: string } };
   /** language of the dialog text (set by localizedProjects; English here) */
   detailLang?: string;
   detail: {
@@ -115,12 +126,29 @@ export const projects: Project[] = [
     links: [
       {
         label: "Try the live demo",
-        href: "https://scout-246528398633.europe-west1.run.app",
+        href: SCOUT_DEMO_URL,
         note: "The first question after a quiet period takes about 20 s while the demo wakes up. Live until 1 January 2027.",
       },
       { label: "Source on GitHub", href: "https://github.com/simonrl13/footballscout" },
     ],
     video: { id: "nnWtgHnnf54", poster: "/assets/video/scout.webp", seconds: 25 },
+    walkthrough: "pending",
+    demo: {
+      href: SCOUT_DEMO_URL,
+      // case sm-forecast, word for word (only the Markdown bold marks removed)
+      example: {
+        question: "What does the model forecast for Florian Wirtz's market value over the next 12 months?",
+        answer: `The model forecasts Florian Wirtz's market value will fall about 18.6% over the next 12 months, to a median of EUR 81.4m. The 80% interval runs from -40.9% to +20.5%, which implies EUR 59.1m to EUR 120.5m.
+
+For context, his Transfermarkt market value is EUR 100.0m (valuation date 3 June 2026). Data as of 12 June 2026. Market values are crowd estimates, not transfer fees, and the forecast is model output.
+
+The main factors behind the forecast:
+- Current market value (EUR 100.0m): lowers the forecast.
+- Age (23.1): raises it.
+- Value change over the last 12 months (-28.6%): lowers it.`,
+        source: "https://github.com/simonrl13/footballscout/blob/main/reports/m7_smoke_2026-11-10_b537fe0-dirty.md",
+      },
+    },
     detail: {
       body: "Scout forecasts how footballers’ Transfermarkt market values will change over 12 months, with a Claude agent that answers questions about the forecasts. Every number in an agent answer must match the data its tools returned; an answer that doesn’t is retried, then blocked, and a spend cap is checked before each model call. The same five read-only tools are served by an MCP server (stdio) with read-only annotations, Pydantic-validated arguments and a read-only database role. Every model call is traced (tokens, cost, latency, tools, cache hits), with a dashboard of cost, cache hit rate, p50/p95 latency and violations. Wikipedia pages, linked through Wikidata, are split into 37,375 passages that keep their section and exact revision, so claims cite the revision. Trained on 8,190 players across seven European leagues (2013–2024). LightGBM beat the no-change baseline by ~13% MAE (0.357 vs 0.410) and tied a linear model; 82.2% coverage on 80% intervals; 19/20 on a held-out agent eval. Two pre-registered feature experiments are reported as negative results; a pre-registered retrieval test (70 blind-labelled questions) found hybrid search + reranking lifted hits@1 from 0.52 to 0.91 over keyword search but missed its latency budget, so keyword search stays the default. The agent runs on Claude Haiku 5.5, about 8x cheaper per question than Haiku 4.5 with the same dev-set result. Milestone M3 (public-text features) is still open.",
       role: "Independent project — live demo",

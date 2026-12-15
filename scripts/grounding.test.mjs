@@ -19,6 +19,7 @@ mkdirSync(path.join("node_modules", ".cache"), { recursive: true });
 const out = mkdtempSync(path.join("node_modules", ".cache", "grounding-test-"));
 execFileSync(process.execPath, [path.join("node_modules", "typescript", "bin", "tsc"), "app/api/chat/grounding.ts", "--rootDir", ".", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck"], { stdio: "inherit" });
 const { answer, apiErrorFields } = createRequire(import.meta.url)(path.resolve(out, "app", "api", "chat", "grounding.js"));
+const { buildReference } = createRequire(import.meta.url)(path.resolve(out, "content", "assistant-context.js"));
 rmSync(out, { recursive: true, force: true });
 
 const text = (t) => [{ type: "text", text: t }];
@@ -114,4 +115,22 @@ test("apiErrorFields reads the body's error.type and the header request-id when 
   const err = { status: 500, error: { error: { type: "api_error" } }, headers: new Headers({ "request-id": "req_x" }) };
   assert.deepEqual(apiErrorFields(err), { status: 500, error_type: "api_error", request_id: "req_x", error_class: "Object" });
   assert.deepEqual(apiErrorFields(new TypeError("fetch failed")), { error_class: "TypeError" });
+});
+
+// the chat once put his studies after his freelance work: the Journey block ran
+// newest first and the Timeline listed the thesis after freelance
+test("chat facts: Journey and Timeline agree, oldest first, studies before freelance", () => {
+  const { facts } = buildReference();
+  const block = (heading) => facts.split(`\n${heading}`)[1].split("\n\n")[0];
+  for (const heading of ["Journey (", "Timeline ("]) {
+    const text = block(heading);
+    const freelance = text.search(/freelance/i);
+    assert.ok(freelance > text.indexOf("Accenture"), `${heading}: Accenture before freelance`);
+    for (const study of text.matchAll(/Computer Science|B\.Sc\. Information Systems|undergraduate thesis:/g))
+      assert.ok(study.index < freelance, `${heading}: "${study[0]}" before freelance`);
+    assert.match(text, /2016 [–—] 2018.*Computer Science.*not completed/, `${heading}: UFCG studies, not completed`);
+  }
+  const years = [...block("Journey (").matchAll(/^- (\d{4})/gm)].map((m) => Number(m[1]));
+  assert.equal(years.length, 5);
+  assert.deepEqual(years, years.toSorted((a, b) => a - b));
 });

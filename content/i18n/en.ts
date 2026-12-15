@@ -44,7 +44,7 @@ export const enUi = {
   },
   work: {
     title: "Selected work",
-    intro: "Five projects, five problems. Each drawing is styled after what the thing actually is.",
+    intro: "Selected projects. Each drawing is styled after what the thing actually is.",
     hint: "scroll →",
   },
   carousel: {
@@ -54,6 +54,8 @@ export const enUi = {
     more: "Read the full drawing",
     cardLanguage: "Card language",
     close: "Close",
+    /** screen-reader label of a project's layer diagram; the layers follow */
+    layers: "System layers, top to bottom",
     /** shown at the top of an English project dialog in another locale; empty in English */
     detailNote: "",
     /** dialog labels, in the dialog's language (PT keeps them English, like its dialogs) */
@@ -65,6 +67,14 @@ export const enUi = {
     playVideo: "Play video",
     /** iframe title: "Scout, video (YouTube)" */
     videoFrame: "video (YouTube)",
+    /** the slot for the recording of the demo, before and after it exists */
+    walkthrough: "Demo walkthrough",
+    walkthroughPending: "Demo walkthrough: video not recorded yet",
+    /** shown instead of the demo link when the demo doesn't answer */
+    demoOffline: "Demo offline",
+    demoOfflineNote: "The live demo isn’t answering right now. Here is a real logged run instead, word for word.",
+    exampleMeta: "Automated check of the deployed demo, 10 November 2026 · 5.6 s · tools: search_players, predict_value_change",
+    exampleSource: "Full log on GitHub",
   },
   pipeline: { manualStep: "manual step" },
   languages: {

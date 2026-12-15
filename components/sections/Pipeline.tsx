@@ -13,7 +13,6 @@ export default function Pipeline({ pipeline, ui }: { pipeline: Bundle["pipeline"
 
       <div className="pipeline__frame">
         <ol className="flow" data-reveal>
-          <span className="flow__trace" aria-hidden="true" />
           {pipeline.nodes.map((node) => (
             <li key={node.idx} className={`flow__node${node.kind === "gate" ? " flow__node--gate" : ""}`}>
               <span className="flow__dot" aria-hidden="true" />

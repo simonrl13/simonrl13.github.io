@@ -10,13 +10,15 @@ import Work from "@/components/sections/Work";
 import Pipeline from "@/components/sections/Pipeline";
 import Languages from "@/components/sections/Languages";
 import Contact from "@/components/sections/Contact";
-import { alternatesFor, fill, getBundle, languageAlternates, localizedProjects } from "@/content/i18n";
+import { alternatesFor, fill, getBundle, languageAlternates, localizedProjects, shareCard } from "@/content/i18n";
 import { hasPage, pathFor } from "@/content/i18n/routes";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { alternates: languageAlternates((await params).locale) };
+  const { locale } = await params;
+  const { title, description } = getBundle(locale).site;
+  return { alternates: languageAlternates(locale), ...shareCard(locale, title, description) };
 }
 
 export default async function Page({ params }: Props) {

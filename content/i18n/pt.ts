@@ -5,6 +5,7 @@
 
 import type { Bundle } from "./index";
 import { site } from "../site";
+import { SCOUT_DEMO_URL } from "../projects";
 
 export const pt: Bundle = {
   locale: "pt",
@@ -46,7 +47,7 @@ export const pt: Bundle = {
     },
     work: {
       title: "Trabalhos selecionados",
-      intro: "Cinco projetos, cinco problemas. Cada desenho tem a cara do que a coisa realmente é.",
+      intro: "Projetos selecionados. Cada desenho tem a cara do que a coisa realmente é.",
       hint: "role →",
     },
     carousel: {
@@ -56,6 +57,7 @@ export const pt: Bundle = {
       more: "Ver o desenho completo",
       cardLanguage: "Idioma do cartão",
       close: "Fechar",
+      layers: "Camadas do sistema, de cima para baixo",
       detailNote: "Estudo de caso em inglês.",
       // the dialogs stay English, so do their labels
       role: "Role",
@@ -63,6 +65,12 @@ export const pt: Bundle = {
       videoMark: "Vídeo",
       playVideo: "Reproduzir vídeo",
       videoFrame: "vídeo (YouTube)",
+      walkthrough: "Demonstração guiada",
+      walkthroughPending: "Demonstração guiada: vídeo ainda não gravado",
+      demoOffline: "Demo fora do ar",
+      demoOfflineNote: "A demo ao vivo não está respondendo agora. No lugar dela, uma execução real registrada, palavra por palavra (em inglês).",
+      exampleMeta: "Verificação automática da demo publicada, 10 de novembro de 2026 · 5,6 s · ferramentas: search_players, predict_value_change",
+      exampleSource: "Registro completo no GitHub",
     },
     pipeline: { manualStep: "passo manual" },
     languages: {
@@ -176,6 +184,12 @@ export const pt: Bundle = {
       org: "UNIFACISA",
       body: "Design de sistemas interativos, lógica de gameplay em C# e trabalho com motores de física — onde nasceu o instinto de entender como os sistemas se movem e quebram.",
     },
+    {
+      when: "2016 — 2018",
+      title: "Ciência da Computação (não concluído)",
+      org: "UFCG — Campina Grande",
+      body: "Dois anos do curso, antes do bacharelado em Sistemas de Informação.",
+    },
   ],
 
   arsenal: [
@@ -228,7 +242,7 @@ export const pt: Bundle = {
       links: [
         {
           label: "Testar a demo ao vivo",
-          href: "https://scout-246528398633.europe-west1.run.app",
+          href: SCOUT_DEMO_URL,
           note: "A primeira pergunta depois de um tempo parada leva cerca de 20 s enquanto a demo acorda. No ar até 1º de janeiro de 2027.",
         },
         { label: "Código no GitHub", href: "https://github.com/simonrl13/footballscout" },
@@ -315,7 +329,7 @@ export const pt: Bundle = {
     title: "Como este site é protegido",
     eyebrow: "Detalhe — segurança",
     description:
-      "Como o simonlaborde.com e o seu assistente de IA são protegidos: limites de gasto, validação de entrada, testes de prompt injection, cabeçalhos de segurança, checagens de CI e limitações conhecidas.",
+      "Como simonlaborde.com e seu assistente de IA são protegidos: limites de gasto, validação, testes de prompt injection, cabeçalhos, CI e limitações conhecidas.",
     intro:
       "Este portfólio roda um assistente de IA ao vivo que custa dinheiro de verdade a cada resposta, então ele foi construído como um pequeno serviço no ar. Aqui está o que o protege, em linguagem simples — e o que ainda não protege.",
     items: [
@@ -357,7 +371,7 @@ export const pt: Bundle = {
       },
       {
         title: "Nenhuma requisição a terceiros até você dar play",
-        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os dois vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play.",
+        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os dois vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play. O servidor do próprio site verifica se a demo do Scout está no ar; essa verificação não leva nada sobre você.",
       },
       {
         title: "Toda mudança passa pelas mesmas checagens",
@@ -386,7 +400,7 @@ export const pt: Bundle = {
     title: "Projetos para empresas",
     eyebrow: "Para empresas",
     description:
-      "Dois projetos com escopo fechado para pequenas empresas: um assistente que responde seus clientes no WhatsApp a partir dos seus próprios documentos, e o processamento de documentos que acaba com a redigitação de recibos, boletos e papéis escaneados.",
+      "Dois projetos de escopo fechado para pequenas empresas: assistente de WhatsApp com base nos seus documentos e fim da redigitação de recibos e boletos.",
     intro:
       "Dois projetos com escopo fechado para pequenas empresas, feitos por mim de ponta a ponta e rodando na minha infraestrutura. Cada um está descrito pelo resultado que você recebe, não pela tecnologia por trás.",
 

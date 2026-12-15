@@ -13,6 +13,7 @@
 
 import type { Bundle } from "./index";
 import { site } from "../site";
+import { SCOUT_DEMO_URL } from "../projects";
 import { servicesPage } from "../services";
 
 const NBSP = " ";
@@ -76,7 +77,7 @@ const copy: Omit<Bundle, "services"> = {
     },
     work: {
       title: "Projets choisis",
-      intro: "Cinq projets, cinq problèmes. Chaque dessin reprend la forme de ce qu’est réellement le projet.",
+      intro: "Projets sélectionnés. Chaque dessin reprend la forme de ce qu’est réellement le projet.",
       hint: "faire défiler →",
     },
     carousel: {
@@ -86,12 +87,19 @@ const copy: Omit<Bundle, "services"> = {
       more: "Voir le dessin complet",
       cardLanguage: "Langue de la carte",
       close: "Fermer",
+      layers: "Couches du système, de haut en bas",
       detailNote: "",
       role: "Rôle",
       outcome: "Résultat",
       videoMark: "Vidéo",
       playVideo: "Lire la vidéo",
       videoFrame: "vidéo (YouTube)",
+      walkthrough: "Visite guidée de la démo",
+      walkthroughPending: "Visite guidée de la démo : vidéo pas encore enregistrée",
+      demoOffline: "Démo hors ligne",
+      demoOfflineNote: "La démo en ligne ne répond pas pour le moment. Voici à la place une exécution réelle issue des journaux, mot pour mot (en anglais).",
+      exampleMeta: "Contrôle automatique de la démo déployée, 10 novembre 2026 · 5,6 s · outils : search_players, predict_value_change",
+      exampleSource: "Journal complet sur GitHub",
     },
     pipeline: { manualStep: "étape manuelle" },
     languages: {
@@ -205,6 +213,12 @@ const copy: Omit<Bundle, "services"> = {
       org: "UNIFACISA",
       body: "Conception de systèmes interactifs, logique de gameplay en C# et travail sur des moteurs physiques — c’est là qu’est né le réflexe de comprendre comment les systèmes bougent et cassent.",
     },
+    {
+      when: "2016 — 2018",
+      title: "Informatique (non terminé)",
+      org: "UFCG — Campina Grande",
+      body: "Deux ans d’études, avant le Bachelor en systèmes d’information.",
+    },
   ],
 
   arsenal: [
@@ -258,7 +272,7 @@ const copy: Omit<Bundle, "services"> = {
       links: [
         {
           label: "Essayer la démo en ligne",
-          href: "https://scout-246528398633.europe-west1.run.app",
+          href: SCOUT_DEMO_URL,
           note: "La première question après une période d’inactivité prend environ 20 s, le temps que la démo se réveille. En ligne jusqu’au 1er janvier 2027.",
         },
         { label: "Code source sur GitHub", href: "https://github.com/simonrl13/footballscout" },
@@ -396,7 +410,7 @@ const copy: Omit<Bundle, "services"> = {
     title: "Comment ce site est sécurisé",
     eyebrow: "Détail — sécurité",
     description:
-      "Comment simonlaborde.com et son assistant IA sont protégés : limites de dépenses, contrôle des entrées, tests d’injection de prompt, en-têtes de sécurité, contrôles de CI et limites connues.",
+      "Protection de simonlaborde.com et son assistant IA : limites de dépenses, contrôle des entrées, tests d’injection de prompt, en-têtes, CI et limites connues.",
     intro:
       "Ce portfolio fait tourner un assistant IA en direct, dont chaque réponse coûte de l’argent réel : il est donc construit comme un petit service en ligne. Voici ce qui le protège, en termes simples — et ce qui ne le protège pas encore.",
     items: [
@@ -438,7 +452,7 @@ const copy: Omit<Bundle, "services"> = {
       },
       {
         title: "Aucune requête vers un tiers avant que vous lanciez une vidéo",
-        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les deux vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture.",
+        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les deux vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture. Le serveur du site vérifie lui-même si la démo de Scout répond ; cette vérification ne transmet rien sur vous.",
       },
       {
         title: "Chaque modification passe les mêmes contrôles",

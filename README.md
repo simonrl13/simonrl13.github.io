@@ -79,7 +79,7 @@ The public CVs are hand-made PDFs in `public/assets/` (EN, FR, PT), linked from
 ## Assets
 
 `npm run gen:assets` rasterises the SVG sources into the committed PNGs
-(`public/og.png`, `app/apple-icon.png`). Re-run it after editing
+(`public/og-en.png`, `og-pt.png`, `og-fr.png`, `app/apple-icon.png`). Re-run it after editing
 `scripts/og-source.svg` or `app/icon.svg`.
 
 ## Map

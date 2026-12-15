@@ -44,7 +44,7 @@ await page.waitForFunction(() => !document.querySelector("dialog.sheet[open]"), 
 });
 
 // 1b. no rendered dialog or card leaks an internal TODO note
-for (const id of await page.$eval(".pcard", (cs) => Array.from(cs, (c) => c.id))) {
+for (const id of await page.$$eval(".pcard", (cs) => cs.map((c) => c.id))) {
   await page.click(`#${id} .pcard__more`);
   await page.waitForSelector("dialog.sheet[open]", { timeout: 2000 });
   const txt = await page.$eval("dialog.sheet[open]", (el) => el.textContent);
@@ -66,6 +66,34 @@ if (!player.startsWith("https://www.youtube-nocookie.com/embed/")) fails.push(`v
 await page.click("dialog.sheet[open] .sheet__close");
 await page.waitForFunction(() => !document.querySelector("dialog.sheet[open]"), { timeout: 2000 });
 if (await page.$("dialog.sheet .video iframe")) fails.push("video player still mounted after closing the dialog");
+
+// 1d. Scout demo: a slot for the recording, and the logged run when the demo is down
+const scout = async (up) => {
+  const p = await browser.newPage();
+  await p.setViewport({ width: 1440, height: 900 });
+  await p.setRequestInterception(true);
+  p.on("request", (r) =>
+    r.url().includes("/api/scout-status/")
+      ? r.respond({ contentType: "application/json", body: JSON.stringify({ up }) })
+      : r.continue());
+  const asked = p.waitForResponse((r) => r.url().includes("/api/scout-status/"), { timeout: 10000 });
+  await p.goto(BASE, { waitUntil: "networkidle0" });
+  await p.$eval("#proj-scout", (el) => el.scrollIntoView({ block: "center" }));
+  await asked;
+  await new Promise((r) => setTimeout(r, 300));
+  await p.click("#proj-scout .pcard__more");
+  const state = await p.evaluate(() => ({
+    links: document.querySelectorAll('a[href*="run.app"]').length,
+    label: document.querySelector("#proj-scout .status-label").textContent,
+    log: !!document.querySelector(".demolog"),
+    slot: !!document.querySelector(".video--pending"),
+  }));
+  await p.close();
+  return state;
+};
+const demoUp = await scout(true), demoDown = await scout(false);
+if (demoUp.links !== 2 || demoUp.log || !demoUp.slot) fails.push(`Scout, demo up: ${JSON.stringify(demoUp)}`);
+if (demoDown.links !== 0 || !demoDown.log || demoDown.label !== "Demo offline") fails.push(`Scout, demo down: ${JSON.stringify(demoDown)}`);
 
 // 2. LABNOV PT/EN toggle
 const ptText = await page.$eval("#proj-labnov .pcard__lead", (el) => el.textContent);
@@ -135,7 +163,7 @@ const sec = await page.goto(BASE.replace(/\/$/, "") + "/security/", { waitUntil:
 if (!sec || sec.status() !== 200) fails.push(`/security/ status ${sec && sec.status()}`);
 const secH1 = await page.$eval("h1", (el) => el.textContent).catch(() => "");
 if (!/secured/i.test(secH1)) fails.push(`/security/ h1: ${secH1}`);
-const secItems = await page.$eval(".legend__row", (r) => r.length);
+const secItems = await page.$$eval(".legend__row", (r) => r.length);
 if (secItems < 8) fails.push(`/security/ lists only ${secItems} controls`);
 if (/TODO/i.test(await page.$eval("main", (el) => el.textContent))) fails.push("/security/ shows a TODO note");
 
@@ -266,6 +294,21 @@ for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/se
   await page.goto(url(path), { waitUntil: "networkidle0" });
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (over > 0) fails.push(`${path} overflows by ${over}px at 360px`);
+}
+
+// 13b. share card: every page describes itself, not the home page
+for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/securite/", "/services/", "/pt/empresas/"]) {
+  await page.goto(url(path), { waitUntil: "networkidle0" });
+  const m = await page.evaluate(() => {
+    const get = (k) => document.querySelector(`meta[property="${k}"], meta[name="${k}"]`)?.content;
+    return { title: document.title, desc: get("description"), ogTitle: get("og:title"), ogDesc: get("og:description"), ogUrl: get("og:url"), ogImage: get("og:image"), twTitle: get("twitter:title"), canonical: document.querySelector("link[rel=canonical]")?.href };
+  });
+  if (!m.title || m.ogTitle !== m.title || m.twTitle !== m.title) fails.push(`${path} share title: ${m.ogTitle} / ${m.twTitle}, page title ${m.title}`);
+  if (!m.desc || m.ogDesc !== m.desc) fails.push(`${path} og:description: ${m.ogDesc}`);
+  if (!m.canonical || m.ogUrl !== m.canonical) fails.push(`${path} og:url ${m.ogUrl}, canonical ${m.canonical}`);
+  const img = `/og-${/^\/(pt|fr)\//.exec(path)?.[1] ?? "en"}.png`;
+  if (!m.ogImage?.endsWith(img) || !(await fetch(url(img))).ok) fails.push(`${path} og:image: ${m.ogImage}, expected ${img}`);
+  if (m.desc.length > 160) fails.push(`${path} description: ${m.desc.length} characters (max 160)`);
 }
 
 // 14. CVs: the hero button offers the page's language, the locale's others

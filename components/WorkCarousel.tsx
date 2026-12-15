@@ -128,6 +128,17 @@ function InspMark({ draft }: { draft?: boolean }) {
   );
 }
 
+/* ---------- live demo, or not ---------- */
+
+/** The project's links, without the demo's while it doesn't answer. */
+const liveLinks = (p: Project, demoDown: boolean) =>
+  (p.links ?? []).filter((l) => !(demoDown && l.href === p.demo?.href));
+
+function Status({ project, demoDown, ui }: { project: Project; demoDown: boolean; ui: CarouselUi }) {
+  const label = project.demo && demoDown ? ui.demoOffline : project.status;
+  return label ? <span className="status-label">{label}</span> : null;
+}
+
 /* ---------- dialog ---------- */
 
 /** Click-to-load video: a self-hosted poster button until pressed, then the
@@ -172,11 +183,13 @@ function ProjectDialog({
   project,
   open,
   onClose,
+  demoDown,
   ui,
 }: {
   project: Project | null;
   open: boolean;
   onClose: () => void;
+  demoDown: boolean;
   ui: CarouselUi;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -202,12 +215,15 @@ function ProjectDialog({
     }
   };
 
+  const links = project ? liveLinks(project, demoDown) : [];
+
   // full-screen drawing sheet: text beside a large IsoStack, and a title block
   // (role, outcome, the inspection mark) across the bottom
   return (
     <dialog
       className="sheet sheet--project"
       id="sheet"
+      aria-labelledby="sheet-title"
       ref={ref}
       onClose={onClose}
       onClick={handleBackdrop}
@@ -223,9 +239,9 @@ function ProjectDialog({
             <div className="sheet__text">
               <p className="sheet__tag mono">
                 {project.tag}
-                {project.status && <span className="status-label">{project.status}</span>}
+                <Status project={project} demoDown={demoDown} ui={ui} />
               </p>
-              <h2 lang={project.detailLang ?? "en"}>{project.dialogTitle ?? project.title}</h2>
+              <h2 id="sheet-title" lang={project.detailLang ?? "en"}>{project.dialogTitle ?? project.title}</h2>
               {ui.detailNote && <p className="sheet__note mono">{ui.detailNote}</p>}
               {project.video && (
                 // keyed on open: closing the dialog unmounts the player, so it stops
@@ -233,9 +249,29 @@ function ProjectDialog({
               )}
               <p className="sheet__body" lang={project.detailLang ?? "en"}>{project.detail.body}</p>
               <p className="sheet__stack mono" lang={project.detailLang ?? "en"}>{project.detail.stack}</p>
-              {project.links && project.links.length > 0 && (
+              {project.demo && demoDown && (
+                <figure className="demolog">
+                  <figcaption>{ui.demoOfflineNote}</figcaption>
+                  <blockquote lang="en">
+                    <p className="demolog__q">{project.demo.example.question}</p>
+                    <p>{project.demo.example.answer}</p>
+                  </blockquote>
+                  <p className="demolog__meta mono">
+                    {ui.exampleMeta} ·{" "}
+                    <a href={project.demo.example.source} target="_blank" rel="noopener noreferrer">
+                      {ui.exampleSource} ↗
+                    </a>
+                  </p>
+                </figure>
+              )}
+              {project.walkthrough === "pending" ? (
+                <p className="video video--pending mono">{ui.walkthroughPending}</p>
+              ) : project.walkthrough && (
+                <VideoFacade key={`${project.id}-walk-${open}`} video={project.walkthrough} title={`${project.title}, ${ui.walkthrough}`} ui={ui} />
+              )}
+              {links.length > 0 && (
                 <p className="sheet__links">
-                  {project.links.map((l) => (
+                  {links.map((l) => (
                     <a
                       key={l.href}
                       href={l.href}
@@ -247,12 +283,12 @@ function ProjectDialog({
                   ))}
                 </p>
               )}
-              {project.links?.map((l) => l.note && (
+              {links.map((l) => l.note && (
                 <p key={l.href} className="sheet__linknote mono">{l.note}</p>
               ))}
             </div>
             <div className="sheet__iso">
-              <IsoStack layers={project.layers} className="iso--lg" />
+              <IsoStack layers={project.layers} label={ui.layers} className="iso--lg" />
             </div>
           </div>
           <div className="sheet__titleblock">
@@ -290,6 +326,27 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
   // while it animates out; `open` alone drives showModal/close.
   const [active, setActive] = useState<Project | null>(null);
   const [open, setOpen] = useState(false);
+
+  // is the live demo answering? Asked once, when the carousel comes near the
+  // screen (the check wakes the demo up). Only a clear "no" hides its link.
+  const [demoDown, setDemoDown] = useState(false);
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        fetch("/api/scout-status/")
+          .then((r) => r.json())
+          .then((s) => setDemoDown(s?.up === false))
+          .catch(() => {});
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(track);
+    return () => io.disconnect();
+  }, []);
 
   const reduceMotion =
     typeof window !== "undefined" &&
@@ -479,7 +536,7 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
             <div className="pcard__inner">
               <p className="pcard__tag mono">
                 {p.tag}
-                {p.status && <span className="status-label">{p.status}</span>}
+                <Status project={p} demoDown={demoDown} ui={ui} />
                 {p.video && (
                   <span className="status-label status-label--video">
                     <span aria-hidden="true">▶ </span>
@@ -490,7 +547,7 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
               <h3>{p.title}</h3>
 
               <div className="pcard__iso">
-                <IsoStack layers={p.layers} />
+                <IsoStack layers={p.layers} label={ui.layers} />
               </div>
 
               {p.skin.kind === "lab" ? (
@@ -501,9 +558,9 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
 
               <Skin skin={p.skin} />
 
-              {p.links && p.links.length > 0 && (
+              {liveLinks(p, demoDown).length > 0 && (
                 <p className="pcard__links">
-                  {p.links.map((l) => (
+                  {liveLinks(p, demoDown).map((l) => (
                     <a
                       key={l.href}
                       href={l.href}
@@ -569,7 +626,7 @@ export default function WorkCarousel({ projects, ui }: { projects: Project[]; ui
         </button>
       </div>
 
-      <ProjectDialog project={active} open={open} onClose={closeDialog} ui={ui} />
+      <ProjectDialog project={active} open={open} onClose={closeDialog} demoDown={demoDown} ui={ui} />
     </div>
   );
 }
