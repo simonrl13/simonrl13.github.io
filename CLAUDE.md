@@ -229,7 +229,10 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
 - `npm run redteam` exits non-zero on any failure and stops (exit 2) without `ANTHROPIC_API_KEY`
   in `.env.local`. Never pipe it through `tail` without `set -o pipefail` — that masked an exit code once.
 - Smoke-test TODO checks on PT pages match `TODO(`/`TODO:` only — "todo" is a Portuguese word.
-- Inter and JetBrains Mono use `display: "optional"` (a swap rewrapped text: CLS 0.02). Keep it; Fraunces stays `swap`.
+- Inter and JetBrains Mono use `display: "optional"` (a swap rewrapped text: CLS 0.02). Keep it.
+  Fraunces stays `swap`: it is the display face (hero claim, page titles) and must show on a first
+  visit; with `optional` a cold load kept Times New Roman. Cost: a late swap can rewrap a title by
+  one line (CLS up to 0.11 on the home page under slow-4G throttling).
 - CSP (`next.config.mjs`) is strict apart from `'unsafe-inline'`: any new third-party
   script, font, image, frame or API origin needs a deliberate CSP change + SECURITY.md entry.
   The only `frame-src` is `https://www.youtube-nocookie.com` (project videos, click-to-load:

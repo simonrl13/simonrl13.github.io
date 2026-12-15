@@ -11,11 +11,15 @@ import { site } from "@/content/site";
    to be literals, hence the repeated latin unicode-range below.
 
    font-display: Inter and JetBrains Mono use "optional" — a late font is
-   never swapped in after first paint, because their swaps rewrap the hero
-   role line and the title block (CLS 0.021 when fonts arrive late). All
-   three are preloaded, so normal loads still get them; a very slow first
-   view keeps the size-matched fallback and the next view has the cached
-   font. Fraunces keeps "swap": its fallback metrics match (no shift). */
+   never swapped in after first paint, because their swaps rewrap body text.
+   All three are preloaded, so normal loads still get them; a very slow first
+   view keeps the size-matched fallback and the next view has the cached font.
+
+   Fraunces keeps "swap". It sets the hero claim and every page title, so it
+   must show on a first visit (with "optional", a cold load on a busy machine
+   kept Times New Roman for the whole view). The cost: on a slow connection
+   the swap can rewrap a title by one line at some widths, a single layout
+   shift (measured up to 0.11 on the home page under slow-4G throttling). */
 const fraunces = localFont({
   src: "./fonts/fraunces-latin.woff2", // opsz 9–144 + wght axes
   weight: "100 900",
