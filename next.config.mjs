@@ -34,6 +34,12 @@ const workRedirects = [
   { source: "/fr/projets", destination: "/fr/#work", permanent: false },
 ];
 
+// project pages first published (on the PR preview) under their internal ids
+const renamed = { diseasener: "disease-ner-qlora", financial: "enterprise-billing" };
+const projectRedirects = Object.entries(renamed).flatMap(([from, to]) =>
+  ["/work", "/pt/trabalhos", "/fr/projets"].map((base) => ({ source: `${base}/${from}`, destination: `${base}/${to}/`, permanent: true })),
+);
+
 const csp = [
   "default-src 'self'",
   // dev only: React Refresh needs eval
@@ -68,7 +74,7 @@ const securityHeaders = [
 const nextConfig = {
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   rewrites: async () => ({ afterFiles: localeRewrites }),
-  redirects: async () => [...cvRedirects, ...workRedirects, ...localeRedirects],
+  redirects: async () => [...cvRedirects, ...workRedirects, ...projectRedirects, ...localeRedirects],
   poweredByHeader: false,
   // images are pre-sized and compressed by hand; no optimizer needed
   images: { unoptimized: true },

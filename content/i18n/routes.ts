@@ -30,11 +30,12 @@ export function pathFor(locale: string, page?: PageKey): string {
   return `${prefix}/${(pageSlugs[page] as Record<string, string>)[locale]}/`;
 }
 
-/** Project pages: /work/<id>/, /pt/trabalhos/<id>/, /fr/projets/<id>/ (ids from content/projects.ts). */
+/** Project pages: /work/<slug>/, /pt/trabalhos/<slug>/, /fr/projets/<slug>/
+    (a project's `slug`, or its id, in content/projects.ts). */
 export const workSlugs: Record<string, string> = { en: "work", pt: "trabalhos", fr: "projets" };
 
-export function projectPath(locale: string, id: string): string {
-  return `${pathFor(locale)}${workSlugs[locale]}/${id}/`;
+export function projectPath(locale: string, project: { id: string; slug?: string }): string {
+  return `${pathFor(locale)}${workSlugs[locale]}/${project.slug ?? project.id}/`;
 }
 
 /** The page key a slug belongs to in a locale, if any. */

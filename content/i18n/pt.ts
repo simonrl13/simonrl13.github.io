@@ -76,7 +76,6 @@ export const pt: Bundle = {
       open: "Ler o estudo de caso",
       caseStudy: "Estudo de caso",
       stack: "Stack",
-      layers: "Camadas do sistema, de cima para baixo",
       all: "Todos os trabalhos",
     },
     pipeline: { manualStep: "passo manual" },

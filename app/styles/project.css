@@ -70,6 +70,16 @@
 .video__icon { position: absolute; left: 14px; bottom: 14px; width: 60px; height: 42px; border-radius: 6px; background: #15171C; transition: background-color .16s ease; }
 .video__icon::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -35% -50%; border-left: 16px solid #5FD39A; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
 
+.video--pending { display: grid; place-items: center; aspect-ratio: auto; min-height: 96px; padding: 16px; border-style: dashed; border-color: var(--line-2); text-align: center; color: var(--dim); }
+
+/* the logged run shown while the live demo doesn't answer */
+.demolog { max-width: 720px; margin: 0 0 34px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card); }
+.demolog figcaption { margin-bottom: 12px; font-size: .9rem; color: var(--dim); }
+.demolog blockquote { padding-left: 14px; border-left: 2px solid var(--acc); white-space: pre-wrap; }
+.demolog__q { margin-bottom: 8px; font-weight: 600; }
+.demolog__meta { margin-top: 12px; font-size: .72rem; line-height: 1.6; color: var(--dim); }
+.demolog__meta a { display: inline-block; padding: 11px 0; color: var(--fg); }
+
 /* ---- the Lattes pipeline (LABNOV) ---- */
 .pipe { margin-top: clamp(20px, 4vw, 48px); padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--fg); }
 .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 clamp(12px, 1.6vw, 24px); }

@@ -81,7 +81,6 @@ export const enUi = {
     open: "Read the case study",
     caseStudy: "Case study",
     stack: "Stack",
-    layers: "System layers, top to bottom",
     all: "All work",
   },
   pipeline: { manualStep: "manual step" },

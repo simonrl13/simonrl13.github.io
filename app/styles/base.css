@@ -235,6 +235,12 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
     color: var(--fg);
 }
 
+/* live demo up / down (components/DemoStatus sets data-demo on <html>) */
+.demo-down { display: none; }
+[data-demo="down"] .demo-up { display: none; }
+[data-demo="down"] .demo-down { display: revert; }
+.demo-probe { display: block; height: 0; }
+
 .mark { width: 1em; height: 1em; flex: none; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mark--draft { stroke: var(--warn); stroke-dasharray: 3 3.3; }
 

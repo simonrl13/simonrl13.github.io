@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import Ask from "@/components/Ask";
 import { Arsenal, Contact, Journey } from "@/components/HomeSections";
-import { claimWords, Figures, Mark, ProjectLinks, readings } from "@/components/bits";
+import DemoStatus from "@/components/DemoStatus";
+import { Chip, claimWords, Figures, Mark, ProjectLinks, readings } from "@/components/bits";
 import { site } from "@/content/site";
-import { alternatesFor, getBundle, languageAlternates, localizedProjects } from "@/content/i18n";
+import { alternatesFor, getBundle, languageAlternates, localizedProjects, shareCard } from "@/content/i18n";
 import { projectPath } from "@/content/i18n/routes";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { alternates: languageAlternates((await params).locale) };
+  const { locale } = await params;
+  const { title, description } = getBundle(locale).site;
+  return { alternates: languageAlternates(locale), ...shareCard(locale, title, description) };
 }
 
 /* Home: the claim, then the evidence. The role line is the headline; under
@@ -93,11 +96,12 @@ export default async function Page({ params }: Props) {
                     <p className="row__tag mono">{p.tag}</p>
                     <h3 style={{ viewTransitionName: `t-${p.id}` }}>
                       <Mark draft={p.draft} />
-                      <a className="row__link" href={projectPath(locale, p.id)}>
+                      <a className="row__link" href={projectPath(locale, p)}>
                         {p.title}
                       </a>
                     </h3>
-                    {p.status && <p className="chip">{p.status}</p>}
+                    <Chip p={p} offline={ui.carousel.demoOffline} />
+                    {p.demo && <DemoStatus />}
                   </div>
                   <div className="row__body">
                     <p>{p.lead}</p>

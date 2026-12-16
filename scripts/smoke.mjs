@@ -33,21 +33,30 @@ await page.setViewport({ width: 1440, height: 900 });
 await go("/");
 
 // 1. the ledger: one row per project, each linking to its own page; no TODO note
-const rows = await page.$$eval(".ledger .row", (rs) => rs.map((r) => ({ id: r.id.replace("proj-", ""), href: r.querySelector(".row__link")?.getAttribute("href") })));
+const rows = await page.$$eval(".ledger .row", (rs) => rs.map((r) => ({ id: r.id.replace("proj-", ""), href: r.querySelector(".row__link")?.getAttribute("href") ?? "" })));
 if (rows.length < 7) fails.push(`ledger lists ${rows.length} projects`);
-for (const r of rows) if (r.href !== `/work/${r.id}/`) fails.push(`row ${r.id} links ${r.href}`);
+for (const r of rows) {
+  r.slug = /^\/work\/([a-z0-9-]+)\/$/.exec(r.href)?.[1];
+  if (!r.slug) fails.push(`row ${r.id} links ${r.href}`);
+}
 if (/TODO/i.test(await text("main"))) fails.push("home shows a TODO note");
 if ((await page.$$eval("h1", (h) => h.length)) !== 1) fails.push("home should have exactly one h1");
 
 // 2. every project page: served, titled, no TODO, its title/figures named for the page transition
 for (const r of rows) {
-  const res = await go(`/work/${r.id}/`);
-  if (!res || res.status() !== 200) fails.push(`/work/${r.id}/ status ${res && res.status()}`);
-  if (!(await text("h1")).trim()) fails.push(`/work/${r.id}/ has no h1`);
-  if (/TODO/i.test(await text("main"))) fails.push(`/work/${r.id}/ shows a TODO note`);
+  const res = await go(r.href);
+  if (!res || res.status() !== 200) fails.push(`${r.href} status ${res && res.status()}`);
+  if (!(await text("h1")).trim()) fails.push(`${r.href} has no h1`);
+  if (/TODO/i.test(await text("main"))) fails.push(`${r.href} shows a TODO note`);
   const vt = await page.$eval("h1", (el) => getComputedStyle(el).viewTransitionName);
-  if (vt !== `t-${r.id}`) fails.push(`/work/${r.id}/ h1 view-transition-name: ${vt}`);
-  if ((await page.$$(".pager a")).length !== 2) fails.push(`/work/${r.id}/ has no previous/next links`);
+  if (vt !== `t-${r.id}`) fails.push(`${r.href} h1 view-transition-name: ${vt}`);
+  if ((await page.$$(".pager a")).length !== 2) fails.push(`${r.href} has no previous/next links`);
+}
+// the two pages renamed from their internal ids keep answering at the old address
+for (const [old, now] of [["/work/diseasener/", "/work/disease-ner-qlora/"], ["/pt/trabalhos/financial/", "/pt/trabalhos/enterprise-billing/"], ["/fr/projets/diseasener/", "/fr/projets/disease-ner-qlora/"]]) {
+  const r = await fetch(url(old), { redirect: "manual" });
+  const to = r.headers.get("location") ?? "";
+  if (r.status !== 308 || new URL(to, url("/")).pathname !== now) fails.push(`${old}: HTTP ${r.status} → ${to}, expected 308 → ${now}`);
 }
 // the Lattes pipeline lives on the LABNOV page
 await go("/work/labnov/");
@@ -59,6 +68,36 @@ await go("/work/scout/");
 await page.click(".video__play");
 const player = await page.$eval(".video iframe", (f) => f.src).catch(() => "");
 if (!player.startsWith("https://www.youtube-nocookie.com/embed/")) fails.push(`video player after play: ${player || "none"}`);
+
+// 3b. Scout demo: a slot for the recording; while the demo is down, its link and
+// status give way to "Demo offline" and the logged run (home row and project page)
+const scout = async (up, path) => {
+  const p = await browser.newPage();
+  await p.setViewport({ width: 1440, height: 900 });
+  await p.setRequestInterception(true);
+  p.on("request", (r) =>
+    r.url().includes("/api/scout-status/") ? r.respond({ contentType: "application/json", body: JSON.stringify({ up }) }) : r.continue());
+  const asked = p.waitForResponse((r) => r.url().includes("/api/scout-status/"), { timeout: 10000 });
+  await p.goto(url(path), { waitUntil: "networkidle0" });
+  await p.$eval(".demo-probe", (el) => el.scrollIntoView({ block: "center" }));
+  await asked;
+  await new Promise((r) => setTimeout(r, 300));
+  const shown = (el) => !!el && el.getClientRects().length > 0;
+  const state = await p.evaluate(`(() => { const shown = ${shown}; return {
+    links: [...document.querySelectorAll('a[href*="run.app"]')].filter(shown).length,
+    label: [...document.querySelectorAll("#proj-scout .chip span, .report__head .chip span")].filter(shown).map((s) => s.textContent).join("|"),
+    log: shown(document.querySelector(".demolog")),
+    slot: shown(document.querySelector(".video--pending")),
+  }; })()`);
+  await p.close();
+  return state;
+};
+const homeUp = await scout(true, "/"), homeDown = await scout(false, "/");
+if (homeUp.links !== 1 || homeUp.label !== "Live demo, until 1 January 2027") fails.push(`Scout row, demo up: ${JSON.stringify(homeUp)}`);
+if (homeDown.links !== 0 || homeDown.label !== "Demo offline") fails.push(`Scout row, demo down: ${JSON.stringify(homeDown)}`);
+const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, "/work/scout/");
+if (pageUp.links !== 1 || pageUp.log || !pageUp.slot) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
+if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") fails.push(`Scout page, demo down: ${JSON.stringify(pageDown)}`);
 
 // 4. a folder URL lands on the ledger; an unknown project 404s
 const folder = await fetch(url("/work/"), { redirect: "manual" });
@@ -193,10 +232,26 @@ if (!(await page.$(".lang-switch a[hreflang='fr'][href='/fr/']"))) fails.push("/
 
 // 14. no horizontal overflow on a phone, in every language
 await page.setViewport({ width: 360, height: 780, isMobile: true, hasTouch: true });
-for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/securite/", "/services/", "/pt/empresas/", ...rows.flatMap((r) => [`/work/${r.id}/`, `/pt/trabalhos/${r.id}/`, `/fr/projets/${r.id}/`])]) {
+for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/securite/", "/services/", "/pt/empresas/", ...rows.flatMap((r) => [`/work/${r.slug}/`, `/pt/trabalhos/${r.slug}/`, `/fr/projets/${r.slug}/`])]) {
   await go(path);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (over > 0) fails.push(`${path} overflows by ${over}px at 360px`);
+}
+
+// 14b. share card: every page describes itself, not the home page
+for (const path of ["/", "/pt/", "/fr/", "/security/", "/pt/seguranca/", "/fr/securite/", "/services/", "/pt/empresas/", "/work/scout/", "/pt/trabalhos/enterprise-billing/", "/fr/projets/disease-ner-qlora/"]) {
+  await go(path);
+  const m = await page.evaluate(() => {
+    const get = (k) => document.querySelector(`meta[property="${k}"], meta[name="${k}"]`)?.content;
+    return { title: document.title, desc: get("description"), ogTitle: get("og:title"), ogDesc: get("og:description"), ogUrl: get("og:url"), ogImage: get("og:image"), twTitle: get("twitter:title"), canonical: document.querySelector("link[rel=canonical]")?.href };
+  });
+  if (!m.title || m.ogTitle !== m.title || m.twTitle !== m.title) fails.push(`${path} share title: ${m.ogTitle} / ${m.twTitle}, page title ${m.title}`);
+  if (!m.desc || m.ogDesc !== m.desc) fails.push(`${path} og:description: ${m.ogDesc}`);
+  if (!m.canonical || m.ogUrl !== m.canonical) fails.push(`${path} og:url ${m.ogUrl}, canonical ${m.canonical}`);
+  const img = `/og-${/^\/(pt|fr)\//.exec(path)?.[1] ?? "en"}.png`;
+  if (!m.ogImage?.endsWith(img) || !(await fetch(url(img))).ok) fails.push(`${path} og:image: ${m.ogImage}, expected ${img}`);
+  // a project page's description is its lead, verbatim: longer than a search snippet
+  if (!/\/(work|trabalhos|projets)\//.test(path) && m.desc.length > 160) fails.push(`${path} description: ${m.desc.length} characters (max 160)`);
 }
 
 // 15. CVs: the hero button offers the page's language, the locale's others

@@ -24,6 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       locales.filter((locale) => hasPage(locale, page)).map((locale) => entry(languageAlternates(locale, page), page ? 0.5 : 1)),
     ),
     // one page per project, in every locale
-    ...projects.flatMap((p) => locales.map((locale) => entry(projectAlternates(locale, p.id), 0.8))),
+    ...projects.flatMap((p) => locales.map((locale) => entry(projectAlternates(locale, p), 0.8))),
   ];
 }

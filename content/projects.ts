@@ -45,6 +45,8 @@ export const SCOUT_DEMO_URL = "https://scout-246528398633.europe-west1.run.app";
 
 export type Project = {
   id: string;
+  /** the project page's URL segment, when the id isn't a good one (/work/<slug>/) */
+  slug?: string;
   tag: string;
   title: string;
   /** dialog title, if different from the card title */
@@ -167,6 +169,7 @@ The main factors behind the forecast:
     // comparison with BioBERT or any other published model, in either
     // direction: the repo's scoring differs, so the figures aren't comparable.
     id: "diseasener",
+    slug: "disease-ner-qlora",
     tag: "02 · LLM fine-tuning experiment",
     title: "disease-ner-qlora",
     dialogTitle: "disease-ner-qlora — fine-tuning an open-weight LLM",
@@ -330,6 +333,7 @@ The main factors behind the forecast:
   },
   {
     id: "financial",
+    slug: "enterprise-billing",
     tag: "07 · enterprise backend, Accenture",
     title: "Enterprise Billing Optimization",
     dialogTitle: "Enterprise Billing Optimization — Accenture",

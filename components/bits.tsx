@@ -59,13 +59,26 @@ export function Figures({ p, wide }: { p: Project; wide?: boolean }) {
   );
 }
 
+/** A project's status. With a live demo it carries both labels: CSS shows the
+    "offline" one while the demo doesn't answer (components/DemoStatus). */
+export function Chip({ p, offline }: { p: Project; offline: string }) {
+  if (!p.status) return null;
+  if (!p.demo) return <p className="chip">{p.status}</p>;
+  return (
+    <p className="chip">
+      <span className="demo-up">{p.status}</span>
+      <span className="demo-down">{offline}</span>
+    </p>
+  );
+}
+
 /** A project's outbound links, labels and notes verbatim. */
 export function ProjectLinks({ p }: { p: Project }) {
   if (!p.links?.length) return null;
   return (
     <ul className="links">
       {p.links.map((l) => (
-        <li key={l.href}>
+        <li key={l.href} className={l.href === p.demo?.href ? "demo-up" : undefined}>
           <a href={l.href} target="_blank" rel="noopener noreferrer">
             {l.label} ↗
           </a>

@@ -105,7 +105,6 @@ const copy: Omit<Bundle, "services"> = {
       open: "Lire l’étude de cas",
       caseStudy: "Étude de cas",
       stack: "Stack",
-      layers: "Couches du système, de haut en bas",
       all: "Tous les projets",
     },
     pipeline: { manualStep: "étape manuelle" },

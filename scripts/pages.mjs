@@ -1,8 +1,9 @@
 /* Every page of the site, for the screenshot and accessibility scripts.
-   Project ids are read from content/projects.ts, so a new project is picked up. */
+   Projects are read from content/projects.ts, so a new one is picked up. */
 import { readFileSync } from "node:fs";
 
-const ids = [...readFileSync(new URL("../content/projects.ts", import.meta.url), "utf8").matchAll(/^    id: "([^"]+)"/gm)].map((m) => m[1]);
+// each project's URL segment: its slug when it has one, or its id
+const ids = [...readFileSync(new URL("../content/projects.ts", import.meta.url), "utf8").matchAll(/^    id: "([^"]+)",\n(?:    slug: "([^"]+)",\n)?/gm)].map((m) => m[2] ?? m[1]);
 
 const locales = [
   { name: "en", prefix: "", work: "work", security: "security", services: "services" },
