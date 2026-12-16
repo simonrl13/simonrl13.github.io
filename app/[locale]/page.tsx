@@ -3,6 +3,7 @@ import Shell from "@/components/Shell";
 import Ask from "@/components/Ask";
 import { Arsenal, Contact, Journey } from "@/components/HomeSections";
 import DemoStatus from "@/components/DemoStatus";
+import HeroFx from "@/components/HeroFx";
 import { Chip, claimWords, Figures, Mark, ProjectLinks, readings } from "@/components/bits";
 import { site } from "@/content/site";
 import { alternatesFor, getBundle, languageAlternates, localizedProjects, shareCard } from "@/content/i18n";
@@ -33,7 +34,10 @@ export default async function Page({ params }: Props) {
   return (
     <Shell b={b} alternates={alternatesFor()}>
       <main id="main">
+        {/* .scene gives the hero room to stay put while its scroll scene plays (wide screens) */}
+        <div className="scene inv">
         <section className="hero inv" aria-labelledby="hero-name">
+          <HeroFx field={site.heroBackground} />
           <div className="wrap hero__body">
             <h1 id="hero-name" className="hero__id mono">
               {site.name} <span aria-hidden="true">/</span> <span>{b.site.role}</span>
@@ -72,9 +76,14 @@ export default async function Page({ params }: Props) {
             <ul className="tape__track">
               {tape.map((f, i) => (
                 <li key={f.p.id + f.dt} style={{ ["--i" as string]: i }}>
+                  {/* outlined, then filled: two copies of the figure, stacked */}
                   <span className="tape__val">
-                    {f.value}
-                    {f.unit && <small>{f.unit}</small>}
+                    {["tape__ghost", "tape__ink"].map((layer) => (
+                      <span className={layer} key={layer}>
+                        {f.value}
+                        {f.unit && <small>{f.unit}</small>}
+                      </span>
+                    ))}
                   </span>
                   <span className="tape__dt mono">{f.dt}</span>
                   <span className="tape__src mono">
@@ -85,6 +94,7 @@ export default async function Page({ params }: Props) {
             </ul>
           </div>
         </section>
+        </div>
 
         <div className="wrap">
           <section id="work" className="work" aria-labelledby="work-title">

@@ -12,7 +12,12 @@
     overflow: hidden;
     background: radial-gradient(70rem 34rem at 88% 108%, rgba(95, 211, 154, .14), transparent 62%), var(--bg);
 }
+.hero__body, .tape { position: relative; z-index: 1; }
 .hero__body { padding-top: clamp(32px, 6.5vw, 88px); padding-bottom: clamp(28px, 4vw, 44px); }
+/* the live background (components/HeroField), behind the text */
+.hero__field { position: absolute; inset: 0; pointer-events: none; }
+.hero__field canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; }
+.hero__field canvas.is-in { opacity: 1; }
 .hero__id { margin-bottom: clamp(16px, 2.6vw, 28px); font-size: .76rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .hero__id span { color: var(--dim); }
 .hero__claim {
@@ -64,8 +69,13 @@
 .tape::-webkit-scrollbar { display: none; }
 .tape__track { display: flex; width: max-content; }
 .tape__track li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 28px) clamp(22px, 3.2vw, 52px) clamp(18px, 2.4vw, 30px); border-right: 1px solid var(--line); }
-.tape__val { font-size: clamp(3.2rem, 7.6vw, 7rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tape__val { position: relative; display: block; font-size: clamp(3.4rem, min(13vw, 21vh), 12.5rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tape__val small { margin-left: .06em; font-size: .42em; letter-spacing: -.02em; color: var(--dim); }
+/* two copies of each figure: an outline, and the filled one on top of it. Where
+   nothing animates, only the filled one shows. */
+.tape__ghost { visibility: hidden; color: transparent; -webkit-text-stroke: 1.5px var(--line-2); }
+.tape__ghost small { color: transparent; }
+.tape__ink { position: absolute; inset: 0; }
 .tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
 .tape__src { display: flex; align-items: center; gap: 6px; font-size: .7rem; }
 .tape__src .mark { width: 1.15em; height: 1.15em; }
@@ -109,10 +119,21 @@
 .row__open { margin-top: 14px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
 .row__open span { display: inline-block; transition: transform .25s var(--ease-out); }
 .row .mark--draft { transition: transform .6s var(--ease-out); }
+/* the row under the pointer (or holding focus) comes forward; the others step back */
 @media (hover: hover) and (pointer: fine) {
+    .row { transition: opacity .25s ease; }
+    .ledger:has(.row:hover) .row:not(:hover), .ledger:has(.row:focus-within) .row:not(:focus-within) { opacity: .45; }
+    .ledger:has(.row:hover) .row:focus-within { opacity: 1; }
     .row:hover .row__link { text-decoration-color: var(--acc); }
     .row:hover .row__open span { transform: translateX(6px); }
     .row:hover .mark--draft { transform: rotate(90deg); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .row { transition: opacity .25s ease, translate .35s var(--ease-out); }
+    .row:hover { translate: 0 -3px; }
+    .row .figs dd, .row .log { transition: scale .35s var(--ease-out); transform-origin: left bottom; }
+    .row:hover .figs dd { scale: 1.07; }
+    .row:hover .log { scale: 1.02; }
 }
 
 /* ---- ask: the guard path and the assistant ---- */
@@ -257,6 +278,7 @@
    (data-drawn, set in app/document.tsx); the rest follows the
    scroll, so nothing moves on its own for long.
    ========================================================= */
+@keyframes fill { from { opacity: 0; } }
 @keyframes ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
 @keyframes lit { from { opacity: 0; transform: scale(.3); } }
 @keyframes hit { 0%, 55%, 100% { opacity: 0; transform: scale(.3); } 12%, 30% { opacity: 1; transform: scale(1); } }
@@ -268,15 +290,35 @@
     /* the claim itself is there from the first paint (it is the page's largest
        text: fading it in would delay it); what moves is the check under it,
        then the evidence arriving */
-    :root:not([data-drawn]) .hero__claim strong .w::after { animation: grow-x .5s var(--ease-out) both; animation-delay: calc(.35s + (var(--i) - var(--k0, 0)) * 140ms); }
     :root:not([data-drawn]) .hero__meta { animation: rise .7s var(--ease-out) .25s both; }
-    :root:not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
-    :root:not([data-drawn]) .tape__src .mark { animation: pop .45s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 110ms); }
     :root:not([data-drawn]) .status__dot::after { animation: ping 1.6s var(--ease-out) 1.2s 3; }
+    /* narrow screens (no .fx): the underline draws on its own, and the tape rises in */
+    :root:not(.fx):not([data-drawn]) .hero__claim strong .w::after { animation: grow-x .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 140ms); }
+    :root:not(.fx):not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
+
+    /* ---- wide screens: components/HeroScene runs the hero (see .fx in app/fx.ts) ---- */
+    /* room for the scene: the hero stays put for this much scrolling. A block, not
+       padding: a sticky box can only travel inside its parent's content area */
+    .fx .scene::after { content: ""; display: block; height: 130vh; }
+    .fx .hero { position: sticky; top: 61px; }
+    .fx .tape { overflow: hidden; }
+    /* a figure is an outline until it passes (.is-on): then it fills and its check lands */
+    .fx .tape__ghost { visibility: visible; }
+    .fx .tape__ink { opacity: 0; transition: opacity .5s var(--ease-out); }
+    .fx .tape__src .mark { opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .5s var(--ease-out); }
+    .fx .tape__dt, .fx .tape__src { opacity: .5; transition: opacity .5s ease; }
+    .fx .is-on .tape__ink, .fx .is-on .tape__dt, .fx .is-on .tape__src { opacity: 1; }
+    .fx .is-on .tape__src .mark { opacity: 1; transform: none; }
+    /* the underline lands once the figures on screen have passed */
+    .fx .hero__claim strong .w::after { transform: scaleX(0); transition: transform .5s var(--ease-out); transition-delay: calc(var(--i) * 110ms); }
+    .fx .is-checked .hero__claim strong .w::after { transform: none; }
 
     @supports (animation-timeline: scroll()) {
-        .tape { overflow: hidden; }
-        .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        :root:not(.fx) .tape { overflow: hidden; }
+        :root:not(.fx) .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        /* narrow screens: the figures fill one after another as the page scrolls */
+        :root:not(.fx) .tape__ghost { visibility: visible; }
+        :root:not(.fx) .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc(var(--i) * 9vh) calc(var(--i) * 9vh + 14vh); }
         .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         /* each guard lights as it scrolls past the middle of the screen */
         .guard__dot::after { opacity: 1; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }

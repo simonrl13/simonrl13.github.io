@@ -37,8 +37,9 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
   await page.setViewport({ width: 1440, height: 900 });
   const rec = await page.screencast({ path: `${OUT}/hero-and-transitions-1440.webm` });
   await page.goto(BASE + "/", { waitUntil: "load" });
-  await wait(3200);
-  await glide(page, (await yOf(page, "#work")) - 80, 2600);
+  await wait(3600);
+  // through the pinned scene, then on to the ledger
+  await glide(page, (await yOf(page, "#work")) - 80, 6500);
   await wait(700);
   await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.click("#proj-scout .row__link")]);
   await wait(1600);

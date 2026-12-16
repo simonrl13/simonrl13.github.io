@@ -99,6 +99,37 @@ const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, 
 if (pageUp.links !== 1 || pageUp.log || !pageUp.slot) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
 if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") fails.push(`Scout page, demo down: ${JSON.stringify(pageDown)}`);
 
+// 3c. the hero on a wide screen: the figures on screen pass, the underline lands, the
+// background mounts; scrolling keeps the hero pinned while the rest pass. None of it on a
+// phone or with reduced motion.
+{
+  const p = await browser.newPage();
+  await p.setViewport({ width: 1440, height: 900 });
+  await p.goto(url("/"), { waitUntil: "networkidle0" });
+  await p.waitForFunction(() => document.querySelector(".hero.is-checked"), { timeout: 8000 }).catch(() => {});
+  const count = () => p.$$eval(".tape li", (ls) => [ls.filter((l) => l.classList.contains("is-on")).length, ls.length]);
+  const [on, all] = await count();
+  if (!(on > 0 && on < all)) fails.push(`hero suite: ${on} of ${all} figures passed at load`);
+  if (!(await p.$(".hero.is-checked"))) fails.push("hero suite: the underline did not land");
+  await p.waitForSelector(".hero__field canvas", { timeout: 8000 }).catch(() => fails.push("hero background did not mount (content/site.ts heroBackground)"));
+  await p.evaluate(() => scrollTo({ top: document.querySelector(".scene").offsetHeight - innerHeight - 40, behavior: "instant" }));
+  await new Promise((r) => setTimeout(r, 1500));
+  const pinned = await p.$eval(".hero", (el) => Math.round(el.getBoundingClientRect().top));
+  if (Math.abs(pinned - 61) > 2) fails.push(`hero scene: hero at ${pinned}px, expected pinned at 61`);
+  if ((await count())[0] !== all) fails.push(`hero scene: ${(await count())[0]} of ${all} figures passed by its end`);
+  await p.close();
+  for (const [what, setup] of [["phone", (q) => q.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })], ["reduced motion", (q) => q.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])]]) {
+    const q = await browser.newPage();
+    await q.setViewport({ width: 1440, height: 900 });
+    await setup(q);
+    await q.goto(url("/"), { waitUntil: "networkidle0" });
+    await new Promise((r) => setTimeout(r, 1200));
+    const s = await q.evaluate(() => ({ fx: document.documentElement.classList.contains("fx"), canvas: !!document.querySelector(".hero__field canvas"), gsap: performance.getEntriesByType("resource").some((r) => /HeroScene|gsap/i.test(r.name)) }));
+    if (s.fx || s.canvas) fails.push(`hero effects ran on ${what}: ${JSON.stringify(s)}`);
+    await q.close();
+  }
+}
+
 // 4. a folder URL lands on the ledger; an unknown project 404s
 const folder = await fetch(url("/work/"), { redirect: "manual" });
 if (folder.status !== 307 || !/\/#work$/.test(folder.headers.get("location") ?? "")) fails.push(`/work/: HTTP ${folder.status} → ${folder.headers.get("location")}`);

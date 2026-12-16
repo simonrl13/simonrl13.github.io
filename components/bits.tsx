@@ -14,21 +14,16 @@ export function sentences(text: string) {
 }
 
 /** The hero claim (repo-authored HTML from content/: text plus one <strong>)
-    with every word wrapped, so the entrance can stagger them and draw the
-    underline word by word. Whitespace and wording are untouched. */
+    with each word of the <strong> wrapped, so the underline can draw word by
+    word and still wrap with the text. The rest stays plain text on purpose: one
+    text node can rewrap inside its block when the font swaps without anything
+    counting as moved, where a span per word could not. Wording untouched. */
 export function claimWords(html: string): string {
-  let i = 0;
-  return html
-    .split(/(<strong>.*?<\/strong>)/)
-    .map((part) => {
-      const inner = part.match(/^<strong>(.*)<\/strong>$/)?.[1];
-      const text = inner ?? part;
-      const total = text.match(/\S+/g)?.length ?? 0;
-      let k = 0;
-      const wrapped = text.replace(/\S+/g, (w) => `<span class="w${++k === total ? " w--end" : ""}" style="--i:${i++}">${w}</span>`);
-      return inner === undefined ? wrapped : `<strong style="--k0:${i - total}">${wrapped}</strong>`;
-    })
-    .join("");
+  return html.replace(/<strong>(.*?)<\/strong>/, (_, inner: string) => {
+    const total = inner.match(/\S+/g)?.length ?? 0;
+    let i = 0;
+    return `<strong>${inner.replace(/\S+/g, (w) => `<span class="w${i + 1 === total ? " w--end" : ""}" style="--i:${i++}">${w}</span>`)}</strong>`;
+  });
 }
 
 /** Shipped = check; not publicly released (Project.draft) = dashed ring. Decorative. */

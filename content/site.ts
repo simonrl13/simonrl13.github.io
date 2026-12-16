@@ -60,6 +60,11 @@ export const site = {
   // Browser/status-bar colour per theme — the header bar's background (.inv in app/styles/base.css).
   themeColor: { dark: "#08090A", light: "#15171C" },
 
+  // The live background behind the home page's hero: a field of points that
+  // settles into a check mark (components/HeroField; wide screens with a mouse
+  // only, never with reduced motion). false switches it off everywhere.
+  heroBackground: true,
+
   // Blueprint title block
   titleBlock: [
     { dt: "Drawn by", dd: "S. Laborde", mono: false },

@@ -20,11 +20,19 @@
     font-family: "Fraunces Fallback";
     src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
     size-adjust: 105.06%;
+    /* Fraunces's own ascent and descent (0.978 / 0.255 em), divided by the size
+       adjustment, so the text sits at the same height before and after the swap */
+    ascent-override: 93.09%;
+    descent-override: 24.27%;
+    line-gap-override: 0%;
 }
 @font-face {
     font-family: "Fraunces Fallback Text";
     src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
     size-adjust: 114.16%;
+    ascent-override: 85.67%;
+    descent-override: 22.34%;
+    line-gap-override: 0%;
 }
 
 :root {
