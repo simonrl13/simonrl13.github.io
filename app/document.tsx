@@ -17,9 +17,9 @@ import { site } from "@/content/site";
 
    Fraunces keeps "swap". It sets the hero claim and every page title, so it
    must show on a first visit (with "optional", a cold load on a busy machine
-   kept Times New Roman for the whole view). The cost: on a slow connection
-   the swap can rewrap a title by one line at some widths, a single layout
-   shift (measured up to 0.11 on the home page under slow-4G throttling). */
+   kept Times New Roman for the whole view). So that a late swap doesn't move
+   lines, its optical size is pinned and its fallback faces are matched to it
+   by hand: see "Fraunces Fallback" in app/styles/base.css. */
 const fraunces = localFont({
   src: "./fonts/fraunces-latin.woff2", // opsz 9–144 + wght axes
   weight: "100 900",
@@ -27,7 +27,9 @@ const fraunces = localFont({
   variable: "--font-fraunces",
   display: "swap",
   declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
-  adjustFontFallback: "Times New Roman",
+  // the metric-matched fallbacks are hand-tuned in app/styles/base.css ("Fraunces Fallback"):
+  // next/font derives one adjustment from the font file, which can't follow the optical-size axis
+  adjustFontFallback: false,
 });
 
 const inter = localFont({

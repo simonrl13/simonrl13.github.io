@@ -16,7 +16,7 @@
     gap: .32em;
     width: fit-content;
     margin: 10px 0 18px;
-    font-family: var(--font-display);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
     font-weight: 400;
     font-size: clamp(2.1rem, 5.2vw, 4.4rem);
     line-height: 1.02;
@@ -34,7 +34,8 @@
 .report__grid h2 { margin: 0 0 12px; font-family: var(--font-mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .report__grid section { margin-bottom: 34px; }
 .report__note { display: inline-block; margin-bottom: 20px; padding: 4px 10px; border: 1px dashed var(--line-2); color: var(--dim); }
-.report__outcome { font-family: var(--font-display); font-weight: 380; font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.35; letter-spacing: -.01em; }
+/* body face: a long, figure-heavy paragraph in the display face rewrapped when the font arrived */
+.report__outcome { font-weight: 500; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; letter-spacing: -.01em; }
 .report__grid .links { margin: -18px 0 30px; }
 
 .statements { counter-reset: s; }
@@ -101,7 +102,7 @@
 .pager a { display: grid; gap: 6px; padding: clamp(18px, 2.6vw, 32px) 0; text-decoration: none; }
 .pager a + a { padding-left: clamp(18px, 2.6vw, 32px); border-left: 1px solid var(--fg); text-align: right; }
 .pager .mono { letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.pager strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2.8vw, 2.2rem); line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .16em; transition: text-decoration-color .16s ease; }
+.pager strong { font-family: var(--font-display); font-variation-settings: "opsz" 72; font-weight: 400; font-size: clamp(1.3rem, 2.8vw, 2.2rem); line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .16em; transition: text-decoration-color .16s ease; }
 @media (hover: hover) and (pointer: fine) {
     .pager a:hover strong { text-decoration-color: var(--acc); }
 }

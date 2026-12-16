@@ -13,9 +13,30 @@
    translate: 0 1px.
    ========================================================= */
 
+/* Measured in Chrome over the site's own titles in three languages (weight
+   400): Fraunces is 1.0506x Times New Roman at opsz 72 and 1.1416x at opsz 24.
+   Liberation Serif and Tinos share Times New Roman's metrics (Linux, ChromeOS). */
+@font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+    size-adjust: 105.06%;
+}
+@font-face {
+    font-family: "Fraunces Fallback Text";
+    src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+    size-adjust: 114.16%;
+}
+
 :root {
     /* next/font supplies the -*-var custom properties */
-    --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    /* Fraunces, with its optical size pinned wherever it is used (72 for display
+       sizes, 24 for text sizes: see the font-variation-settings beside each
+       font-family). Left automatic, its letters narrow as the size grows, so no
+       single fallback could match it; pinned, its width is a constant multiple
+       of Times New Roman's, which the two fallback faces below reproduce. A late
+       swap then keeps the same line breaks. */
+    --font-display: var(--font-fraunces), "Fraunces Fallback", Georgia, serif;
+    --font-display-text: var(--font-fraunces), "Fraunces Fallback Text", Georgia, serif;
     --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -280,7 +301,7 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 .sec__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
 .sec__head > p { max-width: 54ch; color: var(--dim); }
 .sec h2, .work > h2, .ask h2, .pipe h2 {
-    font-family: var(--font-display);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
     font-weight: 400;
     font-size: clamp(2rem, 4.2vw, 3.4rem);
     line-height: 1.02;
@@ -291,7 +312,7 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 .foot { padding: clamp(40px, 7vw, 88px) 0 28px; overflow: hidden; }
 .foot__name {
     margin-bottom: clamp(24px, 4vw, 48px);
-    font-family: var(--font-display);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
     font-weight: 400;
     font-size: clamp(2.6rem, 12.4vw, 12.6rem);
     line-height: .92;

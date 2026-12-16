@@ -48,8 +48,8 @@
 - `content/site.ts` — profile, hero copy, status, right to work, journey, arsenal,
   certifications/training, chat copy, links.
 - `content/projects.ts` — the projects: ledger rows on the home page and one page each
-  (`app/[locale]/[page]/[project]`: `/work/<id>/`, `/pt/trabalhos/<id>/`, `/fr/projets/<id>/`;
-  `workSlugs` / `projectPath` in `routes.ts`). `skin` readings = the big figures; `layers` = IsoStack.
+  (`app/[locale]/[page]/[project]`: `/work/<slug>/`, `/pt/trabalhos/<slug>/`, `/fr/projets/<slug>/`;
+  `slug` or the id; `workSlugs` / `projectPath` in `routes.ts`; old ids redirect, `next.config.mjs`). `skin` readings = the big figures; `layers` = IsoStack.
 - `content/pipeline.ts` — Lattes sync pipeline, drawn on the LABNOV project page.
 - `content/security.ts` + `app/security/page.tsx` — the public "How this site is secured"
   page (/security). Plain-language summary of SECURITY.md: keep them in sync, facts only.
@@ -76,7 +76,7 @@
   (`fetch`, no SDK). Env: `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (Vercel only;
   never write `CONTACT_TO`’s value anywhere). Stores and logs nothing from visitors.
 - `app/api/scout-status/route.ts` — is the Scout demo answering? (cached server-side check; the CSP keeps the
-  browser from asking itself). Down → the carousel swaps the demo link for `demo.example` in `content/projects.ts`
+  browser from asking itself). Down → `components/DemoStatus` sets `data-demo="down"` and CSS swaps the demo link and status for "Demo offline" and `demo.example` in `content/projects.ts`
   (a real logged run, word for word; never edit it) and labels it "Demo offline".
 - `lib/rate-limit.ts` — `createLimiter()`: Upstash per-IP + daily cap, fail closed;
   in-memory fallback when Upstash env vars are absent. Chat 8/10 min + 200/day,
@@ -231,8 +231,11 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
 - Smoke-test TODO checks on PT pages match `TODO(`/`TODO:` only — "todo" is a Portuguese word.
 - Inter and JetBrains Mono use `display: "optional"` (a swap rewrapped text: CLS 0.02). Keep it.
   Fraunces stays `swap`: it is the display face (hero claim, page titles) and must show on a first
-  visit; with `optional` a cold load kept Times New Roman. Cost: a late swap can rewrap a title by
-  one line (CLS up to 0.11 on the home page under slow-4G throttling).
+  visit. So that the swap doesn't move lines: every `font-family: var(--font-display)` pins
+  `font-variation-settings: "opsz" 72` (`--font-display-text`: 24), weight 400 only, and
+  `base.css` has two hand-matched fallback faces (`size-adjust` 105.06% / 114.16% of Times New
+  Roman). Left automatic, Fraunces narrows as it grows and no single fallback can match it. Don't
+  size a Fraunces block in `ch`, and keep long paragraphs out of it.
 - CSP (`next.config.mjs`) is strict apart from `'unsafe-inline'`: any new third-party
   script, font, image, frame or API origin needs a deliberate CSP change + SECURITY.md entry.
   The only `frame-src` is `https://www.youtube-nocookie.com` (project videos, click-to-load:

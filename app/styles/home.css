@@ -17,8 +17,8 @@
 .hero__id span { color: var(--dim); }
 .hero__claim {
     max-width: 30em;
-    font-family: var(--font-display);
-    font-weight: 380;
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
+    font-weight: 400;
     font-size: clamp(2rem, 4.5vw, 4.15rem);
     line-height: 1.05;
     letter-spacing: -.025em;
@@ -90,9 +90,9 @@
     gap: .4em;
     width: fit-content;
     margin: 6px 0 12px;
-    font-family: var(--font-display);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
     font-weight: 400;
-    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+    font-size: clamp(1.6rem, 2.3vw, 2.3rem);
     line-height: 1.08;
     letter-spacing: -.02em;
     overflow-wrap: anywhere;
@@ -140,7 +140,7 @@
     border: 1.5px solid var(--line-2);
     border-radius: 8px;
     background: var(--bg);
-    font-family: var(--font-display);
+    font-family: var(--font-display-text); font-variation-settings: "opsz" 24;
     font-size: 1.3rem;
     color: var(--fg);
 }
@@ -152,7 +152,7 @@
     align-items: center;
     padding: 0 19.5px;
     overflow: hidden;
-    font-family: var(--font-display);
+    font-family: var(--font-display-text); font-variation-settings: "opsz" 24;
     font-size: 1.3rem;
     white-space: nowrap;
     color: var(--dim);
@@ -212,13 +212,13 @@
 
 /* ---- contact ---- */
 .contact > h2 { margin-bottom: clamp(20px, 3vw, 32px); }
-.contact__intro { max-width: 34ch; font-family: var(--font-display); font-weight: 380; font-size: clamp(1.5rem, 2.8vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; }
+.contact__intro { max-width: 21em; font-family: var(--font-display); font-variation-settings: "opsz" 72; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; }
 .contact__rights { max-width: 62ch; margin-top: 16px; color: var(--dim); }
 .contact__mail {
     display: inline-block;
     margin-top: clamp(24px, 4vw, 44px);
     padding: 10px 0;
-    font-family: var(--font-display);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
     font-weight: 400;
     font-size: clamp(1.35rem, 4.6vw, 3.9rem);
     line-height: 1.1;
