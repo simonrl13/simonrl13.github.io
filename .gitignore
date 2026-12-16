@@ -41,3 +41,6 @@ next-env.d.ts
 
 # Simon's CV drop folder — never committed (only public/assets/ CVs ship)
 /public/incoming-cvs/
+
+# archives (CV bundles can hold the phone number) — never committed
+*.zip

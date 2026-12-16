@@ -282,7 +282,7 @@ export const pt: Bundle = {
         { label: "Código no GitHub", href: "https://github.com/simonrl13/contra" },
         { label: "Notas do deploy na AWS", href: "https://github.com/simonrl13/contra/blob/main/docs/deploy-notes.md" },
       ],
-      lead: "Uma API REST de contas bancárias e transferências em Java 21 e Spring Boot 4: razão contábil de partidas dobradas, transferências idempotentes e lock pessimista, testada em PostgreSQL real e com um deploy único na AWS via CloudFormation, depois desmontado.",
+      lead: "Uma API REST de contas bancárias e transferências em Java 21 e Spring Boot 4: razão contábil de partidas dobradas, transferências idempotentes e lock pessimista, com testes de integração em PostgreSQL real e um deploy único na AWS via CloudFormation, depois desmontado.",
       layers: ["AWS · ECS Fargate · RDS", "REST · erros RFC 9457", "Transferências idempotentes", "Partidas dobradas", "PostgreSQL 16 · Flyway"],
     },
     medhelp: {

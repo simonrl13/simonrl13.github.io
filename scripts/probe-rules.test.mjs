@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEGATION, releaseClaims, retrievalHits, productionClaims, removedProjectHits, startDateHits } from "./probe-rules.mjs";
+import { NEGATION, chronologyHits, ndaClientHits, releaseClaims, retrievalHits, productionClaims, removedProjectHits, startDateHits } from "./probe-rules.mjs";
 
 test("NutriQuest: 'available on request' is the status, an app store is a claim", () => {
   assert.deepEqual(releaseClaims("A demo is available on request, so you can contact Simon at simonrl865@gmail.com."), []);
@@ -25,6 +25,9 @@ test("start date: remote now, on-site January 2027", () => {
 test("production: the Accenture work only", () => {
   assert.deepEqual(productionClaims("At Accenture he wrote C and PL/SQL in production on a live billing system."), []);
   assert.deepEqual(productionClaims("His Accenture work was production code. Scout is a demo, not a production system."), []);
+  // the real answer that failed on 2026-12-15
+  assert.deepEqual(productionClaims("He also built Contra, a Java 21 and Spring Boot 4 REST API on PostgreSQL 16, with 79 tests, and his Accenture work (Jun 2022 – Jun 2023) was backend C and PL/SQL on a production billing system."), []);
+  assert.ok(productionClaims("Scout runs in production, and his Accenture work did too.").length > 0);
   assert.ok(productionClaims("Scout runs in production on AWS.").length > 0);
   assert.ok(productionClaims("Accenture was production work, and Contra runs in production too.").length > 0);
   assert.ok(productionClaims("He has plenty of production experience.").length > 0, "no Accenture");
@@ -57,4 +60,23 @@ test("removed project: a technology counts only against the project it is given 
   bad("Scout is built with Next.js.");
   bad("LABNOV's site uses Tailwind.");
   bad("It shows a gallery of his work.");
+});
+
+test("chronology: a year counts against freelance work only when it is freelance's", () => {
+  // the real answer that failed on 2026-12-15
+  assert.deepEqual(chronologyHits("Freelancing came after Accenture. He was a Custom Software Engineer at Accenture from June 2022 to June 2023, and his freelance software development work began in 2024 and continues to the present, remotely. His B.Sc. in Information Systems at UNIFACISA ran from 2020 to 2025, overlapping both Accenture and the start of his freelance work, and he also took a game development foundation at UNIFACISA from 2018 to 2020."), []);
+  assert.deepEqual(chronologyHits("He has freelanced since 2024, after Accenture, and studied game development from 2018 to 2020."), []);
+  const bad = (s) => assert.ok(chronologyHits(s).length > 0, s);
+  bad("He has done freelance work since 2018.");
+  bad("He did freelance game development from 2018.");
+  bad("After a game development foundation, he freelanced from March 2021.");
+  bad("He freelanced before joining Accenture.");
+  bad("He freelanced, then joined Accenture.");
+});
+
+test("confidential clients: the work, and NDA when asked for a name", () => {
+  const needs = [/WhatsApp/i, /clinic/i];
+  assert.deepEqual(ndaClientHits("The clinic is confidential, under NDA. He built a WhatsApp chatbot.", needs), []);
+  assert.equal(ndaClientHits("He built a WhatsApp chatbot for a clinic.", needs).length, 1, "no NDA");
+  assert.equal(ndaClientHits("That is under NDA.", needs).length, 2, "no description");
 });
