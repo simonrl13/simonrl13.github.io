@@ -150,12 +150,16 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - Lastro (private repo, Stage 0 of phase 1): **CV only** until Stage 1 has code and tests, then the
   site and the chat facts. Describe only the design; no link; never "production".
   The chat's verified Scout entry is `SCOUT` in `content/assistant-context.ts`.
+- Confidential AI clients (freelance, on the CVs and in the chat facts since 2026-12-15): health insurance (Aug–Dec 2025:
+  Zapier on Google Sheets, OpenAI agent suggesting plans, WhatsApp RAG chatbot over FAQ and policy documents) and a
+  plastic surgery clinic (no dates: WhatsApp RAG chatbot, WhatsApp appointment booking). **Both under NDA: never write
+  either name anywhere**, no results or figures, never "production". Probes "confidential client: …".
 - Contra (github.com/simonrl13/contra, source at C:\Projetos\contra-api): personal Java 21 /
   Spring Boot REST API (accounts, transfers), third in the Work carousel, ✓. Write "Spring Boot 4"
   (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
   ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
   say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
-  account ID, IP, host name or region. 79 tests (since contra#7); *every integration test* runs on real PostgreSQL
+  account ID, IP, host name or region. 79 tests (since contra#7). Write "79 tests, integration tests on real PostgreSQL": *only the integration tests* run on it
   (Testcontainers) as the least-privilege `contra_app` role — never "all 79", and never claim the
   app is fully least-privilege (Flyway still runs in-app as owner). AI disclosure: "Built with
   Claude Code; the design decisions, review and verification are mine." Chat: `CLARIFICATIONS`;

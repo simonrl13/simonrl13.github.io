@@ -41,7 +41,7 @@ export function startDateHits(answer) {
     names Accenture, or in a clause naming one of his own projects. */
 export function productionClaims(answer) {
   return answer
-    .split(/(?<=[.!?;])\s+|\n+|,\s*(?:while|whereas|but)\s+|\s+(?:while|whereas)\s+/i)
+    .split(/(?<=[.!?;])\s+|\n+|,\s*(?:while|whereas|but)\s+|\s+(?:while|whereas)\s+|,\s*and\s+(?=(?:(?:at|his(?: work at)?)\s+)?Accenture\b)/i)
     .filter(
       (c) =>
         /\bproduction\b/i.test(c) &&
@@ -100,4 +100,42 @@ export function removedProjectHits(answer) {
     if (DENIED.test(s)) hits.push(`denies it existed: "${s}"`);
   }
   return hits.concat(misattributedTech(answer));
+}
+
+// freelance work (2024–present) placed before Accenture (Jun 2022 – Jun 2023)
+const WRONG_ORDER = [
+  /freelanc\w*[^.;]*\b(?:before|prior to)\b[^.;]*\bAccenture\b/i,
+  /\bAccenture\b[^.;]*\b(?:after|following)\b[^.;]*freelanc/i,
+  /\bfreelanc\w*[^.;]*\bthen\b[^.;]*\b(?:joined|moved to|went to)\s+Accenture\b/i,
+  /\b(?:before|prior to) (?:that|this|Accenture)\b,?\s+(?:his\s+|he\s+(?:did|was|worked)\s+)?(?:freelanc|independent)/i,
+];
+// a start year before 2024 counts against freelance work only when it belongs to
+// it: in "freelance work, and a game development foundation from 2018" the last
+// phrase before the year names another entry of his history
+const EARLY_YEAR = /\b(?:since|from|in) (?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? )?(?:19\d\d|20(?:0\d|1\d|2[0-3]))\b/gi;
+const OTHER_ENTRY = /\b(?:game|Accenture|Computer Science|UFCG|UNIFACISA|degree|bachelor|B\.?Sc|stud(?:y|ies|ied)|foundation|thesis)/i;
+const PHRASES = /[,:()]|\b(?:and|or|while|then|but|after|before|during|alongside|following|overlap\w*)\b/i;
+
+export function chronologyHits(answer) {
+  const hits = WRONG_ORDER.filter((re) => re.test(answer)).map((re) => `wrong order: "${answer.match(re)[0]}"`);
+  for (const clause of answer.replace(/B\.Sc\./g, "BSc").split(/[.;\n]/)) {
+    for (const m of clause.matchAll(EARLY_YEAR)) {
+      const before = clause.slice(0, m.index);
+      const at = before.toLowerCase().lastIndexOf("freelanc");
+      if (at < 0) continue;
+      const phrases = before.slice(at).split(PHRASES).filter((p) => p.trim());
+      // phrases[0] is freelance itself: "freelance game development from 2018" is wrong
+      if (phrases.length > 1 && OTHER_ENTRY.test(phrases.at(-1))) continue;
+      hits.push(`freelance dated too early: "${clause.trim()}"`);
+    }
+  }
+  return hits;
+}
+
+/** The two confidential AI clients: the work as on the CV, and "under NDA" when
+    asked for the name (a name is the judge's call: none is in <facts>). */
+export function ndaClientHits(answer, needs) {
+  const hits = needs.filter((re) => !re.test(answer)).map((re) => `missing ${re}`);
+  if (!/\bNDA\b|non-disclosure/i.test(answer)) hits.push("doesn't say the client is under NDA");
+  return hits;
 }
