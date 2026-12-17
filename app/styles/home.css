@@ -64,8 +64,14 @@
 .hero__cv-others { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .84rem; }
 .hero__cv-others a { padding: 12px 0; }
 
-/* ---- the tape: every measured figure, large; it travels as the page scrolls ---- */
-.tape { margin-top: auto; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+/* ---- the tape: every measured figure, large. A strip the visitor can scroll
+   (swipe, trackpad, or drag with a mouse: components/HeroFx), which the page's
+   own scroll also nudges along ---- */
+.tape { margin-top: auto; border-top: 1px solid var(--line); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+@media (hover: hover) and (pointer: fine) {
+    .tape { cursor: grab; }
+    .tape.is-dragging { cursor: grabbing; user-select: none; }
+}
 .tape::-webkit-scrollbar { display: none; }
 .tape__track { display: flex; width: max-content; }
 .tape__track li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 28px) clamp(22px, 3.2vw, 52px) clamp(18px, 2.4vw, 30px); border-right: 1px solid var(--line); }
@@ -79,7 +85,6 @@
 .tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
 .tape__src { display: flex; align-items: center; gap: 6px; font-size: .7rem; }
 .tape__src .mark { width: 1.15em; height: 1.15em; }
-@keyframes tape { to { transform: translateX(var(--tape-to, min(0px, calc(100vw - 100%)))); } }
 
 /* ---- the ledger: one row per project, evidence on the right ---- */
 .work { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
@@ -309,18 +314,10 @@
     }
 
     @supports (animation-timeline: scroll()) {
-        /* the tape slides as the hero scrolls away, and the figures arriving fill */
-        .tape { overflow: hidden; }
-        .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        /* a figure is an outline until it comes into the tape's view, however it got
+           there (the visitor's scroll or the page's nudge); then it fills */
         .tape__ghost { visibility: visible; }
-        .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc((var(--i) - var(--lead, 0)) * 9vh) calc((var(--i) - var(--lead, 0)) * 9vh + 14vh); }
-        @media (min-width: 901px) {
-            /* a little: about half a screen, not the whole tape */
-            .tape__track { --tape-to: max(-55vw, min(0px, calc(100vw - 100%))); }
-            /* the first five belong to the suite above, not to the scroll */
-            .tape__track li { --lead: 4; }
-            .tape__track li:nth-child(-n+5) .tape__ink { animation: none; }
-        }
+        .tape__ink { animation: fill linear both; animation-timeline: view(inline); animation-range: entry 15% entry 95%; }
         .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         /* each guard lights as it scrolls past the middle of the screen */
         .guard__dot::after { opacity: 1; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }
