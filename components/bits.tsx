@@ -17,12 +17,16 @@ export function sentences(text: string) {
     with each word of the <strong> wrapped, so the underline can draw word by
     word and still wrap with the text. The rest stays plain text on purpose: one
     text node can rewrap inside its block when the font swaps without anything
-    counting as moved, where a span per word could not. Wording untouched. */
+    counting as moved, where a span per word could not. Punctuation right
+    after the <strong> (":" or the French " :") is tied to its last word, so
+    it can't start the next line. Wording untouched. */
 export function claimWords(html: string): string {
-  return html.replace(/<strong>(.*?)<\/strong>/, (_, inner: string) => {
-    const total = inner.match(/\S+/g)?.length ?? 0;
-    let i = 0;
-    return `<strong>${inner.replace(/\S+/g, (w) => `<span class="w${i + 1 === total ? " w--end" : ""}" style="--i:${i++}">${w}</span>`)}</strong>`;
+  return html.replace(/<strong>(.*?)<\/strong>([\u00a0\u202f]?[^\s<]*)/, (_, inner: string, tail: string) => {
+    const words = inner.match(/\S+/g) ?? [];
+    const span = (w: string, i: number) => `<span class="w${i + 1 === words.length ? " w--end" : ""}" style="--i:${i}">${w}</span>`;
+    const head = words.slice(0, -1).map(span).join(" ");
+    const last = span(words[words.length - 1] ?? "", words.length - 1);
+    return `<strong>${head} </strong><span class="nb"><strong>${last}</strong>${tail}</span>`;
   });
 }
 

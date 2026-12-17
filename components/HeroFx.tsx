@@ -8,12 +8,13 @@ import { useEffect, useState, useSyncExternalStore } from "react";
      page's own scroll nudges it along, on every screen size, and a mouse can
      drag it.
    - The live background (HeroField, a canvas), loaded only where it runs: a
-     wide screen, motion allowed, a real pointer, the flag in content/site.ts
+     wide screen (1100 px and up), motion allowed, a real pointer, the flag in content/site.ts
      (heroBackground), and only once the page has loaded. Phones and reduced
      motion never download it. */
 const HeroField = dynamic(() => import("./HeroField"), { ssr: false });
 
-const WHERE = "(min-width: 901px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)";
+// the same query as ".hero--field" in home.css, which keeps the text out of the mark's side
+const WHERE = "(min-width: 1100px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)";
 
 function useMedia(query: string) {
   return useSyncExternalStore(

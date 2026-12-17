@@ -237,7 +237,9 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   first five figures fill one by one on load, then the underline lands; the tape is a strip
   the visitor scrolls (swipe, trackpad, mouse drag), and the page's scroll nudges it along, phones included
   (`HeroFx`; never with reduced motion); figures fill as they enter it (`view(inline)`). `components/HeroFx` lazy-loads `HeroField` (canvas)
-  with a mouse and `site.heroBackground` (the one flag, `content/site.ts`).
+  at ≥ 1100 px with a mouse and `site.heroBackground` (the one flag, `content/site.ts`). Where it shows,
+  `.hero--field` keeps the hero text in the left 63% and the mark takes the right side: never under the
+  words (the smoke test checks 1280, 1440 and 1920). Keep the media query in `HeroFx` and `home.css` the same.
   The claim wraps only its `<strong>` words in spans: a span per word made a late font swap count as
   layout shift.
 - No `content-visibility: auto` on sections: it made axe and Lighthouse report false contrast failures.

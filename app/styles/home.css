@@ -30,6 +30,7 @@
     color: var(--dim);
 }
 .hero__claim .w { position: relative; display: inline-block; }
+.hero__claim .nb { white-space: nowrap; }
 .hero__claim strong { font-weight: inherit; color: var(--fg); }
 /* the underline under "checked before they ship", one word at a time */
 .hero__claim strong .w::after {
@@ -262,6 +263,16 @@
 .contact__list .mono { color: var(--dim); }
 .contact__list a { padding: 13px 0; overflow-wrap: anywhere; }
 .contact__cvs { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+/* where the live background shows (the same query as components/HeroFx): the
+   text keeps to the left, and the check mark has the right side to itself */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero--field .hero__body > * { max-width: 63%; }
+    .hero--field .hero__claim { font-size: clamp(2.4rem, 3.55vw, 3.4rem); }
+    .hero--field .hero__meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .hero--field .hero__actions { grid-column: 1 / -1; max-width: none; }
+    .hero--field .hero__cv-others { flex-basis: auto; align-self: center; margin-left: 8px; }
+}
 
 @media (max-width: 900px) {
     .hero__meta, .row, .ask__grid { grid-template-columns: 1fr; }

@@ -31,6 +31,7 @@ export default function HeroField() {
     let last = 0;
     let onScreen = true;
     let settling = false;
+    let minX = 0; // the text's right edge: no point goes left of it
 
     /* where each point ends up: a ring and a tick, the Mark icon's own geometry (24-unit box) */
     function layout(first: boolean) {
@@ -40,11 +41,17 @@ export default function HeroField() {
       canvas!.width = Math.round(w * dpr);
       canvas!.height = Math.round(h * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // the room above the figure tape: the mark takes most of its height
-      const free = canvas!.closest(".hero")?.querySelector<HTMLElement>(".tape")?.offsetTop ?? h * 0.8;
-      const r = Math.min(w * 0.24, free * 0.4);
-      const cx = w - r * 1.4;
+      // the mark has the hero's right side to itself: the text keeps to the left
+      // (".hero--field" in home.css), and the tape is below. Never under the words.
+      const text = hero!.querySelector<HTMLElement>(".hero__claim")!.getBoundingClientRect();
+      const box = hero!.getBoundingClientRect();
+      const free = hero!.querySelector<HTMLElement>(".tape")?.offsetTop ?? h * 0.8;
+      const pad = text.left - box.left;
+      minX = text.right - box.left + 32;
+      const r = Math.max(40, Math.min((w - pad - minX) / 2, free * 0.4) * 0.94);
+      const cx = (minX + w - pad) / 2;
       const cy = free / 2;
+      canvas!.dataset.mark = [cx - r, cy - r, cx + r, cy + r].map(Math.round).join(" ");
       const tick = [[7, 12.5], [10.4, 15.9], [17, 9]].map(([x, y]) => [cx + ((x - 12) / 10) * r, cy + ((y - 12) / 10) * r]);
       const l1 = Math.hypot(tick[1][0] - tick[0][0], tick[1][1] - tick[0][1]);
       const l2 = Math.hypot(tick[2][0] - tick[1][0], tick[2][1] - tick[1][1]);
@@ -64,8 +71,9 @@ export default function HeroField() {
         p.tx += (((i * 7919) % 101) / 101 - 0.5) * r * 0.06;
         p.ty += (((i * 104729) % 103) / 103 - 0.5) * r * 0.06;
         if (first) {
-          p.x = Math.random() * w;
-          p.y = Math.random() * h;
+          // they start scattered over their own side, not over the text
+          p.x = minX + Math.random() * (w - minX);
+          p.y = Math.random() * free;
           p.vx = (Math.random() - 0.5) * 0.5;
           p.vy = (Math.random() - 0.5) * 0.5;
         }
@@ -95,7 +103,7 @@ export default function HeroField() {
         const drag = settling ? 0.9 : 0.997;
         p.vx *= drag;
         p.vy *= drag;
-        p.x += p.vx * dt;
+        p.x = Math.max(minX, p.x + p.vx * dt);
         p.y += p.vy * dt;
         if (Math.abs(p.vx) + Math.abs(p.vy) > 0.03 || Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.6) moving = true;
         ctx!.fillRect(p.x, p.y, 1.7, 1.7);

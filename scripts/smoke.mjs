@@ -116,6 +116,25 @@ if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") 
   await new Promise((r) => setTimeout(r, 2500));
   const canvas = !!(await p.$(".hero__field canvas"));
   if (canvas !== (flag && mouse)) fails.push(`hero background: ${canvas ? "mounted" : "not mounted"} with flag ${flag}, mouse ${mouse}`);
+  // the check mark never sits under the words: its box clears the text and the tape
+  if (canvas) {
+    for (const width of [1280, 1440, 1920]) {
+      await p.setViewport({ width, height: 900 });
+      await new Promise((r) => setTimeout(r, 500));
+      const hit = await p.evaluate(() => {
+        const hero = document.querySelector(".hero").getBoundingClientRect();
+        const [l, t, r, b] = document.querySelector(".hero__field canvas").dataset.mark.split(" ").map(Number);
+        const over = [".hero__id", ".hero__claim", ".hero__meta", ".tape"].filter((sel) => {
+          const e = document.querySelector(sel).getBoundingClientRect();
+          return e.left - hero.left < r && e.right - hero.left > l && e.top - hero.top < b && e.bottom - hero.top > t;
+        });
+        return { over, size: r - l, inside: l >= 0 && r <= hero.width };
+      });
+      if (hit.over.length || !hit.inside || hit.size < 200) fails.push(`hero background at ${width}px: ${JSON.stringify(hit)}`);
+    }
+    await p.setViewport({ width: 1440, height: 900 });
+    await new Promise((r) => setTimeout(r, 300));
+  }
   const top0 = await p.evaluate(() => document.querySelector(".hero").getBoundingClientRect().top);
   await p.evaluate(() => scrollTo({ top: 400, behavior: "instant" }));
   await new Promise((r) => setTimeout(r, 300));
