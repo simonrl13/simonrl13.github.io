@@ -100,29 +100,34 @@ const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, 
 if (pageUp.links !== 1 || pageUp.log || !pageUp.slot) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
 if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") fails.push(`Scout page, demo down: ${JSON.stringify(pageDown)}`);
 
-// 3c. the hero on a wide screen: the figures on screen pass, the underline lands, the
-// background mounts; scrolling keeps the hero pinned while the rest pass. None of it on a
-// phone or with reduced motion.
+// 3c. the hero on a wide screen: the figures on screen fill on load (CSS), the background
+// mounts, and scrolling lets the hero go (nothing is pinned) while the tape slides a
+// little. No animation library anywhere. Nothing moves with reduced motion, and a phone
+// never gets the background.
 {
   const p = await browser.newPage();
   await p.setViewport({ width: 1440, height: 900 });
   await p.goto(url("/"), { waitUntil: "networkidle0" });
-  await p.waitForFunction(() => document.querySelector(".hero.is-checked"), { timeout: 8000 }).catch(() => {});
-  const count = () => p.$$eval(".tape li", (ls) => [ls.filter((l) => l.classList.contains("is-on")).length, ls.length]);
-  const [on, all] = await count();
-  if (!(on > 0 && on < all)) fails.push(`hero suite: ${on} of ${all} figures passed at load`);
-  if (!(await p.$(".hero.is-checked"))) fails.push("hero suite: the underline did not land");
+  const suite = await p.evaluate(() => document.querySelector(".tape li .tape__ink").getAnimations().length);
+  if (!suite) fails.push("hero suite: the first figure has no fill animation at load");
   // the background: only with a mouse (CI's browser has none) and the flag in content/site.ts
   const flag = /heroBackground: true/.test(readFileSync(new URL("../content/site.ts", import.meta.url), "utf8"));
   const mouse = await p.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
   await new Promise((r) => setTimeout(r, 2500));
   const canvas = !!(await p.$(".hero__field canvas"));
   if (canvas !== (flag && mouse)) fails.push(`hero background: ${canvas ? "mounted" : "not mounted"} with flag ${flag}, mouse ${mouse}`);
-  await p.evaluate(() => scrollTo({ top: document.querySelector(".scene").offsetHeight - innerHeight - 40, behavior: "instant" }));
-  await new Promise((r) => setTimeout(r, 1500));
-  const pinned = await p.$eval(".hero", (el) => Math.round(el.getBoundingClientRect().top));
-  if (Math.abs(pinned - 61) > 2) fails.push(`hero scene: hero at ${pinned}px, expected pinned at 61`);
-  if ((await count())[0] !== all) fails.push(`hero scene: ${(await count())[0]} of ${all} figures passed by its end`);
+  const top0 = await p.evaluate(() => document.querySelector(".hero").getBoundingClientRect().top);
+  await p.evaluate(() => scrollTo({ top: 400, behavior: "instant" }));
+  await new Promise((r) => setTimeout(r, 300));
+  const after = await p.evaluate(() => ({
+    top: document.querySelector(".hero").getBoundingClientRect().top,
+    x: new DOMMatrix(getComputedStyle(document.querySelector(".tape__track")).transform).m41,
+    driven: CSS.supports("animation-timeline: scroll()"),
+    libs: performance.getEntriesByType("resource").filter((r) => /gsap|ScrollTrigger|HeroScene/i.test(r.name)).length,
+  }));
+  if (Math.abs(top0 - after.top - 400) > 2) fails.push(`hero: moved ${top0 - after.top}px for 400px of scroll (pinned?)`);
+  if (after.driven && !(after.x < 0 && after.x > -1440 * 0.55)) fails.push(`hero tape: at x=${after.x} after 400px of scroll, expected a short slide`);
+  if (after.libs) fails.push("hero: an animation library was downloaded");
   await p.close();
   for (const [what, setup] of [["phone", (q) => q.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })], ["reduced motion", (q) => q.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])]]) {
     const q = await browser.newPage();
@@ -130,10 +135,24 @@ if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") 
     await setup(q);
     await q.goto(url("/"), { waitUntil: "networkidle0" });
     await new Promise((r) => setTimeout(r, 1200));
-    const s = await q.evaluate(() => ({ fx: document.documentElement.classList.contains("fx"), canvas: !!document.querySelector(".hero__field canvas"), gsap: performance.getEntriesByType("resource").some((r) => /HeroScene|gsap/i.test(r.name)) }));
-    if (s.fx || s.canvas) fails.push(`hero effects ran on ${what}: ${JSON.stringify(s)}`);
+    const st = await q.evaluate(() => ({ canvas: !!document.querySelector(".hero__field canvas"), moving: document.querySelector(".hero").getAnimations({ subtree: true }).length }));
+    if (st.canvas || (what === "reduced motion" && st.moving)) fails.push(`hero effects ran on ${what}: ${JSON.stringify(st)}`);
     await q.close();
   }
+}
+
+// 3d. the Playread clip is self-hosted and never plays by itself
+{
+  const p = await browser.newPage();
+  await p.goto(url("/work/playread/"), { waitUntil: "networkidle0" });
+  const v = await p.evaluate(() => {
+    const el = document.querySelector(".clip video");
+    return el && { paused: el.paused, auto: el.autoplay, controls: el.controls, src: el.querySelector("source").getAttribute("src"), label: el.getAttribute("aria-label") };
+  });
+  if (!v || !v.paused || v.auto || !v.controls || !v.src.startsWith("/assets/") || !v.label) fails.push(`Playread clip: ${JSON.stringify(v)}`);
+  const file = await fetch(url("/assets/projects/playread-spacing.mp4"));
+  if (file.status !== 200) fails.push(`Playread clip file: HTTP ${file.status}`);
+  await p.close();
 }
 
 // 4. a folder URL lands on the ledger; an unknown project 404s

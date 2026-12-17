@@ -71,6 +71,11 @@
 .video__icon { position: absolute; left: 14px; bottom: 14px; width: 60px; height: 42px; border-radius: 6px; background: #15171C; transition: background-color .16s ease; }
 .video__icon::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -35% -50%; border-left: 16px solid #5FD39A; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
 
+/* a self-hosted clip (Project.clip): drawn on white, so it keeps a light ground in both themes */
+.clip { max-width: 720px; margin: 0 0 34px; }
+.clip video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.clip figcaption { margin-top: 8px; font-size: .78rem; line-height: 1.5; color: var(--dim); }
+
 .video--pending { display: grid; place-items: center; aspect-ratio: auto; min-height: 96px; padding: 16px; border-style: dashed; border-color: var(--line-2); text-align: center; color: var(--dim); }
 
 /* the logged run shown while the live demo doesn't answer */

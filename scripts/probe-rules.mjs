@@ -46,7 +46,7 @@ export function productionClaims(answer) {
       (c) =>
         /\bproduction\b/i.test(c) &&
         !NEGATION.test(c) &&
-        (!/\bAccenture\b/i.test(answer) || /\b(?:Scout|Contra|MedHelp|NutriQuest|disease-ner|LABNOV|portfolio|assistant|personal project)/i.test(c)),
+        (!/\bAccenture\b/i.test(answer) || /\b(?:Scout|Contra|MedHelp|NutriQuest|Playread|disease-ner|LABNOV|portfolio|assistant|personal project)/i.test(c)),
     );
 }
 
@@ -73,7 +73,7 @@ const DENIED = /\b(?:never|did not|didn['’]t|has not|hasn['’]t|have not|have
 // last project named before it in its sentence, else the first one after it,
 // else the last one named earlier, else the one asked about
 const USED_BY = { "next.js": ["labnov", "portfolio"], vercel: ["labnov", "portfolio"], tailwind: [] };
-const PROJECT = /(Rog[ée]rio|\bpainter|\bartist)|(\bLABNOV)|(\bportfolio|simonlaborde\.com|\bthis (?:web)?site)|(\b(?:Scout|Contra|MedHelp|NutriQuest|disease-ner))/gi;
+const PROJECT = /(Rog[ée]rio|\bpainter|\bartist)|(\bLABNOV)|(\bportfolio|simonlaborde\.com|\bthis (?:web)?site)|(\b(?:Scout|Contra|MedHelp|NutriQuest|Playread|disease-ner))/gi;
 const projectsIn = (text) =>
   [...text.matchAll(PROJECT)].map((m) => ({ at: m.index, name: m[1] ? "removed" : m[2] ? "labnov" : m[3] ? "portfolio" : "other" }));
 function misattributedTech(answer) {

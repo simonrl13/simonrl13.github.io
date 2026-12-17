@@ -61,6 +61,8 @@ export type ProjectCopy = {
   status?: string;
   /** labels and notes for the project's links, same order and hrefs */
   links?: Project["links"];
+  /** the clip's words (Project.clip) */
+  clip?: { label: string; caption: string };
   skin?: SkinText;
 };
 
@@ -146,6 +148,7 @@ export function localizedProjects(bundle: Bundle): Project[] {
       layers: c.layers,
       status: c.status ?? p.status,
       links: c.links ?? p.links,
+      clip: p.clip && { ...p.clip, ...(c.clip ?? {}) },
       skin: { ...p.skin, ...(c.skin ?? {}) } as Project["skin"],
     };
   });

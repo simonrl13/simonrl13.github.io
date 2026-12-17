@@ -100,7 +100,7 @@
 ## Features live
 "The ledger" identity (2026-12 redesign): paper (light, default; system dark respected) + ink
 sections (`.inv`: top bar, hero, assistant, footer) · role line as the hero headline · hero figures
-that pass like a test suite, then a pinned scroll scene with an outlined tape that fills (wide screens) ·
+that fill like a test suite on load, then a tape that slides a little as the hero scrolls away ·
 live check-mark background behind the hero (flag) · reactive ledger rows · ledger of projects (✓ = shipped, dashed ring = `draft`) ·
 one page per project with title/figure morph between row and page (cross-document view
 transitions) · in-page "Ask about my work" assistant with self-typing questions and a guard path
@@ -179,6 +179,16 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   with BioBERT or any published model in either direction**: its scoring differs, so the figures aren't
   comparable (never "never approaches" either: the numbers are close). Pre-registration, amendments and
   deviations are public: say so. Chat: `CLARIFICATIONS`; probes "disease-ner-qlora: …" and "fit: fine-tuning".
+- Playread (github.com/simonrl13/playread, public; clone at C:\Projetos\playread): computer vision on NBB
+  (Brazil) broadcast video. Third in the ledger (metrics skin, ✓), status "Experiment in progress · one game,
+  one arena". Facts only from its README and `docs/RESULTS.md`, and **always with "one game, one arena"**:
+  court-keypoint model fine-tuned on automatically generated labels, court fitted on 21/21 held-out frames,
+  median court error 0.23 m (before: 8/21 frames, 0.72 m on those); player positions 0.66 m median error at
+  the feet; first output: spacing between attackers. Never "production", "live", a product or used by a team;
+  other arenas and pick-and-roll detection are not measured: never claim them. Clip:
+  `public/assets/projects/playread-spacing.mp4` (from the repo's `docs/assets/spacing_g1.gif`: computed
+  positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
+  "Playread: one game and one arena, never production" (not yet run against a live chat). Not on the CVs.
 - **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
   give it `{ id, poster, seconds }`. The live demo stays until then (Simon, 2026-12-15).
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
@@ -222,12 +232,11 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
 - The guard path's four controls are picked by position in `content/security.ts` `items`
   (`GUARD_ORDER` in `components/Ask.tsx`) and link to `#control-N` on /security: keep both in step
   if that list is reordered.
-- Home hero on wide screens (`FX_MEDIA` in `app/fx.ts`: ≥ 901 px, motion allowed): the head script sets
-  `.fx` on `<html>` before first paint; `components/HeroFx` then lazy-loads `HeroScene` (GSAP +
-  ScrollTrigger: the figures pass one by one, then a scrubbed scene) and, with a mouse and
-  `site.heroBackground` (the one flag, `content/site.ts`), `HeroField` (canvas). The hero is pinned by
-  CSS (`position: sticky` in `.scene`; its room is `.scene::after`, not padding: a sticky box only
-  travels inside its parent's content area), never by ScrollTrigger's `pin`, so nothing shifts. No Lenis.
+- Home hero motion is CSS only (`app/styles/home.css`; no GSAP, no Lenis: the pinned sideways scroll
+  scene was cut on 2026-12-17 at Simon's request, don't bring it back). ≥ 901 px with motion allowed: the
+  first three figures fill one by one on load, then the underline lands; the tape slides about half a
+  screen as the hero scrolls away (`--tape-to`). `components/HeroFx` lazy-loads `HeroField` (canvas)
+  with a mouse and `site.heroBackground` (the one flag, `content/site.ts`).
   The claim wraps only its `<strong>` words in spans: a span per word made a late font swap count as
   layout shift.
 - No `content-visibility: auto` on sections: it made axe and Lighthouse report false contrast failures.

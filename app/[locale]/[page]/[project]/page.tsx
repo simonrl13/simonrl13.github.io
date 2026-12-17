@@ -98,6 +98,15 @@ export default async function ProjectPage({ params }: Props) {
                   </p>
                 </figure>
               )}
+              {/* self-hosted, plays on click (never by itself), so it needs no reduced-motion case */}
+              {p.clip && (
+                <figure className="clip">
+                  <video controls loop muted playsInline preload="none" poster={p.clip.poster} width={p.clip.width} height={p.clip.height} aria-label={p.clip.label}>
+                    <source src={p.clip.src} type="video/mp4" />
+                  </video>
+                  <figcaption>{p.clip.caption}</figcaption>
+                </figure>
+              )}
               {p.video && <VideoFacade video={p.video} title={p.title} labels={ui.carousel} />}
               {p.walkthrough === "pending" ? (
                 <p className="video video--pending mono">{ui.carousel.walkthroughPending}</p>
