@@ -116,17 +116,46 @@ if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") 
   await new Promise((r) => setTimeout(r, 2500));
   const canvas = !!(await p.$(".hero__field canvas"));
   if (canvas !== (flag && mouse)) fails.push(`hero background: ${canvas ? "mounted" : "not mounted"} with flag ${flag}, mouse ${mouse}`);
+  // the check mark never sits under the words: its box clears the text and the tape
+  if (canvas) {
+    for (const width of [1280, 1440, 1920]) {
+      await p.setViewport({ width, height: 900 });
+      await new Promise((r) => setTimeout(r, 500));
+      const hit = await p.evaluate(() => {
+        const hero = document.querySelector(".hero").getBoundingClientRect();
+        const [l, t, r, b] = document.querySelector(".hero__field canvas").dataset.mark.split(" ").map(Number);
+        const over = [".hero__id", ".hero__claim", ".hero__meta", ".tape"].filter((sel) => {
+          const e = document.querySelector(sel).getBoundingClientRect();
+          return e.left - hero.left < r && e.right - hero.left > l && e.top - hero.top < b && e.bottom - hero.top > t;
+        });
+        return { over, size: r - l, inside: l >= 0 && r <= hero.width };
+      });
+      if (hit.over.length || !hit.inside || hit.size < 200) fails.push(`hero background at ${width}px: ${JSON.stringify(hit)}`);
+    }
+    await p.setViewport({ width: 1440, height: 900 });
+    await new Promise((r) => setTimeout(r, 300));
+  }
   const top0 = await p.evaluate(() => document.querySelector(".hero").getBoundingClientRect().top);
   await p.evaluate(() => scrollTo({ top: 400, behavior: "instant" }));
   await new Promise((r) => setTimeout(r, 300));
   const after = await p.evaluate(() => ({
     top: document.querySelector(".hero").getBoundingClientRect().top,
-    x: new DOMMatrix(getComputedStyle(document.querySelector(".tape__track")).transform).m41,
-    driven: CSS.supports("animation-timeline: scroll()"),
+    x: document.querySelector(".tape").scrollLeft,
     libs: performance.getEntriesByType("resource").filter((r) => /gsap|ScrollTrigger|HeroScene/i.test(r.name)).length,
   }));
   if (Math.abs(top0 - after.top - 400) > 2) fails.push(`hero: moved ${top0 - after.top}px for 400px of scroll (pinned?)`);
-  if (after.driven && !(after.x < 0 && after.x > -1440 * 0.55)) fails.push(`hero tape: at x=${after.x} after 400px of scroll, expected a short slide`);
+  if (!(after.x > 100 && after.x < 400)) fails.push(`hero tape: scrolled ${after.x}px after 400px of page scroll, expected a nudge`);
+  // and the visitor can scroll it: a mouse drag moves it
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await new Promise((r) => setTimeout(r, 300));
+  const box = await (await p.$(".tape")).boundingBox();
+  const x0 = await p.$eval(".tape", (el) => el.scrollLeft);
+  await p.mouse.move(box.x + 900, box.y + 40);
+  await p.mouse.down();
+  await p.mouse.move(box.x + 500, box.y + 40, { steps: 5 });
+  await p.mouse.up();
+  const x1 = await p.$eval(".tape", (el) => el.scrollLeft);
+  if (Math.abs(x1 - x0 - 400) > 5) fails.push(`hero tape: a 400px mouse drag scrolled it ${x1 - x0}px`);
   if (after.libs) fails.push("hero: an animation library was downloaded");
   await p.close();
   for (const [what, setup] of [["phone", (q) => q.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })], ["reduced motion", (q) => q.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])]]) {
@@ -135,7 +164,16 @@ if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") 
     await setup(q);
     await q.goto(url("/"), { waitUntil: "networkidle0" });
     await new Promise((r) => setTimeout(r, 1200));
-    const st = await q.evaluate(() => ({ canvas: !!document.querySelector(".hero__field canvas"), moving: document.querySelector(".hero").getAnimations({ subtree: true }).length }));
+    // the tape scrolls by hand everywhere; the page nudges it on a phone, never with reduced motion
+    await q.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
+    await new Promise((r) => setTimeout(r, 300));
+    const st = await q.evaluate(() => {
+      const tape = document.querySelector(".tape");
+      const nudged = tape.scrollLeft;
+      tape.scrollLeft = nudged + 200;
+      return { canvas: !!document.querySelector(".hero__field canvas"), moving: document.querySelector(".hero").getAnimations({ subtree: true }).length, nudged, byHand: tape.scrollLeft - nudged };
+    });
+    if (st.byHand !== 200 || (what === "phone") !== st.nudged > 0) fails.push(`hero tape on ${what}: ${JSON.stringify(st)}`);
     if (st.canvas || (what === "reduced motion" && st.moving)) fails.push(`hero effects ran on ${what}: ${JSON.stringify(st)}`);
     await q.close();
   }

@@ -34,7 +34,7 @@ export default async function Page({ params }: Props) {
   return (
     <Shell b={b} alternates={alternatesFor()}>
       <main id="main">
-        <section className="hero inv" aria-labelledby="hero-name">
+        <section className={`hero inv${site.heroBackground ? " hero--field" : ""}`} aria-labelledby="hero-name">
           <HeroFx field={site.heroBackground} />
           <div className="wrap hero__body">
             <h1 id="hero-name" className="hero__id mono">

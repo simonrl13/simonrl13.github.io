@@ -30,6 +30,7 @@
     color: var(--dim);
 }
 .hero__claim .w { position: relative; display: inline-block; }
+.hero__claim .nb { white-space: nowrap; }
 .hero__claim strong { font-weight: inherit; color: var(--fg); }
 /* the underline under "checked before they ship", one word at a time */
 .hero__claim strong .w::after {
@@ -64,22 +65,27 @@
 .hero__cv-others { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .84rem; }
 .hero__cv-others a { padding: 12px 0; }
 
-/* ---- the tape: every measured figure, large; it travels as the page scrolls ---- */
-.tape { margin-top: auto; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+/* ---- the tape: every measured figure, large. A strip the visitor can scroll
+   (swipe, trackpad, or drag with a mouse: components/HeroFx), which the page's
+   own scroll also nudges along ---- */
+.tape { margin-top: auto; border-top: 1px solid var(--line); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+@media (hover: hover) and (pointer: fine) {
+    .tape { cursor: grab; }
+    .tape.is-dragging { cursor: grabbing; user-select: none; }
+}
 .tape::-webkit-scrollbar { display: none; }
 .tape__track { display: flex; width: max-content; }
 .tape__track li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 28px) clamp(22px, 3.2vw, 52px) clamp(18px, 2.4vw, 30px); border-right: 1px solid var(--line); }
-.tape__val { position: relative; display: block; font-size: clamp(3.4rem, min(13vw, 21vh), 12.5rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tape__val { position: relative; display: block; font-size: clamp(3.4rem, min(7.5vw, 12vh), 7.5rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tape__val small { margin-left: .06em; font-size: .42em; letter-spacing: -.02em; color: var(--dim); }
 /* two copies of each figure: an outline, and the filled one on top of it. Where
    nothing animates, only the filled one shows. */
-.tape__ghost { visibility: hidden; color: transparent; -webkit-text-stroke: 1.5px var(--line-2); }
+.tape__ghost { visibility: hidden; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
 .tape__ghost small { color: transparent; }
 .tape__ink { position: absolute; inset: 0; }
 .tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
 .tape__src { display: flex; align-items: center; gap: 6px; font-size: .7rem; }
 .tape__src .mark { width: 1.15em; height: 1.15em; }
-@keyframes tape { to { transform: translateX(var(--tape-to, min(0px, calc(100vw - 100%)))); } }
 
 /* ---- the ledger: one row per project, evidence on the right ---- */
 .work { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
@@ -258,6 +264,16 @@
 .contact__list a { padding: 13px 0; overflow-wrap: anywhere; }
 .contact__cvs { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
+/* where the live background shows (the same query as components/HeroFx): the
+   text keeps to the left, and the check mark has the right side to itself */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero--field .hero__body > * { max-width: 63%; }
+    .hero--field .hero__claim { font-size: clamp(2.4rem, 3.55vw, 3.4rem); }
+    .hero--field .hero__meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .hero--field .hero__actions { grid-column: 1 / -1; max-width: none; }
+    .hero--field .hero__cv-others { flex-basis: auto; align-self: center; margin-left: 8px; }
+}
+
 @media (max-width: 900px) {
     .hero__meta, .row, .ask__grid { grid-template-columns: 1fr; }
     .row__body:last-child { grid-column: auto; }
@@ -298,28 +314,21 @@
     @media (max-width: 900px) {
         :root:not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
     }
-    /* wide screens: the suite. The figures on screen at load (the first three: the
+    /* wide screens: the suite. The figures on screen at load (the first five: the
        type scales with the screen) are outlines that fill one by one, each with
        its check; then the underline lands. Once per tab session. */
     @media (min-width: 901px) {
-        .hero { --suite: 1.15s; }
+        .hero { --suite: 1.3s; }
         .tape__ghost { visibility: visible; }
-        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .tape__ink { animation: fill .5s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * 260ms); }
-        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .mark { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 260ms); }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+5) .tape__ink { animation: fill .5s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * 200ms); }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+5) .mark { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 200ms); }
     }
 
     @supports (animation-timeline: scroll()) {
-        /* the tape slides as the hero scrolls away, and the figures arriving fill */
-        .tape { overflow: hidden; }
-        .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        /* a figure is an outline until it comes into the tape's view, however it got
+           there (the visitor's scroll or the page's nudge); then it fills */
         .tape__ghost { visibility: visible; }
-        .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc(var(--i) * 9vh) calc(var(--i) * 9vh + 14vh); }
-        @media (min-width: 901px) {
-            /* a little: about half a screen, not the whole tape */
-            .tape__track { --tape-to: max(-55vw, min(0px, calc(100vw - 100%))); }
-            /* the first three belong to the suite above, not to the scroll */
-            .tape__track li:nth-child(-n+3) .tape__ink { animation: none; }
-        }
+        .tape__ink { animation: fill linear both; animation-timeline: view(inline); animation-range: entry 15% entry 95%; }
         .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         /* each guard lights as it scrolls past the middle of the screen */
         .guard__dot::after { opacity: 1; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }
