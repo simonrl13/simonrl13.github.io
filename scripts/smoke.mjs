@@ -1,6 +1,7 @@
 /* Interactive smoke test of the site in headless Chrome.
    Usage: node scripts/smoke.mjs [baseUrl]   (default: `next start` on :3000) */
 import puppeteer from "puppeteer-core";
+import { readFileSync } from "node:fs";
 
 const BASE = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -111,7 +112,12 @@ if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") 
   const [on, all] = await count();
   if (!(on > 0 && on < all)) fails.push(`hero suite: ${on} of ${all} figures passed at load`);
   if (!(await p.$(".hero.is-checked"))) fails.push("hero suite: the underline did not land");
-  await p.waitForSelector(".hero__field canvas", { timeout: 8000 }).catch(() => fails.push("hero background did not mount (content/site.ts heroBackground)"));
+  // the background: only with a mouse (CI's browser has none) and the flag in content/site.ts
+  const flag = /heroBackground: true/.test(readFileSync(new URL("../content/site.ts", import.meta.url), "utf8"));
+  const mouse = await p.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+  await new Promise((r) => setTimeout(r, 2500));
+  const canvas = !!(await p.$(".hero__field canvas"));
+  if (canvas !== (flag && mouse)) fails.push(`hero background: ${canvas ? "mounted" : "not mounted"} with flag ${flag}, mouse ${mouse}`);
   await p.evaluate(() => scrollTo({ top: document.querySelector(".scene").offsetHeight - innerHeight - 40, behavior: "instant" }));
   await new Promise((r) => setTimeout(r, 1500));
   const pinned = await p.$eval(".hero", (el) => Math.round(el.getBoundingClientRect().top));
