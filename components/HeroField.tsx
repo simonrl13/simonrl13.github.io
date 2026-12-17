@@ -40,9 +40,11 @@ export default function HeroField() {
       canvas!.width = Math.round(w * dpr);
       canvas!.height = Math.round(h * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const r = Math.min(w, h) * 0.25;
-      const cx = w - r * 1.5;
-      const cy = Math.min(h * 0.42, r * 1.55);
+      // the room above the figure tape: the mark takes most of its height
+      const free = canvas!.closest(".hero")?.querySelector<HTMLElement>(".tape")?.offsetTop ?? h * 0.8;
+      const r = Math.min(w * 0.24, free * 0.4);
+      const cx = w - r * 1.4;
+      const cy = free / 2;
       const tick = [[7, 12.5], [10.4, 15.9], [17, 9]].map(([x, y]) => [cx + ((x - 12) / 10) * r, cy + ((y - 12) / 10) * r]);
       const l1 = Math.hypot(tick[1][0] - tick[0][0], tick[1][1] - tick[0][1]);
       const l2 = Math.hypot(tick[2][0] - tick[1][0], tick[2][1] - tick[1][1]);

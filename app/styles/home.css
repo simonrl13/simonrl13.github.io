@@ -69,11 +69,11 @@
 .tape::-webkit-scrollbar { display: none; }
 .tape__track { display: flex; width: max-content; }
 .tape__track li { display: grid; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 28px) clamp(22px, 3.2vw, 52px) clamp(18px, 2.4vw, 30px); border-right: 1px solid var(--line); }
-.tape__val { position: relative; display: block; font-size: clamp(3.4rem, min(13vw, 21vh), 12.5rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tape__val { position: relative; display: block; font-size: clamp(3.4rem, min(7.5vw, 12vh), 7.5rem); line-height: .92; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tape__val small { margin-left: .06em; font-size: .42em; letter-spacing: -.02em; color: var(--dim); }
 /* two copies of each figure: an outline, and the filled one on top of it. Where
    nothing animates, only the filled one shows. */
-.tape__ghost { visibility: hidden; color: transparent; -webkit-text-stroke: 1.5px var(--line-2); }
+.tape__ghost { visibility: hidden; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
 .tape__ghost small { color: transparent; }
 .tape__ink { position: absolute; inset: 0; }
 .tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
@@ -298,14 +298,14 @@
     @media (max-width: 900px) {
         :root:not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
     }
-    /* wide screens: the suite. The figures on screen at load (the first three: the
+    /* wide screens: the suite. The figures on screen at load (the first five: the
        type scales with the screen) are outlines that fill one by one, each with
        its check; then the underline lands. Once per tab session. */
     @media (min-width: 901px) {
-        .hero { --suite: 1.15s; }
+        .hero { --suite: 1.3s; }
         .tape__ghost { visibility: visible; }
-        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .tape__ink { animation: fill .5s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * 260ms); }
-        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .mark { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 260ms); }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+5) .tape__ink { animation: fill .5s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * 200ms); }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+5) .mark { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 200ms); }
     }
 
     @supports (animation-timeline: scroll()) {
@@ -313,12 +313,13 @@
         .tape { overflow: hidden; }
         .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
         .tape__ghost { visibility: visible; }
-        .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc(var(--i) * 9vh) calc(var(--i) * 9vh + 14vh); }
+        .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc((var(--i) - var(--lead, 0)) * 9vh) calc((var(--i) - var(--lead, 0)) * 9vh + 14vh); }
         @media (min-width: 901px) {
             /* a little: about half a screen, not the whole tape */
             .tape__track { --tape-to: max(-55vw, min(0px, calc(100vw - 100%))); }
-            /* the first three belong to the suite above, not to the scroll */
-            .tape__track li:nth-child(-n+3) .tape__ink { animation: none; }
+            /* the first five belong to the suite above, not to the scroll */
+            .tape__track li { --lead: 4; }
+            .tape__track li:nth-child(-n+5) .tape__ink { animation: none; }
         }
         .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         /* each guard lights as it scrolls past the middle of the screen */

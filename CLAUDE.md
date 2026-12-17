@@ -234,7 +234,7 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   if that list is reordered.
 - Home hero motion is CSS only (`app/styles/home.css`; no GSAP, no Lenis: the pinned sideways scroll
   scene was cut on 2026-12-17 at Simon's request, don't bring it back). ≥ 901 px with motion allowed: the
-  first three figures fill one by one on load, then the underline lands; the tape slides about half a
+  first five figures fill one by one on load, then the underline lands; the tape slides about half a
   screen as the hero scrolls away (`--tape-to`). `components/HeroFx` lazy-loads `HeroField` (canvas)
   with a mouse and `site.heroBackground` (the one flag, `content/site.ts`).
   The claim wraps only its `<strong>` words in spans: a span per word made a late font swap count as
