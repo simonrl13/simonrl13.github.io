@@ -67,8 +67,8 @@ reaches the rendered page.
 
 ## Hero effects
 
-On wide screens with motion allowed, the home hero runs a scroll scene (GSAP + ScrollTrigger,
-`components/HeroScene`) and a canvas background (`components/HeroField`). The background has one
+The home hero's motion is CSS (figures that fill on load, a tape that slides as the hero scrolls away),
+plus, on wide screens with a mouse and motion allowed, a canvas background (`components/HeroField`). The background has one
 switch: `heroBackground` in `content/site.ts`.
 
 ## CV

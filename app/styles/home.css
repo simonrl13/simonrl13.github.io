@@ -79,7 +79,7 @@
 .tape__dt { max-width: 30ch; font-size: .7rem; line-height: 1.45; color: var(--dim); }
 .tape__src { display: flex; align-items: center; gap: 6px; font-size: .7rem; }
 .tape__src .mark { width: 1.15em; height: 1.15em; }
-@keyframes tape { to { transform: translateX(min(0px, calc(100vw - 100%))); } }
+@keyframes tape { to { transform: translateX(var(--tape-to, min(0px, calc(100vw - 100%)))); } }
 
 /* ---- the ledger: one row per project, evidence on the right ---- */
 .work { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
@@ -292,33 +292,34 @@
        then the evidence arriving */
     :root:not([data-drawn]) .hero__meta { animation: rise .7s var(--ease-out) .25s both; }
     :root:not([data-drawn]) .status__dot::after { animation: ping 1.6s var(--ease-out) 1.2s 3; }
-    /* narrow screens (no .fx): the underline draws on its own, and the tape rises in */
-    :root:not(.fx):not([data-drawn]) .hero__claim strong .w::after { animation: grow-x .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 140ms); }
-    :root:not(.fx):not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
-
-    /* ---- wide screens: components/HeroScene runs the hero (see .fx in app/fx.ts) ---- */
-    /* room for the scene: the hero stays put for this much scrolling. A block, not
-       padding: a sticky box can only travel inside its parent's content area */
-    .fx .scene::after { content: ""; display: block; height: 130vh; }
-    .fx .hero { position: sticky; top: 61px; }
-    .fx .tape { overflow: hidden; }
-    /* a figure is an outline until it passes (.is-on): then it fills and its check lands */
-    .fx .tape__ghost { visibility: visible; }
-    .fx .tape__ink { opacity: 0; transition: opacity .5s var(--ease-out); }
-    .fx .tape__src .mark { opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .5s var(--ease-out); }
-    .fx .tape__dt, .fx .tape__src { opacity: .5; transition: opacity .5s ease; }
-    .fx .is-on .tape__ink, .fx .is-on .tape__dt, .fx .is-on .tape__src { opacity: 1; }
-    .fx .is-on .tape__src .mark { opacity: 1; transform: none; }
-    /* the underline lands once the figures on screen have passed */
-    .fx .hero__claim strong .w::after { transform: scaleX(0); transition: transform .5s var(--ease-out); transition-delay: calc(var(--i) * 110ms); }
-    .fx .is-checked .hero__claim strong .w::after { transform: none; }
+    /* the underline draws under the claim; on wide screens it waits for the suite */
+    :root:not([data-drawn]) .hero__claim strong .w::after { animation: grow-x .5s var(--ease-out) both; animation-delay: calc(var(--suite, .35s) + var(--i) * 140ms); }
+    /* narrow screens: the tape rises in */
+    @media (max-width: 900px) {
+        :root:not([data-drawn]) .tape__track li { animation: rise .7s var(--ease-out) both; animation-delay: calc(.45s + var(--i) * 80ms); }
+    }
+    /* wide screens: the suite. The figures on screen at load (the first three: the
+       type scales with the screen) are outlines that fill one by one, each with
+       its check; then the underline lands. Once per tab session. */
+    @media (min-width: 901px) {
+        .hero { --suite: 1.15s; }
+        .tape__ghost { visibility: visible; }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .tape__ink { animation: fill .5s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * 260ms); }
+        :root:not([data-drawn]) .tape__track li:nth-child(-n+3) .mark { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--i) * 260ms); }
+    }
 
     @supports (animation-timeline: scroll()) {
-        :root:not(.fx) .tape { overflow: hidden; }
-        :root:not(.fx) .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
-        /* narrow screens: the figures fill one after another as the page scrolls */
-        :root:not(.fx) .tape__ghost { visibility: visible; }
-        :root:not(.fx) .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc(var(--i) * 9vh) calc(var(--i) * 9vh + 14vh); }
+        /* the tape slides as the hero scrolls away, and the figures arriving fill */
+        .tape { overflow: hidden; }
+        .tape__track { animation: tape linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        .tape__ghost { visibility: visible; }
+        .tape__ink { animation: fill linear both; animation-timeline: scroll(root); animation-range: calc(var(--i) * 9vh) calc(var(--i) * 9vh + 14vh); }
+        @media (min-width: 901px) {
+            /* a little: about half a screen, not the whole tape */
+            .tape__track { --tape-to: max(-55vw, min(0px, calc(100vw - 100%))); }
+            /* the first three belong to the suite above, not to the scroll */
+            .tape__track li:nth-child(-n+3) .tape__ink { animation: none; }
+        }
         .row, .journey > li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         /* each guard lights as it scrolls past the middle of the screen */
         .guard__dot::after { opacity: 1; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }

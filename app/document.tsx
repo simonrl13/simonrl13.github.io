@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import { site } from "@/content/site";
-import { FX_MEDIA } from "./fx";
 
 /* Shared by every root document: app/[locale]/layout.tsx and
    app/global-not-found.tsx (which bypasses the layout). */
@@ -67,7 +66,7 @@ export function ThemeHead() {
         dangerouslySetInnerHTML={{
           // theme (no flash) + the hero entrance plays once per tab session:
           // later loads in the same tab get data-drawn and render finished
-          __html: `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='dark')m.content='${site.themeColor.dark}'}catch(e){}try{if(sessionStorage.getItem('drawn'))document.documentElement.dataset.drawn='';else sessionStorage.setItem('drawn','1')}catch(e){}try{if(matchMedia('${FX_MEDIA}').matches)document.documentElement.classList.add('fx')}catch(e){}`,
+          __html: `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='dark')m.content='${site.themeColor.dark}'}catch(e){}try{if(sessionStorage.getItem('drawn'))document.documentElement.dataset.drawn='';else sessionStorage.setItem('drawn','1')}catch(e){}`,
         }}
       />
     </>

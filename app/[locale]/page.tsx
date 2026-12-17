@@ -34,8 +34,6 @@ export default async function Page({ params }: Props) {
   return (
     <Shell b={b} alternates={alternatesFor()}>
       <main id="main">
-        {/* .scene gives the hero room to stay put while its scroll scene plays (wide screens) */}
-        <div className="scene inv">
         <section className="hero inv" aria-labelledby="hero-name">
           <HeroFx field={site.heroBackground} />
           <div className="wrap hero__body">
@@ -94,7 +92,6 @@ export default async function Page({ params }: Props) {
             </ul>
           </div>
         </section>
-        </div>
 
         <div className="wrap">
           <section id="work" className="work" aria-labelledby="work-title">

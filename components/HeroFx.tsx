@@ -2,16 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { FX_MEDIA } from "@/app/fx";
 
-/* The home hero's two extras, both loaded only where they run:
-   - HeroScene (GSAP): the figures passing one by one, and the pinned scroll
-     scene. Wide screens with motion allowed.
-   - HeroField: the live background. Same, plus a real pointer, the flag in
-     content/site.ts (heroBackground), and only once the page has loaded.
-   Phones and reduced motion download neither. */
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+/* The home hero's live background (HeroField, a canvas), loaded only where it
+   runs: a wide screen, motion allowed, a real pointer, the flag in
+   content/site.ts (heroBackground), and only once the page has loaded.
+   Phones and reduced motion never download it. The rest of the hero's motion
+   is CSS (home.css). */
 const HeroField = dynamic(() => import("./HeroField"), { ssr: false });
+
+const WHERE = "(min-width: 901px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)";
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -26,8 +25,7 @@ function useMedia(query: string) {
 }
 
 export default function HeroFx({ field }: { field: boolean }) {
-  const wide = useMedia(FX_MEDIA);
-  const mouse = useMedia("(hover: hover) and (pointer: fine)");
+  const here = useMedia(WHERE);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const go = () => (window.requestIdleCallback ?? setTimeout)(() => setLoaded(true));
@@ -38,8 +36,7 @@ export default function HeroFx({ field }: { field: boolean }) {
 
   return (
     <div className="hero__field" aria-hidden="true">
-      {wide && <HeroScene />}
-      {wide && mouse && field && loaded && <HeroField />}
+      {here && field && loaded && <HeroField />}
     </div>
   );
 }
