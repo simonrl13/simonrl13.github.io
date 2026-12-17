@@ -99,8 +99,9 @@
 
 ## Features live
 "The ledger" identity (2026-12 redesign): paper (light, default; system dark respected) + ink
-sections (`.inv`: top bar, hero, assistant, footer) · role line as the hero headline with a drawn
-underline · scroll-driven figure tape · ledger of projects (✓ = shipped, dashed ring = `draft`) ·
+sections (`.inv`: top bar, hero, assistant, footer) · role line as the hero headline · hero figures
+that pass like a test suite, then a pinned scroll scene with an outlined tape that fills (wide screens) ·
+live check-mark background behind the hero (flag) · reactive ledger rows · ledger of projects (✓ = shipped, dashed ring = `draft`) ·
 one page per project with title/figure morph between row and page (cross-document view
 transitions) · in-page "Ask about my work" assistant with self-typing questions and a guard path
 that lights while a question is in flight · Lattes pipeline drawing (LABNOV page) · exploded
@@ -221,6 +222,14 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
 - The guard path's four controls are picked by position in `content/security.ts` `items`
   (`GUARD_ORDER` in `components/Ask.tsx`) and link to `#control-N` on /security: keep both in step
   if that list is reordered.
+- Home hero on wide screens (`FX_MEDIA` in `app/fx.ts`: ≥ 901 px, motion allowed): the head script sets
+  `.fx` on `<html>` before first paint; `components/HeroFx` then lazy-loads `HeroScene` (GSAP +
+  ScrollTrigger: the figures pass one by one, then a scrubbed scene) and, with a mouse and
+  `site.heroBackground` (the one flag, `content/site.ts`), `HeroField` (canvas). The hero is pinned by
+  CSS (`position: sticky` in `.scene`; its room is `.scene::after`, not padding: a sticky box only
+  travels inside its parent's content area), never by ScrollTrigger's `pin`, so nothing shifts. No Lenis.
+  The claim wraps only its `<strong>` words in spans: a span per word made a late font swap count as
+  layout shift.
 - No `content-visibility: auto` on sections: it made axe and Lighthouse report false contrast failures.
 - `IsoStack` takes any number of layers; `--k` per slab drives the explode spread.
 - `trailingSlash: true` → client fetches `/api/chat/` (avoids a 308 hop).

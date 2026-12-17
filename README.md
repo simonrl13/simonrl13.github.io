@@ -65,6 +65,12 @@ Everything editable lives in `content/`:
 `TODO(simon)` notes belong in code comments only; the smoke test fails if one
 reaches the rendered page.
 
+## Hero effects
+
+On wide screens with motion allowed, the home hero runs a scroll scene (GSAP + ScrollTrigger,
+`components/HeroScene`) and a canvas background (`components/HeroField`). The background has one
+switch: `heroBackground` in `content/site.ts`.
+
 ## CV
 
 The public CVs are hand-made PDFs in `public/assets/` (EN, FR, PT), linked from
