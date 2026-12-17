@@ -18,7 +18,7 @@ import { servicesPage } from "../services";
 import { enUi } from "./en";
 import { pt } from "./pt";
 import { fr } from "./fr";
-import { defaultLocale, hasPage, locales, pathFor, type PageKey } from "./routes";
+import { defaultLocale, hasPage, locales, pathFor, projectPath, type PageKey } from "./routes";
 
 /** Recursively widens literal types so another locale can supply its strings. */
 type Widen<T> = T extends string
@@ -61,6 +61,8 @@ export type ProjectCopy = {
   status?: string;
   /** labels and notes for the project's links, same order and hrefs */
   links?: Project["links"];
+  /** the clip's words (Project.clip) */
+  clip?: { label: string; caption: string };
   skin?: SkinText;
 };
 
@@ -146,6 +148,7 @@ export function localizedProjects(bundle: Bundle): Project[] {
       layers: c.layers,
       status: c.status ?? p.status,
       links: c.links ?? p.links,
+      clip: p.clip && { ...p.clip, ...(c.clip ?? {}) },
       skin: { ...p.skin, ...(c.skin ?? {}) } as Project["skin"],
     };
   });
@@ -164,7 +167,7 @@ export function alternatesFor(page?: PageKey) {
 /** The share card (Open Graph + Twitter) of one page. Next replaces these
     objects whole instead of merging them with the layout's, so each page passes
     everything. */
-export function shareCard(locale: string, title: string, description: string, page?: PageKey) {
+export function shareCard(locale: string, title: string, description: string, page?: PageKey, url = pathFor(locale, page)) {
   const b = getBundle(locale);
   const image = `/og-${b.locale}.png`; // npm run gen:assets
   return {
@@ -173,13 +176,36 @@ export function shareCard(locale: string, title: string, description: string, pa
       siteName: site.name,
       title,
       description,
-      url: pathFor(locale, page),
+      url, // a project page passes its own
       locale: b.ui.meta.ogLocale,
       alternateLocale: locales.filter((l) => l !== locale && hasPage(l, page)).map((l) => bundles[l].ui.meta.ogLocale),
       images: [{ url: image, width: 1200, height: 630, alt: b.site.title }],
     },
     twitter: { card: "summary_large_image" as const, title, description, images: [image] },
   };
+}
+
+type ProjectRef = { id: string; slug?: string };
+
+/** canonical + hreflang links for a project page (it exists in every locale). */
+export function projectAlternates(locale: string, project: ProjectRef) {
+  return {
+    canonical: projectPath(locale, project),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [bundles[l].ui.meta.htmlLang, projectPath(l, project)])),
+      "x-default": projectPath(defaultLocale, project),
+    },
+  };
+}
+
+/** The same project page in every locale, for the language switcher. */
+export function projectSwitch(project: ProjectRef) {
+  return locales.map((l) => ({
+    locale: l,
+    lang: bundles[l].ui.meta.htmlLang,
+    href: projectPath(l, project),
+    name: bundles[l].ui.meta.languageName,
+  }));
 }
 
 /** canonical + hreflang links for a page (x-default = the default locale);

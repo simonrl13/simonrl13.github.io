@@ -44,3 +44,6 @@ next-env.d.ts
 
 # archives (CV bundles can hold the phone number) — never committed
 *.zip
+
+# design-concept screenshots (scripts/concept-shots.mjs) — local only
+/overnight-screenshots/

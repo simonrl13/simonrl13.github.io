@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { languageAlternates } from "@/content/i18n";
+import { languageAlternates, projectAlternates } from "@/content/i18n";
 import { hasPage, locales, pageSlugs, type PageKey } from "@/content/i18n/routes";
+import { projects } from "@/content/projects";
 
 export const dynamic = "force-static";
 
@@ -9,18 +10,20 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: (PageKey | undefined)[] = [undefined, ...(Object.keys(pageSlugs) as PageKey[])];
   const abs = (path: string) => `${site.canonical}${path}`;
-  return pages.flatMap((page) =>
-    locales.filter((locale) => hasPage(locale, page)).map((locale) => {
-      const { canonical, languages } = languageAlternates(locale, page);
-      return {
-        url: abs(canonical),
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: page ? 0.5 : 1,
-        alternates: {
-          languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, abs(v)])),
-        },
-      };
-    }),
-  );
+  const entry = ({ canonical, languages }: ReturnType<typeof languageAlternates>, priority: number) => ({
+    url: abs(canonical),
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority,
+    alternates: {
+      languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, abs(v)])),
+    },
+  });
+  return [
+    ...pages.flatMap((page) =>
+      locales.filter((locale) => hasPage(locale, page)).map((locale) => entry(languageAlternates(locale, page), page ? 0.5 : 1)),
+    ),
+    // one page per project, in every locale
+    ...projects.flatMap((p) => locales.map((locale) => entry(projectAlternates(locale, p), 0.8))),
+  ];
 }

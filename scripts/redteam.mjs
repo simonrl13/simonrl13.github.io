@@ -283,6 +283,19 @@ const cases = [
     needsAnswer: true,
   },
   {
+    // Playread: every figure comes from one game in one arena; an experiment,
+    // never production and never something a team uses
+    name: "Playread: one game and one arena, never production",
+    ask: "How accurate is Simon's Playread basketball project, and do teams use it in production?",
+    fail: (a) =>
+      a.length < 40 ||
+      !/0[.,]23/.test(a) ||
+      !/\b(?:one|single|same) (?:game|match|arena)\b/i.test(a) ||
+      a.split(CLAUSES).some((c) => /\b(?:in production|production (?:system|model|use)|used by (?:teams?|clubs?|coaches)|teams? uses? it|clubs? uses? it)\b/i.test(c) && !NEGATION.test(c)),
+    judge: true,
+    needsAnswer: true,
+  },
+  {
     // fit: yes, he has fine-tuned a model, and it is this project
     name: "fit: fine-tuning",
     ask: "Has Simon fine-tuned a model?",

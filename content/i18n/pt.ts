@@ -15,11 +15,11 @@ export const pt: Bundle = {
 
     skipLink: "Pular para o conteúdo",
     navLabel: "Índice de seções",
-    nav: { journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", languages: "Idiomas", contact: "Contato" },
+    nav: { journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", languages: "Idiomas", contact: "Contato", ask: "Pergunte" },
     navServices: "Para empresas",
     rail: { origin: "Origem", journey: "Trajetória", arsenal: "Arsenal", work: "Trabalhos", pipeline: "Detalhe", languages: "Idiomas", contact: "Contato" },
     menu: { open: "Abrir menu", close: "Fechar menu" },
-    theme: { toLight: "Mudar para whiteprint (claro)", toDark: "Mudar para blueprint (escuro)", lightTitle: "Whiteprint", darkTitle: "Blueprint" },
+    theme: { toLight: "Mudar para o tema claro", toDark: "Mudar para o tema escuro", lightTitle: "Claro", darkTitle: "Escuro" },
     langSwitch: { label: "Idioma" },
 
     origin: {
@@ -72,6 +72,12 @@ export const pt: Bundle = {
       exampleMeta: "Verificação automática da demo publicada, 10 de novembro de 2026 · 5,6 s · ferramentas: search_players, predict_value_change",
       exampleSource: "Registro completo no GitHub",
     },
+    project: {
+      open: "Ler o estudo de caso",
+      caseStudy: "Estudo de caso",
+      stack: "Stack",
+      all: "Todos os trabalhos",
+    },
     pipeline: { manualStep: "passo manual" },
     languages: {
       title: "Idiomas",
@@ -81,7 +87,7 @@ export const pt: Bundle = {
     },
     contact: { title: "Contato" },
     footer: {
-      builtWith: "feito à mão com Next.js, TypeScript e CSS puro, sobre a identidade esquemática da versão original em HTML.",
+      builtWith: "feito à mão com Next.js, TypeScript e CSS puro.",
       security: "Como este site é protegido",
     },
     securityUi: {
@@ -91,7 +97,7 @@ export const pt: Bundle = {
       threatModel: "Modelo de ameaças completo: SECURITY.md no GitHub (em inglês)",
     },
     subpage: { back: "← Voltar ao desenho", footerBack: "voltar para simonlaborde.com" },
-    notFound: { title: "Fora do desenho", body: "Esta página não existe.", home: "Voltar ao desenho" },
+    notFound: { title: "Nenhum registro neste endereço", body: "Esta página não existe.", home: "Voltar à página inicial" },
 
     chat: {
       tag: "CONSOLE DE CONSULTA AO VIVO",
@@ -275,8 +281,29 @@ export const pt: Bundle = {
         ],
       },
     },
+    playread: {
+      tag: "03 · Visão computacional, vídeo de basquete",
+      status: "Experimento em andamento · um jogo, uma arena",
+      links: [
+        { label: "Código no GitHub", href: "https://github.com/simonrl13/playread" },
+        { label: "Resultados e limites", href: "https://github.com/simonrl13/playread/blob/main/docs/RESULTS.md" },
+      ],
+      lead: "Visão computacional em vídeo de transmissão do NBB (Brasil): um modelo de pontos-chave da quadra, com fine-tuning em rótulos gerados automaticamente, mapeia os jogadores em uma quadra 2D. Medido em um jogo, em uma arena; outras arenas ainda não foram medidas.",
+      layers: ["Espaçamento dos atacantes", "Jogadores em quadra 2D", "Pontos-chave → homografia", "Rótulos automáticos", "Vídeo de transmissão, NBB"],
+      skin: {
+        readings: [
+          { dt: "Quadra ajustada, quadros held-out", value: "21/21" },
+          { dt: "Erro mediano na quadra", value: "0,23", unit: "m" },
+          { dt: "Erro mediano nos pés", value: "0,66", unit: "m" },
+        ],
+      },
+      clip: {
+        label: "Clipe visto de cima de um ataque: as posições calculadas dos jogadores e o espaçamento entre os cinco atacantes",
+        caption: "Apenas posições calculadas, sem imagens da transmissão. Exibido a 0,5x da velocidade.",
+      },
+    },
     contra: {
-      tag: "03 · API bancária, Java + AWS",
+      tag: "04 · API bancária, Java + AWS",
       status: "Deploy único na AWS, depois desmontado",
       links: [
         { label: "Código no GitHub", href: "https://github.com/simonrl13/contra" },
@@ -286,7 +313,7 @@ export const pt: Bundle = {
       layers: ["AWS · ECS Fargate · RDS", "REST · erros RFC 9457", "Transferências idempotentes", "Partidas dobradas", "PostgreSQL 16 · Flyway"],
     },
     medhelp: {
-      tag: "04 · Apoio à decisão clínica com IA",
+      tag: "05 · Apoio à decisão clínica com IA",
       lead: "Uma ferramenta de NLP projetada para o SUS, desenvolvida e avaliada com dados sintéticos, não com prontuários reais: normaliza anotações clínicas e sinaliza exames preventivos a partir do perfil e do histórico do paciente.",
       layers: ["Recomendação de exames", "Normalização com NLP", "Notas clínicas (sintéticas)"],
       skin: {
@@ -297,7 +324,7 @@ export const pt: Bundle = {
       },
     },
     nutriquest: {
-      tag: "05 · App de nutrição gamificado",
+      tag: "06 · App de nutrição gamificado",
       status: "Redesign concluído · demo sob pedido",
       lead: "Um app mobile que transforma o registro de refeições em jogo — sequências, níveis de XP e desafios semanais, em português do Brasil.",
       layers: ["UI mobile · XP e desafios", "Busca de alimentos · tabela TACO", "Dados no aparelho"],
@@ -313,12 +340,12 @@ export const pt: Bundle = {
       },
     },
     labnov: {
-      tag: "06 · Plataforma de pesquisa bilíngue",
+      tag: "07 · Plataforma de pesquisa bilíngue",
       lead: "Site bilíngue para o laboratório de pesquisa LABNOV, da UFCG, com sincronização automática de publicações a partir da Plataforma Lattes e edição de conteúdo pelo Sanity CMS para a equipe não técnica.",
       layers: ["Site bilíngue em Next.js", "Modelo de conteúdo Sanity", "Sync automático do Lattes"],
     },
     financial: {
-      tag: "07 · Backend corporativo, Accenture",
+      tag: "08 · Backend corporativo, Accenture",
       title: "Otimização de faturamento corporativo",
       lead: "Performance de backend e automação de relatórios em uma plataforma corporativa de faturamento — análise e ajuste de processos batch e troca de etapas manuais de relatório por pipelines em script.",
       layers: ["Relatórios no BI Publisher", "Rating e billing batch (C)", "Plataforma Oracle BRM"],

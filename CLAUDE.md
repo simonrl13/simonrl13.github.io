@@ -1,7 +1,7 @@
 # Simon Laborde — portfolio (simonlaborde.com)
 
 ## Stack & hosting
-- Next.js 16 App Router, React 19, TS, plain CSS (`app/globals.css`).
+- Next.js 16 App Router, React 19, TS, plain CSS (`app/globals.css` imports `app/styles/{base,home,project,pages}.css`).
 - Fonts: `next/font/local` from `app/fonts` (latin subsets, OFL). Don't reintroduce
   `next/font/google` — builds must not depend on Google Fonts.
 - **Vercel** is the only host (`www.simonlaborde.com`, apex → www); deploys on push to `main`.
@@ -47,8 +47,10 @@
 ## Where things live
 - `content/site.ts` — profile, hero copy, status, right to work, journey, arsenal,
   certifications/training, chat copy, links.
-- `content/projects.ts` — Work carousel (card skins + dialog + `layers` for IsoStack).
-- `content/pipeline.ts` — Lattes sync case study section.
+- `content/projects.ts` — the projects: ledger rows on the home page and one page each
+  (`app/[locale]/[page]/[project]`: `/work/<slug>/`, `/pt/trabalhos/<slug>/`, `/fr/projets/<slug>/`;
+  `slug` or the id; `workSlugs` / `projectPath` in `routes.ts`; old ids redirect, `next.config.mjs`). `skin` readings = the big figures; `layers` = IsoStack.
+- `content/pipeline.ts` — Lattes sync pipeline, drawn on the LABNOV project page.
 - `content/security.ts` + `app/security/page.tsx` — the public "How this site is secured"
   page (/security). Plain-language summary of SECURITY.md: keep them in sync, facts only.
 - `content/i18n/` — EN + PT-BR (/pt/) + FR (/fr/). `content/locales.json` lists locales; `routes.ts`
@@ -64,9 +66,9 @@
   rules, `<facts>` (only source for claims about Simon, plus `CLARIFICATIONS`), `<services>`,
   `<security>`, then the no-embellishment rule again. `npm run redteam` judges fit answers
   against `<facts>` with Claude Haiku 5.5 (needs `ANTHROPIC_API_KEY` in `.env.local`).
-- `components/` — `SiteChrome` (rail, nav, mobile menu, `ThemeToggle`), `SheetFrame`,
-  `RevealController`, `WorkCarousel` (cards, `ProjectDialog`), `IsoStack`, `ChatConsole`,
-  `ContactForm`, `LangSwitch`, `sections/*`.
+- `components/` — `Shell` (top bar, footer, `LangSwitch`, `ThemeToggle`), `bits` (`Mark`, `Figures`,
+  `ProjectLinks`, `claimWords`), `Ask` (guard path + `InlineChat`), `HomeSections` (Journey, Arsenal,
+  Contact, `Pipeline`), `IsoStack`, `VideoFacade`, `ContactForm`, `NotFoundCopy`.
 - `app/api/chat/` — `route.ts` (Claude Haiku 5.5, effort `low`, no streaming), `grounding.ts`
   (draft → second-call check against `buildReference()` → one redraft → safe answer; fail-closed),
   `config.ts` (model + limits, env-tunable, `ALLOWED_ORIGINS`).
@@ -74,7 +76,7 @@
   (`fetch`, no SDK). Env: `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (Vercel only;
   never write `CONTACT_TO`’s value anywhere). Stores and logs nothing from visitors.
 - `app/api/scout-status/route.ts` — is the Scout demo answering? (cached server-side check; the CSP keeps the
-  browser from asking itself). Down → the carousel swaps the demo link for `demo.example` in `content/projects.ts`
+  browser from asking itself). Down → `components/DemoStatus` sets `data-demo="down"` and CSS swaps the demo link and status for "Demo offline" and `demo.example` in `content/projects.ts`
   (a real logged run, word for word; never edit it) and labels it "Demo offline".
 - `lib/rate-limit.ts` — `createLimiter()`: Upstash per-IP + daily cap, fail closed;
   in-memory fallback when Upstash env vars are absent. Chat 8/10 min + 200/day,
@@ -90,17 +92,21 @@
   the links and the redirects. Never commit `public/incoming-cvs/` (Simon's drop folder). Site: the
   hero button offers the page's language, the other two beside it.
 - `scripts/redteam.mjs` — prompt-injection probes. `scripts/smoke.mjs` — browser smoke.
+  `scripts/a11y.mjs` (npm run a11y: axe-core, touch targets, reduced motion), `shots.mjs`,
+  `perf.mjs`, `record.mjs`; all read the page list in `scripts/pages.mjs`.
 - `SECURITY.md`, `public/.well-known/security.txt`, `.github/workflows/ci.yml`,
   `.github/dependabot.yml`, `.githooks/pre-commit`, `.claude/settings.json`.
 
 ## Features live
-Blueprint (dark, default) + whiteprint (light) theme · rail draw-in + scroll trace ·
-drafted hero map (Origin → a dashed search area over Western Europe, no end point: compass, pencil, dividers, great circle) ·
-survey-traverse carousel stations · Work-card inspection pass (check = shipped, dashed ring = `draft`) + card→sheet morph ·
-hero dimension lines · drawing-sheet frame · scroll-revealed meters/ECG/XP/vitals ·
-section connectors · AS-BUILT stamp · exploded isometric project diagrams · Lattes
-pipeline flow diagram · "Ask about my work" chat with privacy note · security headers ·
-SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with hreflang + nav switcher.
+"The ledger" identity (2026-12 redesign): paper (light, default; system dark respected) + ink
+sections (`.inv`: top bar, hero, assistant, footer) · role line as the hero headline · hero figures
+that fill like a test suite on load, then a tape that slides a little as the hero scrolls away ·
+live check-mark background behind the hero (flag) · reactive ledger rows · ledger of projects (✓ = shipped, dashed ring = `draft`) ·
+one page per project with title/figure morph between row and page (cross-document view
+transitions) · in-page "Ask about my work" assistant with self-typing questions and a guard path
+that lights while a question is in flight · Lattes pipeline drawing (LABNOV page) · exploded
+isometric layer diagrams · circular theme reveal · security headers · SEO/OG/JSON-LD · CV download
+(EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with hreflang + switcher.
 
 ## Facts to keep right
 - Availability: open to AI and software engineering roles, remote or on-site in the EU
@@ -137,7 +143,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
   denies it. UFCG Computer Science 2016–2018 is **not completed**: always say so (site Journey, chat, CVs); never a degree held. Game-dev 2018–2020 entry: site Journey only, never on the CV. Certifications are listed without dates.
 - Scout (github.com/simonrl13/footballscout, read-only source at C:\Projetos\Scout) is
-  first in Selected Projects and the Work carousel, labelled "Live demo, until 1 January 2027". Check every
+  first in Selected Projects and the ledger, labelled "Live demo, until 1 January 2027". Check every
   number against its README/reports before changing copy (8,190 players, 82.2% interval
   coverage, MAE 0.357 vs 0.410 no-change). Agent and MCP server are **built** (19/20 held-out, 2/2 injection resisted); forecasting
   model complete; it does **not** beat linear — never say it does. **Live demo** on Cloud Run
@@ -155,7 +161,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
   plastic surgery clinic (no dates: WhatsApp RAG chatbot, WhatsApp appointment booking). **Both under NDA: never write
   either name anywhere**, no results or figures, never "production". Probes "confidential client: …".
 - Contra (github.com/simonrl13/contra, source at C:\Projetos\contra-api): personal Java 21 /
-  Spring Boot REST API (accounts, transfers), third in the Work carousel, ✓. Write "Spring Boot 4"
+  Spring Boot REST API (accounts, transfers), third in the ledger, ✓. Write "Spring Boot 4"
   (the repo is on 4.2) and RFC 9457 (not 7807). Deployed to AWS **once** (2026-12-03: CloudFormation,
   ECS Fargate + ALB, RDS in private subnets, Secrets Manager), smoke-tested, torn down the same day —
   say "deployed to AWS once, then torn down"; never "production", "in production" or "live"; no
@@ -167,12 +173,22 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - disease-ner-qlora (github.com/simonrl13/disease-ner-qlora, public): pre-registered QLoRA fine-tuning
   (PEFT, 4-bit NF4) of the open-weight Qwen3-4B-Instruct-2507 for disease-mention extraction (NCBI Disease),
   trained on an 8 GB laptop GPU (RTX 5050 Laptop; deviation D2: it spilled into shared system memory). Second
-  in the Work carousel (metrics skin, ✓). Test micro-F1 0.4016 (zero-shot base) → 0.8762 (QLoRA), +0.4747,
+  in the ledger (metrics skin, ✓). Test micro-F1 0.4016 (zero-shot base) → 0.8762 (QLoRA), +0.4747,
   paired-bootstrap 95% CI [0.4387, 0.5101]: "fine-tuning helped" is met. Check figures against its README and
   `docs/test_results.json`. An experiment: never "production", "live" or "state of the art". **No comparison
   with BioBERT or any published model in either direction**: its scoring differs, so the figures aren't
   comparable (never "never approaches" either: the numbers are close). Pre-registration, amendments and
   deviations are public: say so. Chat: `CLARIFICATIONS`; probes "disease-ner-qlora: …" and "fit: fine-tuning".
+- Playread (github.com/simonrl13/playread, public; clone at C:\Projetos\playread): computer vision on NBB
+  (Brazil) broadcast video. Third in the ledger (metrics skin, ✓), status "Experiment in progress · one game,
+  one arena". Facts only from its README and `docs/RESULTS.md`, and **always with "one game, one arena"**:
+  court-keypoint model fine-tuned on automatically generated labels, court fitted on 21/21 held-out frames,
+  median court error 0.23 m (before: 8/21 frames, 0.72 m on those); player positions 0.66 m median error at
+  the feet; first output: spacing between attackers. Never "production", "live", a product or used by a team;
+  other arenas and pick-and-roll detection are not measured: never claim them. Clip:
+  `public/assets/projects/playread-spacing.mp4` (from the repo's `docs/assets/spacing_g1.gif`: computed
+  positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
+  "Playread: one game and one arena, never production" (not yet run against a live chat). Not on the CVs.
 - **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
   give it `{ id, poster, seconds }`. The live demo stays until then (Simon, 2026-12-15).
 - **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
@@ -204,14 +220,26 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - Windows: free port 3000 via `netstat -ano | grep :3000` → `taskkill //F //PID <pid>`.
 
 ## Gotchas
-- `.sheet--chat` display is scoped to `[open]` — an unscoped author `display` beats the
-  UA's `dialog:not([open]){display:none}` and leaves the dialog rendered.
-- `.sheet` is `position: fixed; z-index: 300` on purpose (don't rely on top layer) — it
-  also keeps the sheet on top during its exit fade where `overlay` isn't supported.
-- `ProjectDialog`: `open` drives showModal/close; `active` outlives close so the exit
-  animation has content. Don't clear `active` on close.
 - Press feedback is `translate: 0 1px` (Simon's choice), never `scale(.97)`.
-- Inspection pass: lines start when a card's tag row is on screen (`is-inspected`), the mark lands when its button row is (`is-stamped`) — cards can be taller than the screen. The mark follows `Project.draft` (language-neutral), never the status string; `npm test` fails if they drift. The card→sheet morph is a WAAPI FLIP on the live dialog, not a View Transition: a VT's overlay swallowed clicks on the sheet (smoke test, CI). Reduced motion → the sheet's own fade.
+- The mark follows `Project.draft` (language-neutral), never the status string.
+- Motion is transform/opacity only, inside `prefers-reduced-motion: no-preference`. The hero claim
+  is never faded in: it is the LCP element. The entrance plays once per tab session (`data-drawn`,
+  set in `app/document.tsx`). Scroll-driven parts (`animation-timeline`) sit behind `@supports`.
+- Page transitions are cross-document view transitions (plain `<a>` links, `@view-transition` in
+  `base.css`); `t-<id>` / `f-<id>` names are set inline on a project's title and figures in both the
+  ledger row and its page. Don't use `next/link` for those. Theme switch adds `.theming`, which
+  folds named parts back into the root.
+- The guard path's four controls are picked by position in `content/security.ts` `items`
+  (`GUARD_ORDER` in `components/Ask.tsx`) and link to `#control-N` on /security: keep both in step
+  if that list is reordered.
+- Home hero motion is CSS only (`app/styles/home.css`; no GSAP, no Lenis: the pinned sideways scroll
+  scene was cut on 2026-12-17 at Simon's request, don't bring it back). ≥ 901 px with motion allowed: the
+  first three figures fill one by one on load, then the underline lands; the tape slides about half a
+  screen as the hero scrolls away (`--tape-to`). `components/HeroFx` lazy-loads `HeroField` (canvas)
+  with a mouse and `site.heroBackground` (the one flag, `content/site.ts`).
+  The claim wraps only its `<strong>` words in spans: a span per word made a late font swap count as
+  layout shift.
+- No `content-visibility: auto` on sections: it made axe and Lighthouse report false contrast failures.
 - `IsoStack` takes any number of layers; `--k` per slab drives the explode spread.
 - `trailingSlash: true` → client fetches `/api/chat/` (avoids a 308 hop).
 - The root layout lives under `app/[locale]`, so unmatched URLs use `app/global-not-found.tsx`
@@ -219,28 +247,17 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - `npm run redteam` exits non-zero on any failure and stops (exit 2) without `ANTHROPIC_API_KEY`
   in `.env.local`. Never pipe it through `tail` without `set -o pipefail` — that masked an exit code once.
 - Smoke-test TODO checks on PT pages match `TODO(`/`TODO:` only — "todo" is a Portuguese word.
-- On-load sequence is one set: rail 1.5 s from .3 s, node pops = rail delay + when
-  `--ease` over 1.5 s reaches each node's `--at`, hero dims .5–1.9 s, the drafted map
-  (`MapDraft`: a Web Animations timeline in `draft()`, ≈14 s wide (C) / ≈6 s phone (A), from when
-  its JSON arrives after `load` + idle; pencil paced per vertex). Wide = variant C (camera
-  following the pencil, bold ink, texture, climax); phones = A. The title block's S. LABORDE
-  signature, then AS-BUILT, wait for the drawing (`md-wait` → `md-landed`; skip = `md-skip`,
-  stamped at once); with no map they land at 2.85 / 3.2 s. Once per tab
-  session (`data-drawn`). Skip = any click/tap/key/scroll (phone: scroll the figure away).
-- Map line work that draws itself is stroked in user units (`--u`, set by MapDraft), never
-  `vector-effect: non-scaling-stroke`: Chrome then takes the dashes in screen space and the
-  draw-on breaks under any transform (e.g. a camera zoom).
-  No Paris (or any city) end point: bearing "≈025°" (nine cities Lisbon…Stockholm all within 18.5–31.5°),
-  coordinates "??°N ??°E", distance range 5,800–8,100 km (Lisbon to Berlin, the ellipse's extent), never one exact figure;
-  computed in `content/geo.ts` and tested.
-- Map data: `npm run gen:map` → committed `public/map/*.json` (Natural Earth, public domain).
-  d3-geo / topojson-client / world-atlas are devDependencies only — never import them in app code.
-- Inter and JetBrains Mono use `display: "optional"` (a swap rewrapped the hero role line:
-  CLS 0.02). Keep it; Fraunces stays `swap`.
+- Inter and JetBrains Mono use `display: "optional"` (a swap rewrapped text: CLS 0.02). Keep it.
+  Fraunces stays `swap`: it is the display face (hero claim, page titles) and must show on a first
+  visit. So that the swap doesn't move lines: every `font-family: var(--font-display)` pins
+  `font-variation-settings: "opsz" 72` (`--font-display-text`: 24), weight 400 only, and
+  `base.css` has two hand-matched fallback faces (`size-adjust` 105.06% / 114.16% of Times New
+  Roman). Left automatic, Fraunces narrows as it grows and no single fallback can match it. Don't
+  size a Fraunces block in `ch`, and keep long paragraphs out of it.
 - CSP (`next.config.mjs`) is strict apart from `'unsafe-inline'`: any new third-party
   script, font, image, frame or API origin needs a deliberate CSP change + SECURITY.md entry.
   The only `frame-src` is `https://www.youtube-nocookie.com` (project videos, click-to-load:
-  `VideoFacade` in `WorkCarousel`; posters self-hosted in `public/assets/video/`).
+  `components/VideoFacade`; posters self-hosted in `public/assets/video/`).
 - `@upstash/ratelimit` *allows* on timeout by default — `lib/rate-limit.ts` treats
   `reason === "timeout"` as a block. Keep it that way.
 
@@ -250,7 +267,7 @@ SEO/OG/JSON-LD · CV download (EN, FR, PT) · EN / PT-BR (/pt/) / FR (/fr/) with
 - NDA freelance project details → CV + journey (Simon to send).
 - LABNOV live URL missing.
 - Scout full case study (card + CV entry live; backs Docker, pytest, AWS, LightGBM, MLflow).
-- PT project dialogs: translate them (FR already does; `ProjectCopy.detail` in `pt.ts`). Own PR.
+- PT case studies (project pages): translate them (FR already does; `ProjectCopy.detail` in `pt.ts`). Own PR.
 - ESLint upgrade: ESLint 9 → 10 (major ignored in dependabot.yml) together with
   eslint-config-next; clears the dev-only braces/micromatch audit chain once a patched
   `braces` exists (logged in SECURITY.md → Development safeguards). Its own PR.

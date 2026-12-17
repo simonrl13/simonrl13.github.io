@@ -45,6 +45,8 @@ export const SCOUT_DEMO_URL = "https://scout-246528398633.europe-west1.run.app";
 
 export type Project = {
   id: string;
+  /** the project page's URL segment, when the id isn't a good one (/work/<slug>/) */
+  slug?: string;
   tag: string;
   title: string;
   /** dialog title, if different from the card title */
@@ -78,6 +80,9 @@ export type Project = {
   /** the live demo, and a real logged run to show when it doesn't answer
       (/api/scout-status); the run's date, time and tools are in ui.carousel.exampleMeta */
   demo?: { href: string; example: { question: string; answer: string; source: string } };
+  /** a self-hosted clip on the project page (public/assets/projects/): it plays
+      on click, never by itself; `label` names it for screen readers */
+  clip?: { src: string; poster: string; width: number; height: number; label: string; caption: string };
   /** language of the dialog text (set by localizedProjects; English here) */
   detailLang?: string;
   detail: {
@@ -167,6 +172,7 @@ The main factors behind the forecast:
     // comparison with BioBERT or any other published model, in either
     // direction: the repo's scoring differs, so the figures aren't comparable.
     id: "diseasener",
+    slug: "disease-ner-qlora",
     tag: "02 · LLM fine-tuning experiment",
     title: "disease-ner-qlora",
     dialogTitle: "disease-ner-qlora — fine-tuning an open-weight LLM",
@@ -202,6 +208,57 @@ The main factors behind the forecast:
     },
   },
   {
+    // Verified against github.com/simonrl13/playread (README, docs/RESULTS.md;
+    // 2026-12-17). Everything is measured on ONE game in ONE arena: say so
+    // wherever a figure appears. Court keypoints fine-tuned on automatically
+    // generated labels: fit 21/21 held-out frames, median court error 0.23 m
+    // (before: fit 8/21, 0.72 m on those). Player position at the feet: median
+    // 0.66 m. An experiment in progress: never "production", "live" or a
+    // product; pick-and-roll detection is not measured, never claim it works.
+    // The clip shows computed positions only (no broadcast footage).
+    id: "playread",
+    tag: "03 · Computer vision, basketball video",
+    title: "Playread",
+    dialogTitle: "Playread — from basketball broadcast video to court positions",
+    status: "Experiment in progress · one game, one arena",
+    lead: "Computer vision on NBB (Brazil) broadcast video: a court-keypoint model fine-tuned on automatically generated labels maps the players onto a 2D court. Measured on one game in one arena; other arenas are not measured yet.",
+    skinClass: "pcard--data",
+    layers: [
+      "Spacing between attackers",
+      "Players on a 2D court",
+      "Keypoints → homography",
+      "Auto-generated labels",
+      "NBB broadcast video",
+    ],
+    skin: {
+      kind: "metrics",
+      readings: [
+        { dt: "Court fitted, held-out frames", value: "21/21" },
+        { dt: "Median court error", value: "0.23", unit: "m" },
+        { dt: "Median error at the feet", value: "0.66", unit: "m" },
+      ],
+    },
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/simonrl13/playread" },
+      { label: "Results and limits", href: "https://github.com/simonrl13/playread/blob/main/docs/RESULTS.md" },
+    ],
+    clip: {
+      src: "/assets/projects/playread-spacing.mp4",
+      poster: "/assets/projects/playread-spacing.webp",
+      width: 720,
+      height: 400,
+      label: "Top-down clip of one attack: the players’ computed positions and the spacing between the five attackers",
+      caption: "Computed positions only, no broadcast footage. Shown at 0.5x speed.",
+    },
+    detail: {
+      body: "Playread turns basketball broadcast video into player positions on a 2D court diagram, for the NBB (Brazil). Everything measured so far comes from one game in one arena, so nothing here shows that it works in another gym. A court-keypoint model finds the court in each frame, and a homography maps the image onto the floor. The first model fitted a court on 8 of 21 hand-labelled held-out frames, with a median court error of 0.72 m on those. It was then fine-tuned on 112 frames of the same game whose labels were generated automatically, by snapping the camera’s homography to the floor paint, with no hand correction. After fine-tuning it fits all 21 held-out frames, with a median court error of 0.23 m (p90 0.38 m); the hand labels themselves have a noise floor of 0.10 m. The held-out frames are minutes apart from the training frames, but from the same game and arena. Player positions come from the bottom of each detection box: against a body-pose model’s ankles on the hand-labelled court, the median error at the feet is 0.66 m (p90 1.01 m) over 124 players. The first basketball output is spacing, the average distance between the five attackers in half-court play. It covers 153 seconds of play, the moments in which exactly five players per team were tracked, and is good enough for a team average, not for judging a single play. No footage, datasets or weights are stored in the repository. An experiment in progress, not a product: a second arena comes next.",
+      role: "Independent project — work in progress",
+      outcome:
+        "Court fitted on 21 of 21 held-out frames, with a median court error of 0.23 m (before fine-tuning: 8 of 21 frames, 0.72 m on those); player positions within 0.66 m at the feet (median); first output: spacing between attackers; one game and one arena, other arenas not measured",
+      stack: "Python · PyTorch · Ultralytics YOLO · OpenCV · supervision · NumPy · pandas · pytest",
+    },
+  },
+  {
     // Verified against github.com/simonrl13/contra (README, CI "Tests run: 79", NOTES.md stages
     // 7a/7b, docs/deploy-notes.md; 2026-12-03). Deployed to AWS ONCE and torn
     // down the same day: never "production", "in production" or "live". No
@@ -210,7 +267,7 @@ The main factors behind the forecast:
     // contract tests); the unit and web-slice tests don't touch a database,
     // so only "every integration test" runs on PostgreSQL as contra_app.
     id: "contra",
-    tag: "03 · Banking API, Java + AWS",
+    tag: "04 · Banking API, Java + AWS",
     title: "Contra",
     dialogTitle: "Contra — accounts and transfers API",
     status: "Deployed to AWS once, then torn down",
@@ -241,7 +298,7 @@ The main factors behind the forecast:
   },
   {
     id: "medhelp",
-    tag: "04 · AI clinical decision support",
+    tag: "05 · AI clinical decision support",
     title: "MedHelp",
     lead: "An NLP tool designed for Brazil’s public health system (SUS), built and evaluated on synthetic data, not real patient records: it normalizes clinical notes and flags preventive exams from patient demographics and history.",
     skinClass: "pcard--clinical",
@@ -267,7 +324,7 @@ The main factors behind the forecast:
   },
   {
     id: "nutriquest",
-    tag: "05 · gamified nutrition tracker",
+    tag: "06 · gamified nutrition tracker",
     title: "NutriQuest",
     accentTitle: true,
     status: "Redesign complete · demo on request",
@@ -303,7 +360,7 @@ The main factors behind the forecast:
   },
   {
     id: "labnov",
-    tag: "06 · bilingual research platform",
+    tag: "07 · bilingual research platform",
     title: "LABNOV",
     dialogTitle: "LABNOV Research Lab",
     lead: "Bilingual site for UFCG’s LABNOV research lab, with automatic publication sync from Brazil’s Plataforma Lattes and content editing through Sanity CMS for non-technical staff.",
@@ -330,7 +387,8 @@ The main factors behind the forecast:
   },
   {
     id: "financial",
-    tag: "07 · enterprise backend, Accenture",
+    slug: "enterprise-billing",
+    tag: "08 · enterprise backend, Accenture",
     title: "Enterprise Billing Optimization",
     dialogTitle: "Enterprise Billing Optimization — Accenture",
     lead: "Backend performance and reporting-automation work on an enterprise billing platform — profiling and tuning batch processes and replacing manual reporting steps with scripted pipelines.",

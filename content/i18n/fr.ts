@@ -45,11 +45,11 @@ const copy: Omit<Bundle, "services"> = {
 
     skipLink: "Aller au contenu",
     navLabel: "Index des sections",
-    nav: { journey: "Parcours", arsenal: "Arsenal", work: "Projets", languages: "Langues", contact: "Contact" },
+    nav: { journey: "Parcours", arsenal: "Arsenal", work: "Projets", languages: "Langues", contact: "Contact", ask: "Questions" },
     navServices: "",
     rail: { origin: "Origine", journey: "Parcours", arsenal: "Arsenal", work: "Projets", pipeline: "Détail", languages: "Langues", contact: "Contact" },
     menu: { open: "Ouvrir le menu", close: "Fermer le menu" },
-    theme: { toLight: "Passer au whiteprint (clair)", toDark: "Passer au blueprint (sombre)", lightTitle: "Whiteprint", darkTitle: "Blueprint" },
+    theme: { toLight: "Passer au thème clair", toDark: "Passer au thème sombre", lightTitle: "Clair", darkTitle: "Sombre" },
     langSwitch: { label: "Langue" },
 
     origin: {
@@ -101,6 +101,12 @@ const copy: Omit<Bundle, "services"> = {
       exampleMeta: "Contrôle automatique de la démo déployée, 10 novembre 2026 · 5,6 s · outils : search_players, predict_value_change",
       exampleSource: "Journal complet sur GitHub",
     },
+    project: {
+      open: "Lire l’étude de cas",
+      caseStudy: "Étude de cas",
+      stack: "Stack",
+      all: "Tous les projets",
+    },
     pipeline: { manualStep: "étape manuelle" },
     languages: {
       title: "Langues",
@@ -110,7 +116,7 @@ const copy: Omit<Bundle, "services"> = {
     },
     contact: { title: "Contact" },
     footer: {
-      builtWith: "fait main avec Next.js, TypeScript et du CSS pur, sur l’identité schématique de la version HTML d’origine.",
+      builtWith: "fait main avec Next.js, TypeScript et du CSS pur.",
       security: "Comment ce site est sécurisé",
     },
     securityUi: {
@@ -120,7 +126,7 @@ const copy: Omit<Bundle, "services"> = {
       threatModel: "Modèle de menaces complet : SECURITY.md sur GitHub (en anglais)",
     },
     subpage: { back: "← Retour au dessin", footerBack: "retour à simonlaborde.com" },
-    notFound: { title: "Hors du dessin", body: "Cette page n’existe pas.", home: "Retour au dessin" },
+    notFound: { title: "Aucune entrée à cette adresse", body: "Cette page n’existe pas.", home: "Retour à l’accueil" },
 
     chat: {
       tag: "CONSOLE DE REQUÊTE EN DIRECT",
@@ -320,8 +326,37 @@ const copy: Omit<Bundle, "services"> = {
         stack: "Python · PyTorch · Hugging Face Transformers · PEFT · bitsandbytes (4 bits NF4) · QLoRA · Qwen3-4B · pytest · GitHub Actions",
       },
     },
+    playread: {
+      tag: "03 · Vision par ordinateur, vidéo de basket",
+      dialogTitle: "Playread — de la retransmission de basket aux positions sur le terrain",
+      status: "Expérience en cours · un match, une salle",
+      links: [
+        { label: "Code sur GitHub", href: "https://github.com/simonrl13/playread" },
+        { label: "Résultats et limites", href: "https://github.com/simonrl13/playread/blob/main/docs/RESULTS.md" },
+      ],
+      lead: "Vision par ordinateur sur des retransmissions du NBB (Brésil) : un modèle de points clés du terrain, affiné (fine-tuning) sur des annotations générées automatiquement, place les joueurs sur un terrain en 2D. Mesuré sur un match, dans une salle ; les autres salles ne sont pas encore mesurées.",
+      layers: ["Espacement des attaquants", "Joueurs sur un terrain 2D", "Points clés → homographie", "Annotations automatiques", "Retransmissions du NBB"],
+      skin: {
+        readings: [
+          { dt: "Terrain ajusté, images réservées", value: "21/21" },
+          { dt: "Erreur médiane sur le terrain", value: "0,23", unit: "m" },
+          { dt: "Erreur médiane aux pieds", value: "0,66", unit: "m" },
+        ],
+      },
+      clip: {
+        label: "Clip vu de dessus d’une attaque : les positions calculées des joueurs et l’espacement entre les cinq attaquants",
+        caption: "Positions calculées uniquement, sans image de la retransmission. Affiché à la vitesse 0,5x.",
+      },
+      detail: {
+        body: "Playread transforme la retransmission vidéo d’un match de basket en positions de joueurs sur le schéma 2D d’un terrain, pour le NBB (Brésil). Tout ce qui est mesuré à ce jour vient d’un match dans une salle : rien ici ne montre que cela fonctionne dans un autre gymnase. Un modèle de points clés repère le terrain dans chaque image, et une homographie projette l’image sur le sol. Le premier modèle ajustait un terrain sur 8 des 21 images réservées, annotées à la main, avec une erreur médiane sur le terrain de 0,72 m sur celles-ci. Il a ensuite été affiné (fine-tuning) sur 112 images du même match dont les annotations ont été générées automatiquement, en calant l’homographie de la caméra sur la peinture du sol, sans correction manuelle. Après le fine-tuning, il ajuste les 21 images réservées, avec une erreur médiane sur le terrain de 0,23 m (p90 0,38 m) ; les annotations manuelles ont elles-mêmes un plancher de bruit de 0,10 m. Les images réservées sont à quelques minutes des images d’entraînement, mais viennent du même match et de la même salle. Les positions des joueurs viennent du bas de chaque boîte de détection : par rapport aux chevilles d’un modèle de pose sur le terrain annoté à la main, l’erreur médiane aux pieds est de 0,66 m (p90 1,01 m) sur 124 joueurs. Le premier résultat propre au basket est l’espacement, la distance moyenne entre les cinq attaquants en attaque placée. Il couvre 153 secondes de jeu, les moments où exactement cinq joueurs par équipe étaient suivis, et suffit pour une moyenne d’équipe, pas pour juger une action isolée. Aucune vidéo, aucun jeu de données et aucun poids de modèle ne sont stockés dans le dépôt. Une expérience en cours, pas un produit : une deuxième salle est la prochaine étape.",
+        role: "Projet indépendant — en cours",
+        outcome:
+          "Terrain ajusté sur 21 des 21 images réservées, avec une erreur médiane sur le terrain de 0,23 m (avant le fine-tuning : 8 images sur 21, 0,72 m sur celles-ci) ; positions des joueurs à 0,66 m près aux pieds (médiane) ; premier résultat : l’espacement entre les attaquants ; un match et une salle, les autres salles ne sont pas mesurées",
+        stack: "Python · PyTorch · Ultralytics YOLO · OpenCV · supervision · NumPy · pandas · pytest",
+      },
+    },
     contra: {
-      tag: "03 · API bancaire, Java + AWS",
+      tag: "04 · API bancaire, Java + AWS",
       dialogTitle: "Contra — API de comptes et de virements",
       status: "Déployée une fois sur AWS, puis démontée",
       links: [
@@ -339,7 +374,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     medhelp: {
-      tag: "04 · Aide à la décision clinique par IA",
+      tag: "05 · Aide à la décision clinique par IA",
       lead: "Un outil de NLP conçu pour le système de santé public brésilien (SUS), développé et évalué sur des données synthétiques, et non sur de vrais dossiers de patients : il normalise des notes cliniques et signale des examens de prévention à partir du profil et des antécédents du patient.",
       layers: ["Recommandation d’examens", "Normalisation par NLP", "Notes cliniques synthétiques"],
       skin: {
@@ -357,7 +392,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     nutriquest: {
-      tag: "05 · Suivi nutritionnel ludique",
+      tag: "06 · Suivi nutritionnel ludique",
       status: "Refonte terminée · démo sur demande",
       lead: "Une application mobile qui transforme le suivi des repas en jeu — séries, niveaux d’XP et défis hebdomadaires, en portugais du Brésil.",
       layers: ["UI mobile · séries, XP, défis", "Recherche d’aliments · TACO", "Stockage sur l’appareil"],
@@ -379,7 +414,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     labnov: {
-      tag: "06 · Plateforme de recherche bilingue",
+      tag: "07 · Plateforme de recherche bilingue",
       dialogTitle: "Laboratoire de recherche LABNOV",
       lead: "Site bilingue pour le laboratoire de recherche LABNOV de l’UFCG, avec synchronisation automatique des publications depuis la Plataforma Lattes (Brésil) et édition du contenu via Sanity CMS pour une équipe non technique.",
       layers: ["Site Next.js bilingue", "Modèle de contenu Sanity", "Synchro Lattes automatique"],
@@ -392,7 +427,7 @@ const copy: Omit<Bundle, "services"> = {
       },
     },
     financial: {
-      tag: "07 · Backend d’entreprise, Accenture",
+      tag: "08 · Backend d’entreprise, Accenture",
       title: "Optimisation de la facturation d’entreprise",
       dialogTitle: "Optimisation de la facturation d’entreprise — Accenture",
       lead: "Performance backend et automatisation du reporting sur une plateforme de facturation d’entreprise — analyse et optimisation de traitements batch, et remplacement d’étapes de reporting manuelles par des pipelines scriptés.",

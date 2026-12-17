@@ -1,0 +1,377 @@
+/* =========================================================
+   Base: tokens, type, the shared frame (top bar, footer),
+   buttons, marks, figures, page transitions.
+
+   Two surfaces. The page is paper (light by default; dark
+   with data-theme="dark"). `.inv` is the ink surface used by
+   the top bar, the hero, the assistant and the footer in both
+   themes: it re-declares the same tokens, so everything
+   inside it just follows.
+
+   Motion: transform and opacity only, behind
+   prefers-reduced-motion: no-preference. Press feedback is
+   translate: 0 1px.
+   ========================================================= */
+
+/* Measured in Chrome over the site's own titles in three languages (weight
+   400): Fraunces is 1.0506x Times New Roman at opsz 72 and 1.1416x at opsz 24.
+   Liberation Serif and Tinos share Times New Roman's metrics (Linux, ChromeOS). */
+@font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+    size-adjust: 105.06%;
+    /* Fraunces's own ascent and descent (0.978 / 0.255 em), divided by the size
+       adjustment, so the text sits at the same height before and after the swap */
+    ascent-override: 93.09%;
+    descent-override: 24.27%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Fraunces Fallback Text";
+    src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+    size-adjust: 114.16%;
+    ascent-override: 85.67%;
+    descent-override: 22.34%;
+    line-gap-override: 0%;
+}
+
+:root {
+    /* next/font supplies the -*-var custom properties */
+    /* Fraunces, with its optical size pinned wherever it is used (72 for display
+       sizes, 24 for text sizes: see the font-variation-settings beside each
+       font-family). Left automatic, its letters narrow as the size grows, so no
+       single fallback could match it; pinned, its width is a constant multiple
+       of Times New Roman's, which the two fallback faces below reproduce. A late
+       swap then keeps the same line breaks. */
+    --font-display: var(--font-fraunces), "Fraunces Fallback", Georgia, serif;
+    --font-display-text: var(--font-fraunces), "Fraunces Fallback Text", Georgia, serif;
+    --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+    --bg: #F4F2EC;
+    --card: #FBFAF6;
+    --fg: #15171C;
+    --dim: #555B66;
+    --line: #D8D4C8;
+    --line-2: #8F8B7E;
+    --acc: #0A6B45;
+    --warn: #8A5A00;
+
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --ease-io: cubic-bezier(.77, 0, .175, 1);
+    --pad: clamp(20px, 4vw, 56px);
+    color-scheme: light;
+}
+:root[data-theme="dark"] {
+    --bg: #101214;
+    --card: #181B1F;
+    --fg: #ECEAE4;
+    --dim: #A2A7B0;
+    --line: #2A2E34;
+    --line-2: #666C77;
+    --acc: #5FD39A;
+    --warn: #E0B25A;
+    color-scheme: dark;
+}
+.inv {
+    --bg: #15171C;
+    --card: #1D2026;
+    --fg: #F1EEE6;
+    --dim: #A9ADB6;
+    --line: #2D3138;
+    --line-2: #666C77;
+    --acc: #5FD39A;
+    --warn: #E0B25A;
+    background: var(--bg);
+    color: var(--fg);
+}
+:root[data-theme="dark"] .inv { --bg: #08090A; --card: #121417; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 84px;
+}
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+ol, ul { list-style: none; }
+img, svg { display: block; }
+button, input, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--acc); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 2px; }
+
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+    transition: text-decoration-color .16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    a:hover { text-decoration-color: var(--acc); }
+}
+
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+
+.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.mono { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .01em; }
+.eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); margin-bottom: 10px; }
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--acc);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ---- top bar ---- */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 0 clamp(16px, 3vw, 36px);
+    min-height: 60px;
+    padding: 0 var(--pad);
+    border-bottom: 1px solid var(--line);
+    view-transition-name: top;
+}
+.top a { text-decoration: none; }
+.top__mark { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-weight: 600; letter-spacing: -.01em; }
+.top__nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 30px); }
+.top__nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    transition: color .16s ease;
+}
+.top__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9px;
+    height: 1px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .top__nav a:hover { color: var(--fg); }
+    .top__nav a:hover::after { transform: scaleX(1); }
+}
+.top__tools { display: flex; align-items: center; gap: 4px; }
+.top__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.lang-switch { display: flex; }
+.lang-switch a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 44px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    color: var(--dim);
+    transition: color .16s ease;
+}
+.lang-switch a[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--acc); }
+@media (hover: hover) and (pointer: fine) {
+    .lang-switch a:hover { color: var(--fg); }
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: var(--fg); stroke-width: 1.6; }
+.theme-toggle__fill { fill: var(--fg); stroke: none; transform-origin: 12px 12px; transition: transform .5s var(--ease-out); }
+:root[data-theme="dark"] .theme-toggle__fill { transform: rotate(180deg); }
+.theme-toggle:active, .btn:active, .chat__send:active:not(:disabled), .chat__suggestions button:active:not(:disabled), .video__play:active { translate: 0 1px; }
+
+/* ---- buttons, chips, marks ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid var(--fg);
+    border-radius: 6px;
+    background: none;
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.btn .mono { opacity: .75; }
+.btn--solid { background: var(--fg); color: var(--bg); }
+.inv .btn--solid { background: var(--acc); border-color: var(--acc); color: #0B0C0E; }
+.btn:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled) { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    color: var(--fg);
+}
+
+/* live demo up / down (components/DemoStatus sets data-demo on <html>) */
+.demo-down { display: none; }
+[data-demo="down"] .demo-up { display: none; }
+[data-demo="down"] .demo-down { display: revert; }
+.demo-probe { display: block; height: 0; }
+
+.mark { width: 1em; height: 1em; flex: none; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mark--draft { stroke: var(--warn); stroke-dasharray: 3 3.3; }
+
+/* ---- figures: the readings a project carries ---- */
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(14px, 2vw, 28px); }
+.figs > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.figs dd {
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.figs dd span { margin-left: .08em; font-size: .5em; letter-spacing: 0; color: var(--dim); }
+.figs dt { font-family: var(--font-mono); font-size: .7rem; line-height: 1.45; color: var(--dim); }
+
+.log {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #15171C;
+    color: #ECEAE4;
+    font-size: .72rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
+.links li { display: flex; flex-direction: column; }
+.links a { padding: 11px 0; font-weight: 600; font-size: .92rem; }
+.links__note { max-width: 44ch; font-size: .82rem; color: var(--dim); }
+
+/* ---- section heads ---- */
+.sec { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--line); }
+.sec__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec__head > p { max-width: 54ch; color: var(--dim); }
+.sec h2, .work > h2, .ask h2, .pipe h2 {
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+}
+
+/* ---- footer ---- */
+.foot { padding: clamp(40px, 7vw, 88px) 0 28px; overflow: hidden; }
+.foot__name {
+    margin-bottom: clamp(24px, 4vw, 48px);
+    font-family: var(--font-display); font-variation-settings: "opsz" 72;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 12.4vw, 12.6rem);
+    line-height: .92;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-2);
+}
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--dim); }
+.foot__row > p { padding: 11px 0; }
+.foot__row ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.foot__row a { display: inline-block; padding: 11px 0; color: var(--fg); }
+
+@media (max-width: 760px) {
+    .top { position: static; flex-wrap: wrap; }
+    .top__nav { order: 3; flex-basis: 100%; gap: 0 20px; border-top: 1px solid var(--line); }
+    .top__progress { display: none; }
+    .sec__head { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Motion shared by every page
+   ========================================================= */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes slide { from { transform: translateY(22px); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes theme-open { from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); } to { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    /* moving between pages (plain links, so these are cross-document view
+       transitions): the page cross-fades, the top bar stays put, and a
+       project's title and figures travel between its ledger row and its page
+       (view-transition-name t-<id> / f-<id>, set inline) */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: vt-out .18s ease both; }
+    ::view-transition-new(root) { animation: vt-in .32s ease both; }
+    ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease-io); }
+    ::view-transition-group(top) { animation: none; }
+
+    /* theme switch: the new theme opens as a circle from the button; named
+       parts are folded back into the page so nothing switches early */
+    .theming *, .theming .top { view-transition-name: none !important; }
+    .theming::view-transition-old(root) { animation: none; }
+    .theming::view-transition-new(root) { animation: theme-open .6s var(--ease-out) both; }
+
+    @supports (animation-timeline: scroll()) {
+        .top__progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+    }
+}

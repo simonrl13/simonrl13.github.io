@@ -153,11 +153,11 @@ OWASP Top 10 (2021):
   retention policy; this project doesn't add to them.
 - **Fonts and third parties**: all fonts and video posters are served from this
   site; loading a page makes no third-party request (enforced by the CSP). The
-  two project videos (Scout, NutriQuest, in the project dialog) are a
+  two project videos (on the Scout and NutriQuest project pages) are a
   click-to-load facade: a self-hosted poster button until pressed, then a
   `youtube-nocookie.com` iframe (YouTube's privacy-enhanced mode; the CSP's only
   `frame-src`). From that click on, YouTube's own terms and cookies apply inside
-  its frame. Closing the dialog removes the player.
+  its frame. Leaving the page removes the player.
 - **Browser storage**: `localStorage.theme` (the chosen theme),
   `localStorage.lang` (the language last picked in the switcher — remembered,
   never used to redirect) and

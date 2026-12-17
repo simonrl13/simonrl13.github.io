@@ -27,6 +27,19 @@ const cvRedirects = [
   { source: "/assets/cv-pt.pdf", destination: "/assets/CV_Simon_Laborde_Engenheiro_IA_PT.pdf", permanent: true },
 ];
 
+// a project URL cut back to its folder (/work/, /pt/trabalhos/, /fr/projets/) lands on the ledger
+const workRedirects = [
+  { source: "/work", destination: "/#work", permanent: false },
+  { source: "/pt/trabalhos", destination: "/pt/#work", permanent: false },
+  { source: "/fr/projets", destination: "/fr/#work", permanent: false },
+];
+
+// project pages first published (on the PR preview) under their internal ids
+const renamed = { diseasener: "disease-ner-qlora", financial: "enterprise-billing" };
+const projectRedirects = Object.entries(renamed).flatMap(([from, to]) =>
+  ["/work", "/pt/trabalhos", "/fr/projets"].map((base) => ({ source: `${base}/${from}`, destination: `${base}/${to}/`, permanent: true })),
+);
+
 const csp = [
   "default-src 'self'",
   // dev only: React Refresh needs eval
@@ -35,7 +48,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "connect-src 'self'",
-  // project videos: the player loads only after a click (WorkCarousel VideoFacade)
+  // project videos: the player loads only after a click (components/VideoFacade)
   "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -61,7 +74,7 @@ const securityHeaders = [
 const nextConfig = {
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   rewrites: async () => ({ afterFiles: localeRewrites }),
-  redirects: async () => [...cvRedirects, ...localeRedirects],
+  redirects: async () => [...cvRedirects, ...workRedirects, ...projectRedirects, ...localeRedirects],
   poweredByHeader: false,
   // images are pre-sized and compressed by hand; no optimizer needed
   images: { unoptimized: true },

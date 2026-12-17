@@ -9,12 +9,12 @@ export const enUi = {
 
   skipLink: "Skip to content",
   navLabel: "Section index",
-  nav: { journey: "Journey", arsenal: "Arsenal", work: "Work", languages: "Languages", contact: "Contact" },
+  nav: { journey: "Journey", arsenal: "Arsenal", work: "Work", languages: "Languages", contact: "Contact", ask: "Ask" },
   /** nav link to the services page; empty = footer link only (English) */
   navServices: "",
   rail: { origin: "Origin", journey: "Journey", arsenal: "Arsenal", work: "Work", pipeline: "Detail", languages: "Languages", contact: "Contact" },
   menu: { open: "Open menu", close: "Close menu" },
-  theme: { toLight: "Switch to whiteprint (light)", toDark: "Switch to blueprint (dark)", lightTitle: "Whiteprint", darkTitle: "Blueprint" },
+  theme: { toLight: "Switch to the light theme", toDark: "Switch to the dark theme", lightTitle: "Light", darkTitle: "Dark" },
   langSwitch: { label: "Language" },
 
   origin: {
@@ -76,6 +76,13 @@ export const enUi = {
     exampleMeta: "Automated check of the deployed demo, 10 November 2026 · 5.6 s · tools: search_players, predict_value_change",
     exampleSource: "Full log on GitHub",
   },
+  /** project pages (/work/<id>/): interface labels around the case study */
+  project: {
+    open: "Read the case study",
+    caseStudy: "Case study",
+    stack: "Stack",
+    all: "All work",
+  },
   pipeline: { manualStep: "manual step" },
   languages: {
     title: "Languages",
@@ -85,7 +92,7 @@ export const enUi = {
   },
   contact: { title: "Contact" },
   footer: {
-    builtWith: "built by hand with Next.js, TypeScript & plain CSS, on the schematic identity from the vanilla original.",
+    builtWith: "built by hand with Next.js, TypeScript & plain CSS.",
     security: "How this site is secured",
   },
   securityUi: {
@@ -95,7 +102,7 @@ export const enUi = {
     threatModel: "Full threat model: SECURITY.md on GitHub",
   },
   subpage: { back: "← Back to the drawing", footerBack: "back to simonlaborde.com" },
-  notFound: { title: "Off the drawing", body: "This page doesn’t exist.", home: "Back to the drawing" },
+  notFound: { title: "No entry at this address", body: "This page doesn’t exist.", home: "Back to the home page" },
 
   chat: {
     tag: "LIVE QUERY CONSOLE",
