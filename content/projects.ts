@@ -136,7 +136,8 @@ export const projects: Project[] = [
       { label: "Source on GitHub", href: "https://github.com/simonrl13/footballscout" },
     ],
     video: { id: "nnWtgHnnf54", poster: "/assets/video/scout.webp", seconds: 25 },
-    walkthrough: "pending",
+    // unlisted on YouTube; poster self-hosted (from Simon's Scout_launch_poster.jpg, 2026-12-18)
+    walkthrough: { id: "O8Tygq-cxKQ", poster: "/assets/video/scout-walkthrough.webp", seconds: 21 },
     demo: {
       href: SCOUT_DEMO_URL,
       // case sm-forecast, word for word (only the Markdown bold marks removed)

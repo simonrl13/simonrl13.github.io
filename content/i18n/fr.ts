@@ -488,7 +488,7 @@ const copy: Omit<Bundle, "services"> = {
       },
       {
         title: "Aucune requête vers un tiers avant que vous lanciez une vidéo",
-        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les deux vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture. Le serveur du site vérifie lui-même si la démo de Scout répond ; cette vérification ne transmet rien sur vous.",
+        body: "Visiter le site ne contacte aucun tiers : les polices et les affiches des vidéos sont servies par le site lui-même, et la Content Security Policy le garantit. Les vidéos de projets se chargent depuis YouTube, en mode de confidentialité renforcée (youtube-nocookie.com), seulement quand vous appuyez sur lecture. Le serveur du site vérifie lui-même si la démo de Scout répond ; cette vérification ne transmet rien sur vous.",
       },
       {
         title: "Chaque modification passe les mêmes contrôles",

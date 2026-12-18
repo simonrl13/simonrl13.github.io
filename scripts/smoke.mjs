@@ -70,6 +70,23 @@ await page.click(".video__play");
 const player = await page.$eval(".video iframe", (f) => f.src).catch(() => "");
 if (!player.startsWith("https://www.youtube-nocookie.com/embed/")) fails.push(`video player after play: ${player || "none"}`);
 
+// 3a. the Scout walkthrough in every language: its poster is self-hosted, nothing reaches
+// YouTube before the click, and the click loads that video in the youtube-nocookie player
+for (const path of ["/work/scout/", "/pt/trabalhos/scout/", "/fr/projets/scout/"]) {
+  const p = await browser.newPage();
+  const early = [];
+  p.on("request", (r) => /youtube|ytimg|googlevideo/i.test(new URL(r.url()).hostname) && early.push(r.url()));
+  await p.goto(url(path), { waitUntil: "networkidle0" });
+  const before = early.length;
+  const poster = await p.$$eval(".video__play img", (imgs) => imgs.map((i) => i.getAttribute("src")));
+  const buttons = await p.$$(".video__play");
+  await buttons[1]?.click();
+  const src = await p.$eval(".video iframe", (f) => f.src).catch(() => "");
+  if (before || poster[1] !== "/assets/video/scout-walkthrough.webp" || !src.startsWith("https://www.youtube-nocookie.com/embed/O8Tygq-cxKQ"))
+    fails.push(`Scout walkthrough on ${path}: ${JSON.stringify({ before, poster, src })}`);
+  await p.close();
+}
+
 // 3b. Scout demo: a slot for the recording; while the demo is down, its link and
 // status give way to "Demo offline" and the logged run (home row and project page)
 const scout = async (up, path) => {
@@ -88,7 +105,8 @@ const scout = async (up, path) => {
     links: [...document.querySelectorAll('a[href*="run.app"]')].filter(shown).length,
     label: [...document.querySelectorAll("#proj-scout .chip span, .report__head .chip span")].filter(shown).map((s) => s.textContent).join("|"),
     log: shown(document.querySelector(".demolog")),
-    slot: shown(document.querySelector(".video--pending")),
+    videos: [...document.querySelectorAll(".video__play")].filter(shown).length,
+    pending: shown(document.querySelector(".video--pending")),
   }; })()`);
   await p.close();
   return state;
@@ -97,7 +115,8 @@ const homeUp = await scout(true, "/"), homeDown = await scout(false, "/");
 if (homeUp.links !== 1 || homeUp.label !== "Live demo") fails.push(`Scout row, demo up: ${JSON.stringify(homeUp)}`);
 if (homeDown.links !== 0 || homeDown.label !== "Demo offline") fails.push(`Scout row, demo down: ${JSON.stringify(homeDown)}`);
 const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, "/work/scout/");
-if (pageUp.links !== 1 || pageUp.log || !pageUp.slot) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
+// two videos on the Scout page (the short one and the walkthrough), no empty slot
+if (pageUp.links !== 1 || pageUp.log || pageUp.videos !== 2 || pageUp.pending) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
 if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") fails.push(`Scout page, demo down: ${JSON.stringify(pageDown)}`);
 
 // 3c. the hero on a wide screen: the figures on screen fill on load (CSS), the background
