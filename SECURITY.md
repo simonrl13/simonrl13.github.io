@@ -111,7 +111,7 @@ OWASP Top 10 (2021):
   `deployments: read` (to wait until Vercel reports the pushed commit's
   production deploy, so the suite tests the new code, not the old deploy).
   Every successful
-  production deploy, and a daily schedule, also run `.github/workflows/deploy-smoke.yml`: one
+  production deploy, and a daily schedule (09:17 UTC), also run `.github/workflows/deploy-smoke.yml`: one
   question to the live chat (`scripts/chat-smoke.mjs`, no key) that fails on a
   5xx, the safe fallback, or the chat being offline because the model API
   refuses the account (below); the daily run exists because credit can run out
