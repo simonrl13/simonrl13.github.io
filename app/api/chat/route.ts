@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { fill, getBundle } from "@/content/i18n";
 import { createLimiter } from "@/lib/rate-limit";
 import { ALLOWED_ORIGINS, CHAT_LIMITS } from "./config";
-import { answer, apiErrorFields, errorReason } from "./grounding";
+import { answer, apiErrorFields, errorReason, offlineReason } from "./grounding";
 
 export const runtime = "nodejs";
 
@@ -141,6 +141,15 @@ async function handle(req: NextRequest): Promise<Response> {
   try {
     reply = (await answer(client, messages)) ?? say("unverified");
   } catch (err) {
+    // the account can't call the model (no credit, or the key is refused):
+    // retrying won't help, so say the chat is offline. One clear log line and
+    // a reason code in a header for scripts/chat-smoke.mjs; no key, no
+    // message, nothing from the visitor
+    const offline = offlineReason(err);
+    if (offline) {
+      console.error(JSON.stringify({ event: "chat_offline", reason: offline, ...apiErrorFields(err) }));
+      return text(say("offline"), 503, { "x-chat-offline": offline });
+    }
     // the drafting call failed: a reason code and the API error's status,
     // error.type and request-id — never the question or any draft
     console.error(JSON.stringify({ event: "chat_model_error", reason: errorReason(err), ...apiErrorFields(err) }));

@@ -120,6 +120,7 @@ export const pt: Bundle = {
       rateLimited: "O assistente está com muita demanda agora — tente de novo em instantes ou mande um e-mail para {email}.",
       unverified: "Não consegui dar uma resposta confiável para isso. Pergunte direto ao Simon pelo e-mail {email}.",
       streamError: "Algo deu errado ao responder. Tente de novo ou mande um e-mail para {email}.",
+      offline: "O chat está fora do ar por um momento. Meus projetos e meu CV estão nesta página — ou mande um e-mail para {email}.",
     },
   },
 

@@ -68,6 +68,18 @@ export function apiErrorFields(err: unknown): ErrorFields {
   return Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined)) as ErrorFields;
 }
 
+/** The model API refused the call for an account reason that trying again
+ * won't fix: no credit left ("billing"), or a key that is invalid, expired or
+ * not allowed ("auth"). Read from the HTTP status and the API's own message;
+ * the message itself is never logged or sent to the visitor. */
+export function offlineReason(err: unknown): "billing" | "auth" | null {
+  const e = (err ?? {}) as { status?: unknown; message?: unknown };
+  const message = typeof e.message === "string" ? e.message : "";
+  if (e.status === 402 || /credit balance|billing/i.test(message)) return "billing";
+  if (e.status === 401 || e.status === 403) return "auth";
+  return null;
+}
+
 export function errorReason(err: unknown): FailReason {
   // class name too: instanceof fails when the error comes from another copy of the SDK
   const timedOut =

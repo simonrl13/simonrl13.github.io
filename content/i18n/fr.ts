@@ -148,6 +148,7 @@ const copy: Omit<Bundle, "services"> = {
       notConfigured: "Cet assistant n’est pas encore configuré. En attendant, écrivez à {email}.",
       rateLimited: "L’assistant est très sollicité en ce moment — réessayez dans un instant, ou écrivez à {email}.",
       streamError: "Un problème est survenu pendant la réponse. Réessayez, ou écrivez à {email}.",
+      offline: "Le chat est hors ligne pour un moment. Mes projets et mon CV sont sur cette page — ou écrivez à {email}.",
       unverified: "Je n’ai pas pu vous donner une réponse fiable sur ce point. Posez directement la question à Simon : {email}.",
     },
   },

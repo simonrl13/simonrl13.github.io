@@ -31,7 +31,10 @@
   `scripts/redteam.mjs`. Dependency updates don't trigger it: Simon runs it by hand after one
   (the chat's runtime packages: `@anthropic-ai/sdk`, `next`, `@upstash/*`). Keep that `paths:`
   list, this one and SECURITY.md in sync. Every
-  production deploy runs `deploy-smoke.yml` (one question; fails on 5xx or the fallback).
+  production deploy runs `deploy-smoke.yml`, which also runs daily at 09:17 UTC (credit can run out between deploys) and by
+  hand: one question; fails on 5xx or the fallback, and with "THE CHAT IS OFFLINE" when the model API refuses the
+  account, for billing (no credit) or auth (key invalid, expired or not allowed): `offlineReason` in
+  `app/api/chat/grounding.ts`, header `x-chat-offline`, log line `chat_offline`.
   /security shows the latest successful probes run (`lib/probe-pass.ts`); change
   `PROBES_PASSED_ON` only after a full pass (the copy states no probe count). Locally: `npm run redteam <url>`.
 - **Every change goes through a PR and passes CI** (`verify`, `secret-scan`, `codeql`);
