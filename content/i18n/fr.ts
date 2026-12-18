@@ -275,12 +275,12 @@ const copy: Omit<Bundle, "services"> = {
     scout: {
       tag: "01 · Prévision ML + agent Claude",
       dialogTitle: "Scout — prévision de la valeur marchande des joueurs",
-      status: "Démo en ligne, jusqu’au 1er janvier 2027",
+      status: "Démo en ligne",
       links: [
         {
           label: "Essayer la démo en ligne",
           href: SCOUT_DEMO_URL,
-          note: "La première question après une période d’inactivité prend environ 20 s, le temps que la démo se réveille. En ligne jusqu’au 1er janvier 2027.",
+          note: "La première question après une période d’inactivité prend environ 20 s, le temps que la démo se réveille.",
         },
         { label: "Code source sur GitHub", href: "https://github.com/simonrl13/footballscout" },
       ],

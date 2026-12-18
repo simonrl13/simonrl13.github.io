@@ -144,11 +144,11 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   dialog, Journey, chat facts) — never re-add it. Not on the CVs either. Probe "removed project: Rogério Freire" checks the chat neither describes nor
   denies it. UFCG Computer Science 2016–2018 is **not completed**: always say so (site Journey, chat, CVs); never a degree held. Game-dev 2018–2020 entry: site Journey only, never on the CV. Certifications are listed without dates.
 - Scout (github.com/simonrl13/footballscout, read-only source at C:\Projetos\Scout) is
-  first in Selected Projects and the ledger, labelled "Live demo, until 1 January 2027". Check every
+  first in Selected Projects and the ledger, labelled "Live demo" (no end date: billing was upgraded on 2026-12-17; never write one). Check every
   number against its README/reports before changing copy (8,190 players, 82.2% interval
   coverage, MAE 0.357 vs 0.410 no-change). Agent and MCP server are **built** (19/20 held-out, 2/2 injection resisted); forecasting
   model complete; it does **not** beat linear — never say it does. **Live demo** on Cloud Run
-  (europe-west1, Neon Postgres) at scout-246528398633.europe-west1.run.app **until 2027-01-01** —
+  (europe-west1, Neon Postgres) at scout-246528398633.europe-west1.run.app —
   a demo, never "production". MCP server: stdio, the same five read-only tools, readOnlyHint
   annotations, Pydantic-validated arguments, read-only DB role. Per-call traces + dashboard. Retrieval
   (M8, merged, owner-reviewed blind labels): hybrid + reranking hits@1 0.52 → 0.91 vs keyword on 70
@@ -191,12 +191,7 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
   "Playread: one game and one arena, never production" (not yet run against a live chat). Not on the CVs.
 - **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
-  give it `{ id, poster, seconds }`. The live demo stays until then (Simon, 2026-12-15).
-- **Scout demo end date (2027-01-01):** before it, unless the cloud account is upgraded,
-  replace the demo with the video in one PR — the "Try the live demo" link and its note
-  (`content/projects.ts` + `pt.ts`), the card status, `SCOUT` / `CLARIFICATIONS` in
-  `content/assistant-context.ts`, the Scout probe and judge rule in `scripts/redteam.mjs`,
-  and the CV's demo link. A scheduled reminder fires on 2026-12-15.
+  give it `{ id, poster, seconds }`. Simon records it after the Scout demo redesign is deployed (2026-12-18); keep `"pending"` until then.
 - No "graduated with highest honors", no "with distinction". Thesis: "MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural" (keep the
   Portuguese title; in English add a bracketed translation marked as one). Topic: NLP for
   clinical decision support — never generative AI or LLM work. Graded 10/10, the maximum grade

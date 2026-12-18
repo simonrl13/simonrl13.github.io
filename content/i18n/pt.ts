@@ -245,12 +245,12 @@ export const pt: Bundle = {
   projects: {
     scout: {
       tag: "01 · Previsão com ML + agente Claude",
-      status: "Demo ao vivo, até 1º de janeiro de 2027",
+      status: "Demo ao vivo",
       links: [
         {
           label: "Testar a demo ao vivo",
           href: SCOUT_DEMO_URL,
-          note: "A primeira pergunta depois de um tempo parada leva cerca de 20 s enquanto a demo acorda. No ar até 1º de janeiro de 2027.",
+          note: "A primeira pergunta depois de um tempo parada leva cerca de 20 s enquanto a demo acorda.",
         },
         { label: "Código no GitHub", href: "https://github.com/simonrl13/footballscout" },
       ],

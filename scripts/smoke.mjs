@@ -94,7 +94,7 @@ const scout = async (up, path) => {
   return state;
 };
 const homeUp = await scout(true, "/"), homeDown = await scout(false, "/");
-if (homeUp.links !== 1 || homeUp.label !== "Live demo, until 1 January 2027") fails.push(`Scout row, demo up: ${JSON.stringify(homeUp)}`);
+if (homeUp.links !== 1 || homeUp.label !== "Live demo") fails.push(`Scout row, demo up: ${JSON.stringify(homeUp)}`);
 if (homeDown.links !== 0 || homeDown.label !== "Demo offline") fails.push(`Scout row, demo down: ${JSON.stringify(homeDown)}`);
 const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, "/work/scout/");
 if (pageUp.links !== 1 || pageUp.log || !pageUp.slot) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
