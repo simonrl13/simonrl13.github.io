@@ -191,7 +191,7 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   other arenas and pick-and-roll detection are not measured: never claim them. Clip:
   `public/assets/projects/playread-spacing.mp4` (from the repo's `docs/assets/spacing_g1.gif`: computed
   positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
-  "Playread: one game and one arena, never production" (not yet run against a live chat). Not on the CVs.
+  "Playread: one game and one arena, never production". Not on the CVs.
 - **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
   give it `{ id, poster, seconds }`. Simon records it after the Scout demo redesign is deployed (2026-12-18); keep `"pending"` until then.
 - No "graduated with highest honors", no "with distinction". Thesis: "MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural" (keep the
