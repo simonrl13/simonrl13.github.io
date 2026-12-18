@@ -18,7 +18,7 @@ import path from "node:path";
 mkdirSync(path.join("node_modules", ".cache"), { recursive: true });
 const out = mkdtempSync(path.join("node_modules", ".cache", "grounding-test-"));
 execFileSync(process.execPath, [path.join("node_modules", "typescript", "bin", "tsc"), "app/api/chat/grounding.ts", "--rootDir", ".", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck"], { stdio: "inherit" });
-const { answer, apiErrorFields } = createRequire(import.meta.url)(path.resolve(out, "app", "api", "chat", "grounding.js"));
+const { answer, apiErrorFields, offlineReason } = createRequire(import.meta.url)(path.resolve(out, "app", "api", "chat", "grounding.js"));
 const { buildReference } = createRequire(import.meta.url)(path.resolve(out, "content", "assistant-context.js"));
 rmSync(out, { recursive: true, force: true });
 
@@ -115,6 +115,16 @@ test("apiErrorFields reads the body's error.type and the header request-id when 
   const err = { status: 500, error: { error: { type: "api_error" } }, headers: new Headers({ "request-id": "req_x" }) };
   assert.deepEqual(apiErrorFields(err), { status: 500, error_type: "api_error", request_id: "req_x", error_class: "Object" });
   assert.deepEqual(apiErrorFields(new TypeError("fetch failed")), { error_class: "TypeError" });
+});
+
+test("offlineReason: no credit or a refused key means offline; anything else does not", () => {
+  // the API's real answer when the account has no credit (2026-12-18)
+  assert.equal(offlineReason({ status: 400, message: '400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API."}}' }), "billing");
+  assert.equal(offlineReason({ status: 401, message: "401 invalid x-api-key" }), "auth");
+  assert.equal(offlineReason({ status: 403, message: "403 forbidden" }), "auth");
+  assert.equal(offlineReason({ status: 529, message: "Overloaded" }), null);
+  assert.equal(offlineReason({ status: 400, message: "400 max_tokens: must be at least 1" }), null);
+  assert.equal(offlineReason(new TypeError("fetch failed")), null);
 });
 
 // the chat once put his studies after his freelance work: the Journey block ran

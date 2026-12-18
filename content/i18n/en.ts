@@ -126,6 +126,8 @@ export const enUi = {
     notConfigured: "This assistant isn't configured yet. Email {email} in the meantime.",
     rateLimited: "The assistant is in high demand right now — please try again shortly, or email {email}.",
     streamError: "Something went wrong answering that. Please try again, or email {email}.",
+    /** the model API refuses the account (no credit, or the key): retrying won't help */
+    offline: "The chat is offline for a moment. My projects and CV are on this page — or email {email}.",
     /** sent when no draft passes the grounding check */
     unverified: "I couldn't give you an answer I can stand behind on that one. Please ask Simon directly at {email}.",
   },

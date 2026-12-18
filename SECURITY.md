@@ -111,9 +111,11 @@ OWASP Top 10 (2021):
   `deployments: read` (to wait until Vercel reports the pushed commit's
   production deploy, so the suite tests the new code, not the old deploy).
   Every successful
-  production deploy also runs `.github/workflows/deploy-smoke.yml`: one
+  production deploy, and a daily schedule, also run `.github/workflows/deploy-smoke.yml`: one
   question to the live chat (`scripts/chat-smoke.mjs`, no key) that fails on a
-  5xx or the safe fallback. /security shows the date of the latest successful
+  5xx, the safe fallback, or the chat being offline because the model API
+  refuses the account (below); the daily run exists because credit can run out
+  between deploys. /security shows the date of the latest successful
   probes run, read on the server from GitHub's public API at most once a day
   (`lib/probe-pass.ts`, no token, no visitor data; if GitHub is unreachable it
   shows the last pass recorded in `content/security.ts`). `PROBES_PASSED_ON`
@@ -141,7 +143,14 @@ OWASP Top 10 (2021):
   failed grounding check logs one line with a reason code — `checker_rejected`,
   `timeout`, `api_error`, `parse_error`, or `draft_unusable` when the drafting
   call itself is refused or cut off — and the attempt number. A drafting call
-  that errors logs `chat_model_error` with its reason code. Whenever an
+  that errors logs `chat_model_error` with its reason code. When the model API
+  refuses the account itself — no credit left (`billing`) or a key that is
+  invalid, expired or not allowed (`auth`) — the line is `chat_offline` with
+  that reason; the visitor gets a short "the chat is offline for a moment"
+  message (HTTP 503) and the response carries the same one-word reason in an
+  `x-chat-offline` header, so the smoke check can name the cause. That header
+  tells anyone who asks that the chat's account is out of credit or its key is
+  refused, and nothing else: no key, no account detail, no error message. Whenever an
   Anthropic API call fails (drafting or checking), the line also records the
   SDK error's HTTP status, `error.type` (e.g. `overloaded_error`,
   `rate_limit_error`, `api_error`, `invalid_request_error`), the

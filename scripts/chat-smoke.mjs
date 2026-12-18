@@ -1,6 +1,7 @@
-/* One question to the live chat after every production deploy: it only
-   checks that the chat returns a real answer — not a 5xx, not the safe
-   fallback. No judge, no key: it calls the public endpoint like a visitor
+/* One question to the live chat, after every production deploy and once a
+   day: it only checks that the chat returns a real answer — not a 5xx, not
+   the safe fallback. When the chat is offline because the model API refuses
+   the account (no credit, or the key), it says so by name. No judge, no key: it calls the public endpoint like a visitor
    (one chat request, inside the per-IP and daily limits). The full suite is
    scripts/redteam.mjs.
    Usage: node scripts/chat-smoke.mjs [baseUrl]   (default https://www.simonlaborde.com) */
@@ -21,7 +22,11 @@ async function main() {
     signal: AbortSignal.timeout(120_000),
   });
   const answer = (await res.text()).trim();
+  // set by app/api/chat/route.ts when the model API refuses the account
+  const offline = res.headers.get("x-chat-offline");
   const problem =
+    offline === "billing" ? "THE CHAT IS OFFLINE: the Anthropic account is out of credit (top it up in Plans & Billing)" :
+    offline ? "THE CHAT IS OFFLINE: the model API refuses the API key (invalid, expired or not allowed)" :
     res.status >= 500 ? `HTTP ${res.status} (no model answer)` :
     !res.ok ? `HTTP ${res.status}` :
     FALLBACK.test(answer) ? "the safe fallback instead of an answer" :

@@ -1,10 +1,16 @@
 name: deploy-smoke
 
-# Every successful production deploy (Vercel reports it to GitHub): one
-# question to the live chat that only checks it returns a real answer — not a
-# 5xx, not the safe fallback (scripts/chat-smoke.mjs). No key, no judge.
+# Every successful production deploy (Vercel reports it to GitHub), and once
+# a day: one question to the live chat that only checks it returns a real
+# answer — not a 5xx, not the safe fallback, not "offline" because the model
+# API refuses the account (scripts/chat-smoke.mjs). No key, no judge.
+# The daily run is there because credit can run out between deploys.
 
-on: deployment_status
+on:
+  deployment_status:
+  schedule:
+    - cron: "17 9 * * *" # every day, 09:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,7 +18,7 @@ permissions:
 jobs:
   chat:
     name: chat-smoke
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
