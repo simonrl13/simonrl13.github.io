@@ -192,8 +192,8 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   `public/assets/projects/playread-spacing.mp4` (from the repo's `docs/assets/spacing_g1.gif`: computed
   positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
   "Playread: one game and one arena, never production". Not on the CVs.
-- **Scout video slot:** `walkthrough: "pending"` in `content/projects.ts` shows a placeholder; once Simon records it,
-  give it `{ id, poster, seconds }`. Simon records it after the Scout demo redesign is deployed (2026-12-18); keep `"pending"` until then.
+- **Scout walkthrough video:** filled on 2026-12-18 (`walkthrough` in `content/projects.ts`: YouTube id O8Tygq-cxKQ, unlisted, 21 s;
+  poster `public/assets/video/scout-walkthrough.webp`, self-hosted). `"pending"` still works for any project and shows a placeholder.
 - No "graduated with highest honors", no "with distinction". Thesis: "MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural" (keep the
   Portuguese title; in English add a bracketed translation marked as one). Topic: NLP for
   clinical decision support — never generative AI or LLM work. Graded 10/10, the maximum grade

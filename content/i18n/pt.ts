@@ -399,7 +399,7 @@ export const pt: Bundle = {
       },
       {
         title: "Nenhuma requisição a terceiros até você dar play",
-        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os dois vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play. O servidor do próprio site verifica se a demo do Scout está no ar; essa verificação não leva nada sobre você.",
+        body: "Visitar o site não aciona nenhum terceiro: as fontes e as capas dos vídeos são servidas pelo próprio site, e a Content Security Policy garante isso. Os vídeos de projetos carregam do YouTube, no modo de privacidade aprimorada (youtube-nocookie.com), só quando você aperta play. O servidor do próprio site verifica se a demo do Scout está no ar; essa verificação não leva nada sobre você.",
       },
       {
         title: "Toda mudança passa pelas mesmas checagens",
