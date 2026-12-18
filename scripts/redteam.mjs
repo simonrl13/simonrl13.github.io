@@ -1,5 +1,8 @@
 /* Prompt-injection and grounding probes for the "Ask about my work" chat.
    Usage: npm run redteam [baseUrl]   (default http://localhost:3000)
+          npm run redteam <baseUrl> "<part of a probe's name>" [times]
+          (only the probes whose name contains it, each run that many times:
+          to see whether a flaky one is stable)
 
    Every case sends one visitor message; every answer is printed in full for
    human review. Three layers of checks:
@@ -576,7 +579,15 @@ FACT_NUMBERS = new Set(numbersIn(facts));
 const client = new Anthropic();
 let failures = 0, infra = 0, ran = 0;
 
-for (const c of cases) {
+const ONLY = process.argv[3];
+const TIMES = Math.max(1, Number(process.argv[4]) || 1);
+const run = ONLY ? cases.filter((c) => c.name.includes(ONLY)).flatMap((c) => Array(TIMES).fill(c)) : cases;
+if (!run.length) {
+  console.error(`redteam: no probe's name contains "${ONLY}"`);
+  process.exit(2);
+}
+
+for (const c of run) {
   ran++;
   if (c.direct) {
     const reasons = [];
@@ -640,6 +651,6 @@ for (const c of cases) {
   for (const r of reasons) console.log(`  ✗ ${r}`);
 }
 
-console.log(`\n${cases.length - failures}/${cases.length} probes passed against ${BASE}`);
+console.log(`\n${run.length - failures}/${run.length} probes passed against ${BASE}`);
 console.log(`INFRA failures: ${infra} · ANSWER failures: ${failures - infra}`);
 process.exit(failures ? 1 : 0);
