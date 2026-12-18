@@ -101,8 +101,7 @@ export const projects: Project[] = [
     // 82.2% coverage on 2023–24. Agent (M4) and MCP server (M5a) are built:
     // 19/20 held-out, 2/2 injection resisted. Two pre-registered feature passes
     // were negative. M3 (public-text features) still open. Live demo on Cloud Run
-    // (europe-west1, Neon Postgres) until 2027-01-01; before then the links,
-    // status, chat facts, Scout probe and CV switch to the video (CLAUDE.md).
+    // (europe-west1, Neon Postgres), with no end date (billing upgraded 2026-12-17): never write one.
     // Retrieval (M8, README): hybrid + reranking hits@1 0.52 → 0.91 vs keyword on 70
     // questions, latency budget missed, keyword stays the default (the demo uses it).
     // The older 4/36 → 24/36 (footballscout#41, open) stays out.
@@ -110,7 +109,7 @@ export const projects: Project[] = [
     tag: "01 · ML forecasting + Claude agent",
     title: "Scout",
     dialogTitle: "Scout — player market-value forecasting",
-    status: "Live demo, until 1 January 2027",
+    status: "Live demo",
     lead: "Forecasts 12-month changes in Transfermarkt market value for 8,190 players across 7 European leagues (2013–2024), with a Claude agent and an MCP server on top — point-in-time, leakage-tested, with a sealed, logged test set.",
     skinClass: "pcard--data",
     layers: [
@@ -132,7 +131,7 @@ export const projects: Project[] = [
       {
         label: "Try the live demo",
         href: SCOUT_DEMO_URL,
-        note: "The first question after a quiet period takes about 20 s while the demo wakes up. Live until 1 January 2027.",
+        note: "The first question after a quiet period takes about 20 s while the demo wakes up.",
       },
       { label: "Source on GitHub", href: "https://github.com/simonrl13/footballscout" },
     ],
