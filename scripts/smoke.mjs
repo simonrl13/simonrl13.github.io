@@ -80,9 +80,9 @@ for (const path of ["/work/scout/", "/pt/trabalhos/scout/", "/fr/projets/scout/"
   const before = early.length;
   const poster = await p.$$eval(".video__play img", (imgs) => imgs.map((i) => i.getAttribute("src")));
   const buttons = await p.$$(".video__play");
-  await buttons[1]?.click();
+  await buttons[0]?.click();
   const src = await p.$eval(".video iframe", (f) => f.src).catch(() => "");
-  if (before || poster[1] !== "/assets/video/scout-walkthrough.webp" || !src.startsWith("https://www.youtube-nocookie.com/embed/O8Tygq-cxKQ"))
+  if (before || poster.length !== 1 || poster[0] !== "/assets/video/scout-walkthrough.webp" || !src.startsWith("https://www.youtube-nocookie.com/embed/O8Tygq-cxKQ"))
     fails.push(`Scout walkthrough on ${path}: ${JSON.stringify({ before, poster, src })}`);
   await p.close();
 }
@@ -115,8 +115,8 @@ const homeUp = await scout(true, "/"), homeDown = await scout(false, "/");
 if (homeUp.links !== 1 || homeUp.label !== "Live demo") fails.push(`Scout row, demo up: ${JSON.stringify(homeUp)}`);
 if (homeDown.links !== 0 || homeDown.label !== "Demo offline") fails.push(`Scout row, demo down: ${JSON.stringify(homeDown)}`);
 const pageUp = await scout(true, "/work/scout/"), pageDown = await scout(false, "/work/scout/");
-// two videos on the Scout page (the short one and the walkthrough), no empty slot
-if (pageUp.links !== 1 || pageUp.log || pageUp.videos !== 2 || pageUp.pending) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
+// one video on the Scout page (the walkthrough), no empty slot
+if (pageUp.links !== 1 || pageUp.log || pageUp.videos !== 1 || pageUp.pending) fails.push(`Scout page, demo up: ${JSON.stringify(pageUp)}`);
 if (pageDown.links !== 0 || !pageDown.log || pageDown.label !== "Demo offline") fails.push(`Scout page, demo down: ${JSON.stringify(pageDown)}`);
 
 // 3c. the hero on a wide screen: the figures on screen fill on load (CSS), the background
