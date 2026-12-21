@@ -74,7 +74,7 @@ export type Project = {
   /** YouTube video in the dialog, behind a click-to-load poster
       (public/assets/video/): nothing loads from YouTube before the click */
   video?: Video;
-  /** a longer recording of the demo in use; "pending" shows a placeholder
+  /** a recording of the demo in use; "pending" shows a placeholder
       until it is recorded (then give it the same three fields as `video`) */
   walkthrough?: Video | "pending";
   /** the live demo, and a real logged run to show when it doesn't answer
@@ -135,7 +135,6 @@ export const projects: Project[] = [
       },
       { label: "Source on GitHub", href: "https://github.com/simonrl13/footballscout" },
     ],
-    video: { id: "nnWtgHnnf54", poster: "/assets/video/scout.webp", seconds: 25 },
     // unlisted on YouTube; poster self-hosted (from Simon's Scout_launch_poster.jpg, 2026-12-18)
     walkthrough: { id: "O8Tygq-cxKQ", poster: "/assets/video/scout-walkthrough.webp", seconds: 21 },
     demo: {

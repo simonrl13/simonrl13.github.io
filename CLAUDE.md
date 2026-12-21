@@ -193,7 +193,7 @@ isometric layer diagrams · circular theme reveal · security headers · SEO/OG/
   positions only, no broadcast footage; plays on click, never by itself). Chat: `CLARIFICATIONS`; probe
   "Playread: one game and one arena, never production". Not on the CVs.
 - **Scout walkthrough video:** filled on 2026-12-18 (`walkthrough` in `content/projects.ts`: YouTube id O8Tygq-cxKQ, unlisted, 21 s;
-  poster `public/assets/video/scout-walkthrough.webp`, self-hosted). `"pending"` still works for any project and shows a placeholder.
+  poster `public/assets/video/scout-walkthrough.webp`, self-hosted). It is Scout's only video: the older 25 s one (nnWtgHnnf54, old interface, showed the 4 → 24 figure) was removed on 2026-12-21, never re-add it. `"pending"` still works for any project and shows a placeholder.
 - No "graduated with highest honors", no "with distinction". Thesis: "MedHelp: Sistema de Apoio à Decisão Clínica para Recomendações de Exames Preventivos com Processamento de Linguagem Natural" (keep the
   Portuguese title; in English add a bracketed translation marked as one). Topic: NLP for
   clinical decision support — never generative AI or LLM work. Graded 10/10, the maximum grade
